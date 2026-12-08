@@ -33,6 +33,8 @@ img{max-width:100%}
 html,body,button,a,input,select,textarea,label,[role=button],[data-a]{touch-action:manipulation}
 .cxplan{margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent)}
 .cxplan ul{margin:8px 0;padding-left:18px}.cxplan li{margin:3px 0}.cxplan .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.cxplan .cxok{color:var(--gold);font-weight:600;margin:6px 0 0}
+.fbbtn{margin-left:auto;min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:12px;cursor:pointer}
+.fbbtn:hover,.fbbtn:focus-visible{color:var(--gold)}#saveStat{margin-left:auto}#saveStat:empty{display:none}#saveStat:not(:empty)+.fbbtn{margin-left:4px}
 </style>
 </head>
 <body>
@@ -1342,7 +1344,7 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
   <div class="sub" id="gateSub">Enter the code you were given to open the app.</div>
 </form></div>
 <div class="fx-world" aria-hidden="true"><div class="fx-stars a"></div><div class="fx-stars b"></div><div class="fx-scan"></div><div class="fx-floor"><div class="fx-plane"><div class="fx-grid"></div></div></div></div>
-<header class="top"><div class="topin"><svg class="logo" viewBox="0 0 100 106" width="34" height="36" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="var(--logo-bg)"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="var(--gold)" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="var(--gold)" stroke-width="5.5"/></svg><div class="brand"><div class="mark" role="heading" aria-level="1">H2F Trainer</div></div><div id="saveStat" aria-live="polite"></div></div><div class="fx-tele" id="fxTele" aria-hidden="true"></div></header>
+<header class="top"><div class="topin"><svg class="logo" viewBox="0 0 100 106" width="34" height="36" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="var(--logo-bg)"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="var(--gold)" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="var(--gold)" stroke-width="5.5"/></svg><div class="brand"><div class="mark" role="heading" aria-level="1">H2F Trainer</div></div><div id="saveStat" aria-live="polite"></div><button type="button" class="fbbtn" data-a="fbopen" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="fx-tele" id="fxTele" aria-hidden="true"></div></header>
 <main>
   
   <div id="view"></div>
@@ -1361,6 +1363,7 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 <div id="prSheet" hidden><div class="prbar"><button class="btn" type="button" data-a="prgo">Print</button><button class="btn ghost" type="button" data-a="prclose">Close</button><label><input type="checkbox" id="prSteps" data-f="prsteps"> Include steps and cues</label></div><div id="prDoc"></div></div>
 <div class="sheet" id="sqSheet" hidden style="z-index:77"><div class="panel" role="dialog" aria-label="Squad"><div id="sqBody"></div></div></div>
 <div class="sheet" id="tourSheet" hidden style="z-index:78"><div class="panel" role="dialog" aria-label="App tour"><div id="tourBody"></div></div></div>
+<div class="sheet" id="fbSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Send feedback"><div id="fbBody"></div></div></div>
 <div class="sheet" id="rmdSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Reminders"><div id="rmdBody"></div></div></div>
 <div class="sheet" id="hsSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Help"><div id="hsBody"></div></div></div>
 <div class="sheet" id="pgSheet" hidden style="z-index:48"><div class="panel" role="dialog" aria-label="Integrator program"><div id="prBody"></div></div></div>
@@ -1857,7 +1860,7 @@ const TICK='<svg class="tk" viewBox="0 0 16 16" fill="none" stroke="currentColor
 /* Navigation: five destinations. Train, Readiness and Unit hold several sections behind a switcher. */
 const GROUPS=[['today','Today',['today','coach']],['train','Train',['train','ruck','lib','assess']],['rehab','Recovery',['pt']],['ready','Readiness',['sleep','nut','mind','spirit']],['unit','Unit',['unit','fm','creator']]];
 const SUBLAB={today:'Today',coach:'Coach Jolt',train:'Plan',ruck:'Ruck & Run',lib:'Library',assess:'Test',sleep:'Sleep',nut:'Fuel',mind:'Mind',spirit:'Spirit',unit:'Unit',fm:'FM 7-22',creator:'Creator'};
-Object.assign(TAB_ICON,{rehab:TAB_ICON.pt,ready:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',unit:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M16 14.2c2.4.1 4.1 1.7 4.6 4.3"/>',
+Object.assign(TAB_ICON,{chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',rehab:TAB_ICON.pt,ready:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',unit:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M16 14.2c2.4.1 4.1 1.7 4.6 4.3"/>',
  backup:'<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',heart:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',home:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6M9 11h6"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',chev:'<path d="M9 6l6 6-6 6"/>'});
 function grpOf(t){return Math.max(0,GROUPS.findIndex(g=>g[2].includes(t)))}
@@ -1904,7 +1907,10 @@ function viewUnit(){const row=(a,ic,t,d,cls='')=>`<button type="button" class="u
   return `<h2>Unit</h2><p>Work with your squad, keep your data safe and set up the app.</p>
   <section class="grp sqtop"><div class="ulist">${row('sqopen','unit','Squad','Share your week with your leader. Leaders: see your Soldiers and send them a training plan.',' sqhero')}</div></section>
   ${rbCaseHtml()}
-  <section class="grp"><h3>Your data</h3><p class="tag">Everything you log stays on this phone. There is no account. Nothing is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader. Make a backup before you change phones.</p><div class="ulist">${row('bkopen','backup','Backup','Copy a backup code to move everything to a new phone.')}</div></section>
+  <section class="grp"><h3>Your data</h3><p class="tag">Everything you log stays on this phone. There is no account. Nothing you log is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader. Make a backup before you change phones.</p>
+<p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged.</p>
+<div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts: ${useOn()?'On':'Off'}</button></div>
+<div class="ulist">${row('bkopen','backup','Backup','Copy a backup code to move everything to a new phone.')}${row('fbopen','chat','Send feedback','Report a bug or suggest an idea to the creator.')}</div></section>
   <section class="grp"><h3>App</h3><div class="ulist">${row('shareapp','share','Share the app','Send H2F Trainer to another Soldier by text, email or QR code.')}${row('hsopen','home','Add to Home Screen','Open H2F Trainer full screen, like any other app.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup reminders, in your calendar or as notifications.')}${row('touropen','tour','App tour','A short video of the app, with captions. Earns a ribbon.')}${row('lockapp','lock','Lock app','Ask for the access code the next time the app opens.')}</div></section>`}
 
 function moreShow(){document.getElementById('moreList').innerHTML=TABS.filter(t=>!PRIMARY.includes(t[0])).map(([id,n])=>`<button type="button" data-a="tab" data-v="${id}" aria-current="${S.tab===id?'page':'false'}">${ico(id)}${n}</button>`).join('');document.getElementById('moreSheet').hidden=false}
@@ -2787,6 +2793,7 @@ function render(){
   afterRender();placeSeg();jumpLinks(v);setHdr();
   try{fxRender(fxv)}catch(e){}
   try{rkCheck()}catch(e){}
+  try{useHit('tab:'+S.tab)}catch(e){}
   if(S.tab==='ruck')try{gMount()}catch(e){}else if(gm){try{gm.remove()}catch(e){}gm=null;gMeStop()}
   save();
 }
@@ -5943,6 +5950,43 @@ function aftDays(){const d=aftDate();return d?Math.round((vzDay(d)-vzDay(today()
 function rmdAft(){const r=rmdS();return r.aft.on&&!!aftDate()}
 function rmdAny(){const r=rmdS();return r.wk.on&&r.wk.days.length||r.bed.on||r.bk.on||rmdAft()}
 function rmdPushable(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+/* Anonymous usage counts: once a day per phone, send 'open' and each screen name opened (no id, name or logs).
+   Only from the live site, and never when switched off in Unit, Your data. */
+function useOn(){try{return localStorage.getItem('h2f.usage')!=='off'}catch(e){return false}}
+let useQ=[],useT=0;
+function useHit(k){if(!useOn()||!/^(open|tab:[a-z]{2,12}|feat:[a-z]{2,16})$/.test(k)||!/^(www\.)?h2ftrainer\.com$/.test(location.hostname))return;
+  let o;try{o=JSON.parse(localStorage.getItem('h2f.useq')||'null')}catch(e){}const d=today();if(!o||o.d!==d||!Array.isArray(o.s))o={d,s:[]};
+  const ks=o.s.includes('open')?[k]:['open',k];const nw=ks.filter(x=>!o.s.includes(x)&&!useQ.includes(x));if(!nw.length)return;
+  useQ.push(...nw);clearTimeout(useT);useT=setTimeout(useFlush,3000)}
+async function useFlush(){if(!useQ.length||!navigator.onLine)return;const ks=useQ.slice(0,12);useQ=useQ.slice(12);
+  try{await lsRpc('usage_hit',{p_keys:ks});let o;try{o=JSON.parse(localStorage.getItem('h2f.useq')||'null')}catch(e){}const d=today();if(!o||o.d!==d||!Array.isArray(o.s))o={d,s:[]};
+    o.s=o.s.concat(ks).slice(-60);localStorage.setItem('h2f.useq',JSON.stringify(o))}catch(e){}if(useQ.length)useT=setTimeout(useFlush,3000)}
+/* Feedback: a bug report or idea goes to the creator's server table. Nothing else is attached unless the Soldier adds contact info. */
+let fbMsg='',fbKind='bug',fbBusy=false,fbDone=false;
+function fbHtml(){if(fbDone)return `<h2>Thanks</h2><p class="tag">Your feedback was sent to the creator.</p><div class="row"><button class="btn" data-a="fbclose">Close</button></div>`;
+  return `<h2>Send feedback</h2><p class="tag">Found a bug or have an idea? It goes straight to the creator. Sent with it: which screen you were on and your phone type. Nothing you logged is sent.</p>
+  <div class="chips" role="group" aria-label="Type of feedback">${[['bug','Bug'],['idea','Idea'],['other','Other']].map(([k,l])=>`<button type="button" class="chip" data-a="fbkind" data-v="${k}" aria-pressed="${fbKind===k}">${l}</button>`).join('')}</div>
+  <div class="form"><label class="wide">What happened, or what would help?<textarea id="fbText" rows="5" maxlength="1000" placeholder="${fbKind==='bug'?'e.g. Tapping Add a cup twice only added one':'e.g. Let me log push-ups by voice'}"></textarea></label>
+  <label class="wide">Contact, if you want a reply (optional)<input type="text" id="fbContact" maxlength="120" autocomplete="off" placeholder="Email or phone"></label></div>
+  <div class="note" id="fbNote" role="status"${fbMsg?'':' hidden'}>${esc(fbMsg)}</div>
+  <div class="row"><button class="btn" data-a="fbsend"${fbBusy?' disabled':''}>${fbBusy?'Sending…':'Send'}</button><button class="btn ghost" data-a="fbclose">Cancel</button></div>`}
+function fbShow(keep){const t=document.getElementById('fbText'),c=document.getElementById('fbContact'),tv=keep&&t?t.value:'',cv=keep&&c?c.value:'';
+  document.getElementById('fbBody').innerHTML=fbHtml();document.getElementById('fbSheet').hidden=false;
+  const t2=document.getElementById('fbText'),c2=document.getElementById('fbContact');if(t2)t2.value=tv;if(c2)c2.value=cv}
+function fbDev(){const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Other',v=(/OS (\d+)_/.exec(u)||/Android (\d+)/.exec(u)||[])[1];
+  return (os+(v?' '+v:'')+((matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)?' app':' browser')).slice(0,40)}
+async function fbSend(){const t=document.getElementById('fbText'),c=document.getElementById('fbContact'),msg=(t&&t.value||'').trim();
+  if(msg.length<3){fbMsg='Write a few words first.';fbShow(true);if(t)t.focus();return}
+  if(!navigator.onLine){fbMsg='You are offline. Try again when you have signal.';fbShow(true);return}
+  fbBusy=true;fbMsg='';fbShow(true);let ok=false;
+  try{ok=await lsRpc('send_feedback',{p_kind:fbKind,p_msg:msg.slice(0,1000),p_screen:String(S.tab||'').slice(0,20),p_ver:fbDev(),p_contact:(c&&c.value||'').trim().slice(0,120)})===true}catch(e){}
+  fbBusy=false;if(ok){fbDone=true;fbMsg='';fbShow();useHit('feat:feedback')}else{fbMsg='Could not send right now. Try again in a minute.';fbShow(true)}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='fbopen'){fbDone=false;fbMsg='';fbKind='bug';fbShow();setTimeout(()=>{const t=document.getElementById('fbText');if(t)t.focus()},50)}
+  else if(a==='fbclose')document.getElementById('fbSheet').hidden=true;
+  else if(a==='fbkind'&&/^(bug|idea|other)$/.test(b.dataset.v||'')){fbKind=b.dataset.v;fbShow(true)}
+  else if(a==='fbsend'&&!fbBusy)fbSend();
+  else if(a==='usetog'){try{if(useOn())localStorage.setItem('h2f.usage','off');else localStorage.removeItem('h2f.usage')}catch(e){}useQ=[];const y=scrollY;render();scrollTo(0,y)}});
 function rmdHtml(){const r=rmdS(),ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   return `<h2>Reminders</h2><p class="tag">Pick what you want a nudge for. Change it any time.</p>
   <div class="rmdrow"><label class="rmdon"><input type="checkbox" id="rmdWk" data-f="rmd" data-k="wk"${r.wk.on?' checked':''}> <b>Workout</b></label><input type="time" id="rmdWkT" data-f="rmdt" data-k="wk" value="${r.wk.t}" aria-label="Workout reminder time"></div>
