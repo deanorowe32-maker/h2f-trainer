@@ -13,15 +13,17 @@ create table if not exists public.feedback(
   contact text check (contact is null or char_length(contact) <= 120)
 );
 alter table public.feedback enable row level security;
+-- Fixed 2026-12-12 (migration usage_hit_fix_ambiguous_k): the loop variable used to be called k, which clashed with the
+-- k column, so every call failed with "column reference k is ambiguous" (HTTP 400) and nothing was counted.
 create or replace function public.usage_hit(p_keys text[]) returns void
 language plpgsql security definer set search_path = public as $$
-declare k text;
+declare v_key text;
 begin
   if p_keys is null or coalesce(array_length(p_keys, 1), 0) = 0 or array_length(p_keys, 1) > 12 then return; end if;
-  foreach k in array p_keys loop
-    if k ~ '^(open|tab:[a-z]{2,12}|feat:[a-z]{2,16})$' then
-      insert into usage_daily(day, k, n) values (current_date, k, 1)
-      on conflict (day, k) do update set n = usage_daily.n + 1 where usage_daily.n < 1000000;
+  foreach v_key in array p_keys loop
+    if v_key ~ '^(open|tab:[a-z]{2,12}|feat:[a-z]{2,16})$' then
+      insert into public.usage_daily as u (day, k, n) values (current_date, v_key, 1)
+      on conflict (day, k) do update set n = u.n + 1 where u.n < 1000000;
     end if;
   end loop;
 end $$;
