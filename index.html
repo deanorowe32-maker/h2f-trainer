@@ -35,6 +35,9 @@ html,body,button,a,input,select,textarea,label,[role=button],[data-a]{touch-acti
 .cxplan ul{margin:8px 0;padding-left:18px}.cxplan li{margin:3px 0}.cxplan .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.cxplan .cxok{color:var(--gold);font-weight:600;margin:6px 0 0}
 .fbbtn{margin-left:auto;min-width:44px;min-height:44px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:12px;cursor:pointer}
 .fbbtn:hover,.fbbtn:focus-visible{color:var(--gold)}#saveStat{margin-left:auto}#saveStat:empty{display:none}#saveStat:not(:empty)+.fbbtn{margin-left:4px}
+#gate{overflow-y:auto;align-items:safe center}
+#gate .gabout{margin:0;font:400 13px/1.45 var(--body);color:var(--ink-muted);text-align:center}
+#gate .glink{background:none;border:0;padding:0 2px;min-height:44px;font:600 13px var(--body);color:var(--gold,#e3b23c);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1342,6 +1345,8 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
   <button class="btn" type="submit">Unlock</button>
   </div>
   <div class="sub" id="gateSub">Enter the code you were given to open the app.</div>
+  <p class="gabout">H2F Trainer is a fitness and readiness app for U.S. Army Soldiers, built around the Army's Holistic Health and Fitness (H2F) program: workouts and PT plans, injury recovery exercises, AFT practice, nutrition, sleep and mental readiness. Independent app; not an official Army product.</p>
+  <p class="gabout">Questions or problems? <button type="button" class="glink" data-a="fbopen">Contact support</button></p>
 </form></div>
 <div class="fx-world" aria-hidden="true"><div class="fx-stars a"></div><div class="fx-stars b"></div><div class="fx-scan"></div><div class="fx-floor"><div class="fx-plane"><div class="fx-grid"></div></div></div></div>
 <header class="top"><div class="topin"><svg class="logo" viewBox="0 0 100 106" width="34" height="36" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="var(--logo-bg)"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="var(--gold)" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="var(--gold)" stroke-width="5.5"/></svg><div class="brand"><div class="mark" role="heading" aria-level="1">H2F Trainer</div></div><div id="saveStat" aria-live="polite"></div><button type="button" class="fbbtn" data-a="fbopen" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="fx-tele" id="fxTele" aria-hidden="true"></div></header>
@@ -1363,7 +1368,7 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 <div id="prSheet" hidden><div class="prbar"><button class="btn" type="button" data-a="prgo">Print</button><button class="btn ghost" type="button" data-a="prclose">Close</button><label><input type="checkbox" id="prSteps" data-f="prsteps"> Include steps and cues</label></div><div id="prDoc"></div></div>
 <div class="sheet" id="sqSheet" hidden style="z-index:77"><div class="panel" role="dialog" aria-label="Squad"><div id="sqBody"></div></div></div>
 <div class="sheet" id="tourSheet" hidden style="z-index:78"><div class="panel" role="dialog" aria-label="App tour"><div id="tourBody"></div></div></div>
-<div class="sheet" id="fbSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Send feedback"><div id="fbBody"></div></div></div>
+<div class="sheet" id="fbSheet" hidden style="z-index:110"><div class="panel" role="dialog" aria-label="Send feedback"><div id="fbBody"></div></div></div>
 <div class="sheet" id="rmdSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Reminders"><div id="rmdBody"></div></div></div>
 <div class="sheet" id="hsSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Help"><div id="hsBody"></div></div></div>
 <div class="sheet" id="pgSheet" hidden style="z-index:48"><div class="panel" role="dialog" aria-label="Integrator program"><div id="prBody"></div></div></div>
