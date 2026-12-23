@@ -8,7 +8,7 @@ import * as webpush from "jsr:@negrel/webpush@0.5.0";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const ORIGINS = ["https://h2ftrainer.com", "https://www.h2ftrainer.com", "https://h2f-trainer.vercel.app", "http://localhost:8765"];
-const PAGES = /^https:\/\/([a-z0-9-]+\.)?h2f-trainer\.pages\.dev$/; // Cloudflare Pages site and its preview branches
+const PAGES = /^https:\/\/(([a-z0-9-]+\.)?h2f-trainer\.pages\.dev|([a-z0-9-]+-)?h2f-trainer\.deanorowe32\.workers\.dev)$/; // Cloudflare site and its previews
 
 const PUSH_HOSTS = [/(^|\.)fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)push\.apple\.com$/, /(^|\.)notify\.windows\.com$/];
 const MSG = {

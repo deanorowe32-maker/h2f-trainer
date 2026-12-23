@@ -5,7 +5,7 @@
 // POST {dev, ctx, msgs:[{r:'u'|'a', t}]}  ->  {text, left}
 const ORIGINS = ["https://h2ftrainer.com", "https://www.h2ftrainer.com", "https://h2f-trainer.vercel.app", "http://localhost:8765"];
 const PREVIEW = /^https:\/\/h2f-trainer-git-[a-z0-9-]+-h2-f-trainer\.vercel\.app$/;
-const PAGES = /^https:\/\/([a-z0-9-]+\.)?h2f-trainer\.pages\.dev$/; // Cloudflare Pages site and its preview branches
+const PAGES = /^https:\/\/(([a-z0-9-]+\.)?h2f-trainer\.pages\.dev|([a-z0-9-]+-)?h2f-trainer\.deanorowe32\.workers\.dev)$/; // Cloudflare site and its previews
 const allowed = (o: string) => ORIGINS.includes(o) || PREVIEW.test(o) || PAGES.test(o);
 const PER_DEVICE = 20, PER_IP = 40, ALL = 1500; // questions a day
 const MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]; // tried in order; thinking is switched off so the whole budget goes to the reply
