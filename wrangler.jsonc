@@ -1,0 +1,7 @@
+// Cloudflare Workers static-assets site for h2ftrainer.com. No server code: every file is served as-is,
+// with headers from _headers. .assetsignore keeps tests, docs and server source off the public site.
+{
+  "name": "h2f-trainer",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

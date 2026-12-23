@@ -1,0 +1,17 @@
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+vercel.json
+node_modules
+tests
+docs
+tools
+supabase
+*.md
+*.py
+DESIGN-IS-*
+PATHFINDER-*
+PLAN-*
+.superpowers
