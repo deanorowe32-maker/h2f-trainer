@@ -1800,7 +1800,12 @@ function busyNow(){const m=document.getElementById('mini');if(m&&!m.hidden)retur
 function dataSig(o){try{return JSON.stringify(BK_KEYS.map(k=>o?o[k]:null))}catch(e){return ''}}
 addEventListener('storage',e=>{if(e.key!=='h2f.v1'||e.newValue==null||STALE)return;if(busyNow())return;
   let other=null;try{other=JSON.parse(e.newValue)}catch(_){return}if(dataSig(other)===dataSig(S))return;
-  STALE=true;location.reload()});
+  STALE=true;
+  /* Guard against two copies reloading each other forever: at most one automatic reload every 30 s per copy.
+     After that this copy stops saving and asks before refreshing. */
+  let ok=false;try{const t=+sessionStorage.getItem('h2f.sr')||0,now=Date.now();if(now-t>30000){sessionStorage.setItem('h2f.sr',String(now));ok=true}}catch(_){}
+  if(ok)location.reload();else staleBar()});
+function staleBar(){if(document.getElementById('staleBar'))return;const add=()=>document.body.insertAdjacentHTML('beforeend','<div class="updbar" id="staleBar" role="status"><span>Changed in another window</span><button type="button" class="btn small" data-a="updgo">Refresh</button></div>');if(document.body)add();else addEventListener('DOMContentLoaded',add)}
 function save(){if(STALE)return;
   try{const bk=makeBackup();if(lastBk===null)lastBk=bk;else if(bk!==lastBk){lastBk=bk;S.savedAt=Date.now()}}catch(e){}
   try{localStorage.setItem('h2f.v1',JSON.stringify(S))}catch(e){lsOK=false}

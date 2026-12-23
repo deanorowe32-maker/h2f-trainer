@@ -8,6 +8,8 @@ import * as webpush from "jsr:@negrel/webpush@0.5.0";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const ORIGINS = ["https://h2ftrainer.com", "https://www.h2ftrainer.com", "https://h2f-trainer.vercel.app", "http://localhost:8765"];
+const PAGES = /^https:\/\/([a-z0-9-]+\.)?h2f-trainer\.pages\.dev$/; // Cloudflare Pages site and its preview branches
+
 const PUSH_HOSTS = [/(^|\.)fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)push\.apple\.com$/, /(^|\.)notify\.windows\.com$/];
 const MSG = {
   wk: { title: "Today's workout is ready", body: "Open H2F Trainer and get after it.", url: "/#today" },
@@ -21,7 +23,7 @@ const MSG = {
 function cors(req: Request) {
   const o = req.headers.get("origin") || "";
   return {
-    "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0],
+    "Access-Control-Allow-Origin": ORIGINS.includes(o) || PAGES.test(o) ? o : ORIGINS[0],
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "content-type",
     "Vary": "Origin",
@@ -121,3 +123,4 @@ Deno.serve(async (req) => {
     return json(req, { error: String(e).slice(0, 120) }, 500);
   }
 });
+

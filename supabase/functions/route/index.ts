@@ -3,7 +3,8 @@
 // POST {pts:[[lat,lng],...]}  or  GET ?pts=lat,lng~lat,lng (";" also works)   ->  {pts:[[lat,lng],...], m:metres}
 const ORIGINS = ["https://h2ftrainer.com", "https://www.h2ftrainer.com", "https://h2f-trainer.vercel.app", "http://localhost:8765"];
 const PREVIEW = /^https:\/\/h2f-trainer-git-[a-z0-9-]+-h2-f-trainer\.vercel\.app$/;
-const allowed = (o: string) => ORIGINS.includes(o) || PREVIEW.test(o);
+const PAGES = /^https:\/\/([a-z0-9-]+\.)?h2f-trainer\.pages\.dev$/; // Cloudflare Pages site and its preview branches
+const allowed = (o: string) => ORIGINS.includes(o) || PREVIEW.test(o) || PAGES.test(o);
 function cors(req: Request) {
   const o = req.headers.get("origin") || "";
   return { "Access-Control-Allow-Origin": allowed(o) ? o : ORIGINS[0], "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Vary": "Origin" };
@@ -48,3 +49,4 @@ Deno.serve(async (req) => {
     return json(req, { error: String(e).slice(0, 120) }, 500);
   }
 });
+
