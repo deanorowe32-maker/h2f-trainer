@@ -11,7 +11,8 @@ const parse = (code, name, line = 0) => { try { new vm.Script(code, { filename: 
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
 check('every script in the app parses', scripts.length >= 3 ? scripts.flatMap((m) => parse(m[1], 'index.html', html.slice(0, m.index).split('\n').length - 1)) : ['expected at least 3 scripts, found ' + scripts.length]);
 check('the offline script parses', parse(sw, 'sw.js'));
-check('the page is complete', ['</html>', 'id="view"', 'id="gate"', "function render()"].filter((x) => !html.includes(x)).map((x) => 'missing ' + x));
+check('the page is complete', ['</html>', 'id="view"', 'id="welcome"', "function render()"].filter((x) => !html.includes(x)).map((x) => 'missing ' + x));
+check('the access code stays gone', ['gateCode', 'CODE_HASH'].filter((x) => html.includes(x)));
 check('no leftover merge marks', [['index.html', html], ['sw.js', sw]].filter(([, t]) => /^(<{7}|>{7}|={7})( |$)/m.test(t)).map(([f]) => f));
 
 // 2. phones will notice the update
