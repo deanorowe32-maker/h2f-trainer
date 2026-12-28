@@ -1382,6 +1382,23 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 <div class="sheet" id="infoSheet" hidden style="z-index:60"><div class="panel" role="dialog" aria-label="Exercise detail"><div id="infoBody"></div></div></div>
 
 <script>
+/* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
+   Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
+   error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
+var APP_V='c51',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var errSent={},errN=0;
+function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
+function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
+function errDev(){var u=navigator.userAgent;return (/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Other')+((/OS (\d+)_/.exec(u)||/Android (\d+)/.exec(u)||['',''])[1]?' '+(/OS (\d+)_/.exec(u)||/Android (\d+)/.exec(u))[1]:'')}
+function errReport(m,at){try{
+  if(!errHost()||localStorage.getItem('h2f.usage')==='off'||navigator.onLine===false)return;
+  m=errClean(m);if(m.length<3||/^Script error\.?$/.test(m)||errN>=5)return;if(at)m+=' @'+at;if(errSent[m])return;errSent[m]=1;errN++;
+  var tab='';try{tab=S.tab}catch(e){tab='boot'}
+  fetch(CLOUD.url+'/rest/v1/rpc/report_error',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({p_msg:m,p_screen:String(tab||''),p_ver:APP_V,p_dev:errDev()})}).catch(function(){})}catch(e){}}
+addEventListener('error',function(e){if(!e||!e.message)return;if(e.filename&&e.filename.indexOf(location.origin)!==0)return;errReport(e.message,e.lineno?e.lineno+':'+(e.colno||0):'')});
+addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&(r.name==='AbortError'||r.name==='NotAllowedError'))return;errReport('promise: '+((r&&r.message)||r))});
+</script>
+<script>
 const CATS={warmup:'Warm-up',power:'Power',barbell:'Barbell',hexbar:'Hex bar',dumbbell:'Dumbbell',kettlebell:'Kettlebell',landmine:'Landmine',plyo:'Plyometric',unilateral:'Unilateral',bodyweight:'Bodyweight',band:'Band',cooldown:'Cool-down',roll:'Foam rolling',conditioning:'Conditioning',pt:'PT'};
 const RXC={warmup:'1×10',power:'4×4',barbell:'4×6',hexbar:'4×6',dumbbell:'3×10',kettlebell:'4×10',landmine:'3×8',plyo:'3×5',unilateral:'3×8/side',bodyweight:'3×10',band:'3×15',cooldown:'2×30–45 s',conditioning:'20 min',pt:'2×10',roll:'60 s each side'};
 // id|name|cat|section(W warm-up, M main, C cool-down)|equipment|steps;..|cue
@@ -1918,8 +1935,8 @@ function viewUnit(){const row=(a,ic,t,d,cls='')=>`<button type="button" class="u
   <section class="grp sqtop"><div class="ulist">${row('sqopen','unit','Squad','Share your week with your leader. Leaders: see your Soldiers and send them a training plan.',' sqhero')}</div></section>
   ${rbCaseHtml()}
   <section class="grp"><h3>Your data</h3><p class="tag">Everything you log stays on this phone. There is no account. Nothing you log is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader. Make a backup before you change phones.</p>
-<p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged.</p>
-<div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts: ${useOn()?'On':'Off'}</button></div>
+<p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged. If the app hits an error, it sends the error, the screen, the app version and your phone type, so it can be fixed. Text and numbers from your logs are removed first.</p>
+<div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts and error reports: ${useOn()?'On':'Off'}</button></div>
 <div class="ulist">${row('bkopen','backup','Backup','Copy a backup code to move everything to a new phone.')}${row('fbopen','chat','Send feedback','Report a bug or suggest an idea to the creator.')}</div></section>
   <section class="grp"><h3>App</h3><div class="ulist">${row('shareapp','share','Share the app','Send H2F Trainer to another Soldier by text, email or QR code.')}${row('hsopen','home','Add to Home Screen','Open H2F Trainer full screen, like any other app.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup reminders, in your calendar or as notifications.')}${row('touropen','tour','App tour','A short video of the app, with captions. Earns a ribbon.')}${row('lockapp','lock','Lock app','Ask for the access code the next time the app opens.')}</div></section>`}
 
@@ -3769,7 +3786,6 @@ function sqHtml(){
   ${sqCheckHtml(ms)}${sqBoardHtml()}${ms.length?ms.map(m=>{const fl=sqFlags(m);return `<details class="cmx${fl.length?' sqatt':''}" id="sqm-${esc(m.k)}" open><summary><b>${esc(m.n)}${m.id?' · ID '+m.id:''}</b><small>${fl.length?'<span class="sqflag">Check in</span> ':''}${m.live?'<span class="lslive">Live</span> ':''}${m.isNew?'<span class="lslive">New</span> ':''}Summary from ${esc(jrLabel(m.d))}</small></summary><div style="margin:6px 0 10px">${fl.length?`<div class="sqwhy">${fl.map(esc).join(' · ')}</div>`:''}${sqLines(m).filter(x=>!/^Ribbons:/.test(x)).map(esc).join('<br>')||(m.rb?'':'No details shared.')}${rbMini(m)}</div><div class="row" style="margin:0">${m.live?`<button class="btn ghost" data-a="lsrm" data-v="${esc(m.lid)}">${lsArm==='rm'+m.lid?'Tap again to remove':'Remove'}</button>`:`<button class="btn ghost" data-a="sqrm" data-v="${esc(m.k)}">${sqArm===m.k?'Tap again to remove':'Remove'}</button>`}</div></details>`}).join(''):'<div class="empty">No Soldiers yet. Ask them to open Squad, copy their summary code, and send it to you.</div>'}
   <div class="note">Keep this roster private. It holds personal health information that Soldiers chose to share with you.</div>`}
 /* ---- Live squad (Supabase): summaries reach the leader without codes. Keys live in their own storage key, never in S or backups. ---- */
-var CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var lsMsg='',lsBusy=false,lsArm='';
 function lsKeyGen(){const b=new Uint8Array(32);crypto.getRandomValues(b);return [...b].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function lsGet(){let o=null;try{o=JSON.parse(localStorage.getItem('h2f.cloud')||'null')}catch(e){}o=o&&typeof o==='object'?o:{};const hx=k=>typeof k==='string'&&/^[0-9a-f]{64}$/.test(k);
@@ -3777,7 +3793,7 @@ function lsGet(){let o=null;try{o=JSON.parse(localStorage.getItem('h2f.cloud')||
 function lsSet(o){try{localStorage.setItem('h2f.cloud',JSON.stringify(o))}catch(e){}}
 async function lsRpc(fn,args){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
   try{const r=await fetch(CLOUD.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ac.signal});
-    if(!r.ok)throw new Error('server '+r.status);const tx=await r.text();return tx?JSON.parse(tx):null}finally{clearTimeout(t)}}
+    if(!r.ok){if(r.status!==429)errReport('server said '+fn+' failed',String(r.status));throw new Error('server '+r.status)}const tx=await r.text();return tx?JSON.parse(tx):null}finally{clearTimeout(t)}}
 function lsAgo(ts){if(!ts)return 'never';const m=Math.round((Date.now()-ts)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
 function lsFields(){return SQ_INC.filter(([k])=>S.squad.inc[k]).map(([,n])=>n)}
 async function lsPush(force){const o=lsGet();if(!o.mem||!o.mem.ok)return false;if(!force&&Date.now()-(o.mem.last||0)<3600e3)return false;
@@ -4820,7 +4836,7 @@ document.getElementById('gateForm').addEventListener('submit',async ev=>{
   ev.preventDefault();
   const v=document.getElementById('gateCode').value.trim().toUpperCase().replace(/\s+/g,''),err=document.getElementById('gateErr');
   let ok=false;try{ok=(await sha(v))===CODE_HASH}catch(e){err.textContent='This browser cannot check codes. Try another browser.';return}
-  if(ok){try{localStorage.setItem('h2f.access',CODE_HASH)}catch(e){}document.getElementById('gateCode').value='';err.textContent='';showGate(false);tourMaybe()}
+  if(ok){try{localStorage.setItem('h2f.access',CODE_HASH)}catch(e){}document.getElementById('gateCode').value='';err.textContent='';showGate(false);try{useHit('tab:'+S.tab)}catch(e){}tourMaybe()}
   else{err.textContent='That code is not right. Check it and try again.';document.getElementById('gateCode').select();const g=document.getElementById('gate');g.classList.remove('bad');void g.offsetWidth;g.classList.add('bad');clearTimeout(g._bt);g._bt=setTimeout(()=>g.classList.remove('bad'),900)}
 });
 document.getElementById('lockBtn').addEventListener('click',()=>{try{localStorage.removeItem('h2f.access')}catch(e){}showGate(true)});
@@ -5964,13 +5980,15 @@ function rmdPushable(){return 'serviceWorker' in navigator&&'PushManager' in win
    Only from the live site, and never when switched off in Unit, Your data. */
 function useOn(){try{return localStorage.getItem('h2f.usage')!=='off'}catch(e){return false}}
 let useQ=[],useT=0;
-function useHit(k){if(!useOn()||!/^(open|tab:[a-z]{2,12}|feat:[a-z]{2,16})$/.test(k)||!/^(www\.)?h2ftrainer\.com$/.test(location.hostname))return;
+function useHit(k){if(!useOn()||!unlocked()||!/^(open|tab:[a-z]{2,12}|feat:[a-z]{2,16})$/.test(k)||!/^(www\.)?h2ftrainer\.com$/.test(location.hostname))return;
   let o;try{o=JSON.parse(localStorage.getItem('h2f.useq')||'null')}catch(e){}const d=today();if(!o||o.d!==d||!Array.isArray(o.s))o={d,s:[]};
   const ks=o.s.includes('open')?[k]:['open',k];const nw=ks.filter(x=>!o.s.includes(x)&&!useQ.includes(x));if(!nw.length)return;
   useQ.push(...nw);clearTimeout(useT);useT=setTimeout(useFlush,3000)}
 async function useFlush(){if(!useQ.length||!navigator.onLine)return;const ks=useQ.slice(0,12);useQ=useQ.slice(12);
   try{await lsRpc('usage_hit',{p_keys:ks});let o;try{o=JSON.parse(localStorage.getItem('h2f.useq')||'null')}catch(e){}const d=today();if(!o||o.d!==d||!Array.isArray(o.s))o={d,s:[]};
     o.s=o.s.concat(ks).slice(-60);localStorage.setItem('h2f.useq',JSON.stringify(o))}catch(e){}if(useQ.length)useT=setTimeout(useFlush,3000)}
+/* The first screen is drawn before the lines above have run, so count it here. */
+try{useHit('tab:'+S.tab)}catch(e){}
 /* Feedback: a bug report or idea goes to the creator's server table. Nothing else is attached unless the Soldier adds contact info. */
 let fbMsg='',fbKind='bug',fbBusy=false,fbDone=false;
 function fbHtml(){if(fbDone)return `<h2>Thanks</h2><p class="tag">Your feedback was sent to the creator.</p><div class="row"><button class="btn" data-a="fbclose">Close</button></div>`;

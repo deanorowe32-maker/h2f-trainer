@@ -14,7 +14,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(600)
     pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(800)
     E = pg.evaluate
-    E("localStorage.setItem('h2f.access',CODE_HASH);showGate(false);tourMaybe()"); pg.wait_for_timeout(300)
+    E("localStorage.setItem('h2f.access',CODE_HASH);showGate(false);tourMaybe()"); pg.wait_for_timeout(700)
     check('first unlock shows the tour video', not pg.locator('#tourSheet').is_hidden() and pg.locator('#tourSheet video[src*="video/tour.mp4"]').count() == 1)
     check('video has a poster, controls and plays inline', E("(v=>!!v&&v.poster.includes('video/tour.jpg')&&v.controls&&v.playsInline)(document.querySelector('#tourSheet video'))"))
     pg.click('#tourSheet [data-a=tourdone]'); pg.wait_for_timeout(450)
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     E("S.tab='unit';render()"); pg.click('#view [data-a=touropen]'); pg.wait_for_timeout(200)
     check('App tour in Unit opens the video', not pg.locator('#tourSheet').is_hidden() and pg.locator('#tourSheet video').count() == 1)
     E("const v=document.querySelector('#tourSheet video');v.muted=true;v.play().catch(()=>{})"); pg.wait_for_timeout(300)
-    pg.click('#tourSheet [data-a=tourdone]'); pg.wait_for_timeout(200)
+    pg.click('#tourSheet [data-a=tourdone]'); pg.wait_for_function("document.getElementById('tourSheet').hidden&&getComputedStyle(document.getElementById('tourSheet')).display==='none'", timeout=8000)
     check('closing stops playback', E("!document.querySelector('#tourSheet video')||document.querySelector('#tourSheet video').paused"))
     pg.click('#view [data-a=touropen]'); pg.wait_for_timeout(200)
     E("const v=document.querySelector('#tourSheet video');v.muted=true;v.play().catch(()=>{})"); pg.wait_for_timeout(300)
@@ -34,9 +34,9 @@ with sync_playwright() as p:
         pg.set_viewport_size({'width':w,'height':h}); pg.wait_for_timeout(100)
         # a closing sheet fades out before it is gone: decide on the hidden attribute, not on what is still painted
         if E("document.getElementById('tourSheet').hidden"):
-            pg.wait_for_function("getComputedStyle(document.getElementById('tourSheet')).display==='none'", timeout=3000)
+            pg.wait_for_function("getComputedStyle(document.getElementById('tourSheet')).display==='none'", timeout=8000)
             pg.click('#view [data-a=touropen]')
-        pg.wait_for_timeout(450)
+        pg.wait_for_timeout(900)
         r = E("(()=>{const v=document.querySelector('#tourSheet video').getBoundingClientRect(),b=document.querySelector('#tourSheet [data-a=tourdone]').getBoundingClientRect(),p=document.querySelector('#tourSheet .panel').getBoundingClientRect();return {vw:v.width,vh:v.height,bb:b.bottom,pw:p.width,ih:innerHeight}})()")
         check(f'{w}x{h}: video box is tall like the video (no side bars)', abs(r['vh']/r['vw'] - 16/9) < 0.05)
         check(f'{w}x{h}: Start training is on screen without scrolling', r['bb'] <= r['ih'])

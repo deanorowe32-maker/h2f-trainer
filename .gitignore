@@ -2,3 +2,4 @@
 HANDOFF.md
 .superpowers/
 .wrangler
+__pycache__

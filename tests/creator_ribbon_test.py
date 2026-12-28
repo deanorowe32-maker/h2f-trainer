@@ -1,7 +1,14 @@
 """Creator codes: a box under Share the app; each private code unlocks one special ribbon (first: Creator, gold and black). Server on :8765."""
 import sys
 from playwright.sync_api import sync_playwright
-CODE = open('/home/claude/.creator_code').read().strip()
+import hashlib, os
+# The real codes are private and never in the repository. Where they are not on this machine, the test swaps in made-up
+# codes: the unlocking is tested the same way, and the checks that a real code is not in the app's text are skipped.
+REAL = os.path.exists('/home/claude/.creator_code')
+def code_for(f, n): return open(f).read().strip() if REAL else 'TEST-CODE-' + n
+def use(pg, rid, code):
+    if not REAL: pg.evaluate("([id,h])=>{CRE_CODES.find(c=>c.id===id).h=h}", [rid, hashlib.sha256(code.replace('-', '').upper().encode()).hexdigest()])
+CODE = code_for('/home/claude/.creator_code', 'CRE')
 fails = []
 def check(n, ok):
     print(('PASS ' if ok else 'FAIL ') + n)
@@ -12,6 +19,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
     pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     E = pg.evaluate
+    use(pg, 'cre', CODE)
     try:
         check('Creator ribbon exists, hidden', E("!!RB_BY.cre&&RB_BY.cre.area==='Hidden'&&RB_BY.cre.name==='Creator'"))
         check('says Built H2F Trainer', E("RB_BY.cre.rule").startswith('Built H2F Trainer'))
@@ -32,14 +40,14 @@ with sync_playwright() as p:
         check('Ribbon earned pop-up shows Creator', 'Creator' in E("document.getElementById('rbSheet').innerText"))
         check('kept in backup', E("cleanBackup(makeBackup()).rb.tally.cre") == 1)
         # Squad Leader: black and blue, its own code
-        SQL = open('/home/claude/.code_sql').read().strip()
+        SQL = code_for('/home/claude/.code_sql', 'SQL'); use(pg, 'sql', SQL)
         check('Squad Leader ribbon exists, hidden', E("!!RB_BY.sql&&RB_BY.sql.area==='Hidden'&&RB_BY.sql.name==='Squad Leader'"))
         check('Squad Leader is black and blue only', E("[...new Set(RB_BY.sql.stripes.map(x=>x[1]))].sort().join()") == 'bk,ro')
         E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true)"); E("document.querySelector('main [data-a=shareapp]').click()"); pg.wait_for_timeout(300)
         pg.fill('#creCode', SQL); E("document.querySelector('[data-a=crego]').click()"); pg.wait_for_timeout(1500)
         check('its code unlocks Squad Leader', E("!!S.rb.aw.sql"))
         for rid, name, cols in [('top', 'Top Performer', 'bk,go,sc'), ('irw', 'Iron Will', 'na,sc,wh')]:
-            code = open(f'/home/claude/.code_{rid}').read().strip()
+            code = code_for(f'/home/claude/.code_{rid}', rid.upper()); use(pg, rid, code)
             check(f'{name} exists, hidden, colours {cols}', E(f"!!RB_BY.{rid}&&RB_BY.{rid}.area==='Hidden'&&RB_BY.{rid}.name==='{name}'&&[...new Set(RB_BY.{rid}.stripes.map(x=>x[1]))].sort().join()==='{cols}'"))
             E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true)"); E("document.querySelector('main [data-a=shareapp]').click()"); pg.wait_for_timeout(300)
             pg.fill('#creCode', code); E("document.querySelector('[data-a=crego]').click()"); pg.wait_for_timeout(1500)

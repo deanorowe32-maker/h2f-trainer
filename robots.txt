@@ -1,0 +1,9 @@
+# Ahrefs' crawlers are not welcome: they add traffic and nothing for Soldiers.
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: AhrefsSiteAudit
+Disallow: /
+
+User-agent: *
+Disallow:

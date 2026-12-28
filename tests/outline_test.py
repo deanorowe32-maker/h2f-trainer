@@ -15,7 +15,7 @@ with sync_playwright() as p:
             pg = b.new_page(viewport={'width': 390, 'height': 844}, reduced_motion=rm); errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
             pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-            pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+            pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_selector('.tdwide>.erun .lk', state='attached', timeout=15000); pg.wait_for_timeout(600)
             if rm == 'reduce':
                 check('reduced motion: brackets stay still', pg.evaluate("[...document.querySelectorAll('.erun .lk')].every(e=>getComputedStyle(e).animationName==='none')"))
             else:
@@ -34,6 +34,7 @@ with sync_playwright() as p:
                     if m: still.append(f'{tab}: {m}')
                 check('every bordered box on every tab has the HUD outline' + (f' {still}' if still else ''), not still)
                 check('no outline inside a closed details box', pg.evaluate("(()=>{S.tab='train';render();return !document.querySelector('details>.erun')})()"))
+                pg.wait_for_selector('.erun', state='attached', timeout=15000)  # outlines are added on the next frame
                 check('outline does not catch taps', pg.evaluate("getComputedStyle(document.querySelector('.erun')).pointerEvents") == 'none')
                 check('last item in a card still has no bottom rule', pg.evaluate("(()=>{const it=[...document.querySelectorAll('.sec .item')].find(i=>i.nextElementSibling&&i.nextElementSibling.classList.contains('erun'));return !it||getComputedStyle(it).borderBottomWidth==='0px'})()"))
             check(f'no page errors ({rm})', not errs); pg.close()

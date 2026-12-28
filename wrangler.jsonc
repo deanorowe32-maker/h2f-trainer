@@ -3,5 +3,9 @@
 {
   "name": "h2f-trainer",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  // Runs before every publish. If it fails, nothing is published and the live version stays up.
+  "build": { "command": "node tools/gate.mjs" },
+  "assets": { "directory": "./" },
+  // Needed for branch preview links; "wrangler preview" refuses to run without it, even empty.
+  "previews": {}
 }

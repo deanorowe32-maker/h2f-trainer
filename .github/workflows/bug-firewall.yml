@@ -1,0 +1,21 @@
+name: Bug firewall
+on: push
+permissions:
+  contents: read
+concurrency:
+  group: firewall-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: node tools/gate.mjs
+      - run: pip install playwright==1.63.0 pillow && playwright install --with-deps chromium
+      - run: python tests/run_all.py
+      - name: Check the live site
+        if: github.ref == 'refs/heads/main'
+        run: python tests/live_check.py

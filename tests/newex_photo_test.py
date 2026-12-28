@@ -13,7 +13,8 @@ with sync_playwright() as p:
     pg.evaluate("openForm('lib')")
     check('form has start and finish photo pickers', pg.locator('#nxPhA').count() == 1 and pg.locator('#nxPhB').count() == 1)
     pg.fill('#nxName', 'Test Lunge'); pg.fill('#nxSteps', 'Step\nReturn')
-    pg.set_input_files('#nxPhA', '/tmp/a.png'); pg.set_input_files('#nxPhB', '/tmp/b.png')
+    shot = lambda n: {'name': n, 'mimeType': 'image/png', 'buffer': pg.screenshot(clip={'x': 0, 'y': 0, 'width': 200, 'height': 200})}
+    pg.set_input_files('#nxPhA', shot('a.png')); pg.set_input_files('#nxPhB', shot('b.png'))
     pg.wait_for_timeout(300)
     pg.click('[data-a="savex"]'); pg.wait_for_timeout(1200)
     id_ = pg.evaluate("(S.custom.find(c=>c.name==='Test Lunge')||{}).id")

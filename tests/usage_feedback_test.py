@@ -33,7 +33,7 @@ with sync_playwright() as p:
     check('no counts sent from localhost', hits == [])
     txt = E("document.getElementById('view').textContent")
     check('Your data explains the counts', 'counts which screens get opened each day' in txt and 'no name, ID or anything you logged' in txt)
-    check('off switch shows On', 'Anonymous usage counts: On' in txt)
+    check('off switch shows On', 'Anonymous usage counts and error reports: On' in txt)
     pg.close()
     # live-host behaviour: same code with the host check switched off for the test
     pg = page('localhost'); E = pg.evaluate
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     E("S.tab='unit';render()"); pg.wait_for_timeout(3600)
     n_before = len([k for b in hits for k in b])
     pg.click('[data-a=usetog]'); pg.wait_for_timeout(200)
-    check('switch turns counts off', 'Anonymous usage counts: Off' in E("document.getElementById('view').textContent") and E("localStorage.getItem('h2f.usage')") == 'off')
+    check('switch turns counts off', 'Anonymous usage counts and error reports: Off' in E("document.getElementById('view').textContent") and E("localStorage.getItem('h2f.usage')") == 'off')
     E("S.tab='mind';render();S.tab='sleep';render()"); pg.wait_for_timeout(3600)
     check('no counts when off', len([k for b in hits for k in b]) == n_before)
     # feedback
