@@ -239,6 +239,15 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sage-text)}
 .sggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.sggrid .nin{width:100%;min-width:0;box-sizing:border-box}.sgres{margin:8px 0 0;font:500 14px var(--body)}
 .sgpast{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.sgpast span:first-child{display:flex;flex-direction:column}.sgpast .btn{min-height:40px;padding:0 12px;margin-left:4px}
 #sgPrint{display:none}
+.opgo{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;margin:12px 0;padding:10px 14px;border:1px solid var(--gold);border-radius:var(--r)}.opgo:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opgo b{display:block;font:700 16px/1.3 var(--body)}.opgo small{display:block;color:var(--muted);font:400 14px/1.35 var(--body)}
+.opdoc{margin:12px 0;padding:18px 16px;background:#fff;color:#14201a;border-radius:8px;font:400 14px/1.45 var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.opdoc h3,.opdoc h4,.opdoc p{margin:0;color:#14201a}.opdoc h3{font:800 21px/1.15 var(--body);letter-spacing:0;text-transform:none}.opdoc h4{font:700 15px/1.3 var(--body);letter-spacing:0;text-transform:none}
+.opdoc header{display:flex;justify-content:space-between;gap:14px;padding-bottom:10px;border-bottom:3px solid #1d5038}.opdoc header>p{text-align:right;font-size:13px;color:#46534b}.opdoc header div p,.opdoc section>p{color:#46534b;font-size:13px}
+.opdoc .opbl{margin:12px 0 0;font-size:15px}.opdoc section{padding:12px 0;border-bottom:1px solid #d9dfda;break-inside:avoid}.opdoc .opnum{display:flex;align-items:center;gap:12px;margin:4px 0}.opdoc .opnum b{font:800 32px/1 var(--body);color:#1d5038}.opdoc .opnum span{font-size:13px;color:#46534b}
+.opdoc svg{display:block;width:100%;max-width:460px;height:auto}.opdoc .ax{font:500 10px var(--body);fill:#46534b}.opdoc footer{padding-top:10px;font-size:12px;color:#46534b}.opdoc .opna{margin-top:6px}
+.opsample{margin:-18px -16px 14px;padding:8px 16px;border-radius:8px 8px 0 0;background:#8a2d12;color:#fff;font:700 13px var(--body);text-align:center}
+@media print{html:has(body.sgp),body.sgp{background:#fff!important;min-height:0!important}body.sgp::before,body.sgp::after{display:none!important}@page{margin:12mm}#sgPrint .opdoc{margin:0;padding:0;border-radius:0;font-size:12px}#sgPrint .opsample{margin:0 0 10px;border-radius:0}#sgPrint .opdoc section{display:grid;grid-template-columns:210px 1fr;column-gap:18px;align-items:center;padding:8px 0}#sgPrint .opdoc section>*{grid-column:1}#sgPrint .opdoc section>svg{grid-column:2;grid-row:1/span 3}}
 @media print{body.sgp>*:not(#sgPrint){display:none!important}body.sgp>#sgPrint{display:block!important;color:#000;background:#fff;font:12px/1.4 sans-serif}#sgPrint table{width:100%;border-collapse:collapse}#sgPrint th,#sgPrint td{border:1px solid #000;padding:4px;text-align:left;vertical-align:top}}
 .aftneed{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.aftneed h4{margin:0 0 6px;font:700 16px var(--body)}
 .coach{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}.coach h3{margin:0 0 4px}.coachtip{padding:10px 0;border-top:1px solid var(--line)}.coachtip:first-of-type{border-top:0}.coachtip b{display:block;font:700 16px var(--body)}.coachtip p{margin:2px 0 8px}.coachtip .btn{min-height:40px}.coachnote{margin:4px 0 0}
@@ -1380,7 +1389,7 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c53',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c54',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -1929,11 +1938,12 @@ function viewUnit(){const row=(a,ic,t,d,cls='')=>`<button type="button" class="u
   return `<h2>Unit</h2><p>Work with your squad, keep your data safe and set up the app.</p>
   <section class="grp sqtop"><div class="ulist">${row('sqopen','unit','Squad','Share your week with your leader. Leaders: see your Soldiers and send them a training plan.',' sqhero')}</div></section>
   ${rbCaseHtml()}
-  <section class="grp"><h3>Your data</h3><p class="tag">Everything you log stays on this phone. There is no account. Nothing you log is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader. Make a backup before you change phones.</p>
+  <section class="grp"><h3>Your data</h3><p class="tag">Everything you log stays on this phone. There is no account. Nothing you log is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader, under a roster number instead of your name. Make a backup before you change phones.</p>
 <p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged. If the app hits an error, it sends the error, the screen, the app version and your phone type, so it can be fixed. Text and numbers from your logs are removed first.</p>
 <div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts and error reports: ${useOn()?'On':'Off'}</button></div>
 <div class="ulist">${row('bkopen','backup','Backup','Copy a backup code to move everything to a new phone.')}${row('fbopen','chat','Send feedback','Report a bug or suggest an idea to the creator.')}</div></section>
-  <section class="grp"><h3>App</h3><div class="ulist">${row('shareapp','share','Share the app','Send H2F Trainer to another Soldier by text, email or QR code.')}${row('hsopen','home','Add to Home Screen','Open H2F Trainer full screen, like any other app.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup reminders, in your calendar or as notifications.')}${row('touropen','tour','App tour','A short video of the app, with captions. Earns a ribbon.')}</div></section>`}
+  <section class="grp"><h3>App</h3><div class="ulist">${row('shareapp','share','Share the app','Send H2F Trainer to another Soldier by text, email or QR code.')}${row('hsopen','home','Add to Home Screen','Open H2F Trainer full screen, like any other app.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup reminders, in your calendar or as notifications.')}${row('touropen','tour','App tour','A short video of the app, with captions. Earns a ribbon.')}</div></section>
+  <p class="tag">${NOT_OFFICIAL}</p>`}
 
 function moreShow(){document.getElementById('moreList').innerHTML=TABS.filter(t=>!PRIMARY.includes(t[0])).map(([id,n])=>`<button type="button" data-a="tab" data-v="${id}" aria-current="${S.tab===id?'page':'false'}">${ico(id)}${n}</button>`).join('');document.getElementById('moreSheet').hidden=false}
 const GROUPED=['assess','nut','sleep','mind','spirit','creator'];
@@ -3085,7 +3095,9 @@ if(typeof S.curKey!=='string'||!/^\d{4}-\d\d-\d\d$/.test(S.curKey))S.curKey=mkey
 S.week=wkOff(S.curKey);
 if(S.week<0)wkGo(0);
 S.aft=Object.assign({age:'',sex:'',std:'g',hist:[]},S.aft||{});S.cft=Object.assign({hist:[],run:null},S.cft||{});S.goal=Object.assign({cur:null,past:[]},S.goal||{});S.ch=chClean(S.ch);S.aft.in=Object.assign({mdl:'',hrp:'',sdc:'',plk:'',run:''},S.aft.in||{});
-S.squad=Object.assign({name:'',members:[],unit:'',units:[]},S.squad||{});if(!Array.isArray(S.squad.units))S.squad.units=[];S.squad.inc=Object.assign({tr:1,sl:1,nu:1,aft:1,rb:1,ch:1,rk:0},S.squad.inc||{});
+S.squad=Object.assign({name:'',members:[],unit:'',units:[]},S.squad||{});if(!Array.isArray(S.squad.units))S.squad.units=[];S.squad.inc=Object.assign({tr:1,sl:0,nu:0,aft:1,rb:1,ch:1,rk:0},S.squad.inc||{});
+/* sleep and nutrition start off (c54): turned off once for everyone, then it is the Soldier's choice */
+if(S.squad.pv!==2){S.squad.inc.sl=0;S.squad.inc.nu=0;S.squad.pv=2}if(!Array.isArray(S.squad.log))S.squad.log=[];if(typeof S.squad.bl!=='string')S.squad.bl='';
 S.sleep=S.sleep||{wake:'06:00',checks:{date:'',v:[]}};
 S.sleep.log=S.sleep.log||{};S.sleep.meta=S.sleep.meta||{};
 if(S.sleep.checks.date!==today())S.sleep.checks={date:today(),v:[]};
@@ -3654,7 +3666,11 @@ function ruOwn(){const R=ruZero();sqMembersAll().forEach(m=>{R.n++;
   if(m.rb)R.rbc+=m.rb.length;
   if(sqFlags(m).length)R.att++});R.sl.s=Math.round(R.sl.s*10)/10;return R}
 function ruAdd(A,B){A.n+=B.n;A.rep+=B.rep;A.tr.n+=B.tr.n;A.tr.s+=B.tr.s;A.sl.n+=B.sl.n;A.sl.s=Math.round((A.sl.s+B.sl.s)*10)/10;A.sl.lo+=B.sl.lo;A.aft.n+=B.aft.n;A.aft.p+=B.aft.p;A.aft.s+=B.aft.s;A.att+=B.att;A.rbc=(A.rbc||0)+(B.rbc||0);return A}
-function ruAll(){const R=ruOwn();(S.squad.units||[]).forEach(u=>ruAdd(R,u));return R}
+/* Small groups would give a person away, so a unit under 5 (or a number that rests on fewer than 5 Soldiers) is sent and shown as a headcount only. */
+const RU_MIN=5;
+function ruMask(u){const R=JSON.parse(JSON.stringify(u)),z=ruZero();if(R.n<RU_MIN){R.hid=true;R.tr=z.tr;R.sl=z.sl;R.aft=z.aft;R.att=0;R.rbc=0;return R}
+  ['tr','sl','aft'].forEach(k=>{if(R[k].n<RU_MIN)R[k]=z[k]});if(R.rep<RU_MIN)R.att=0;return R}
+function ruAll(){const R=ruOwn();(S.squad.units||[]).forEach(u=>ruAdd(R,ruMask(u)));return R}
 function ruClean(o){
   if(!o||typeof o!=='object'||o.v!==1)return null;
   const str=(x,n)=>typeof x==='string'?x.replace(/[\u0000-\u001f]/g,'').trim().slice(0,n):'',int=(x,mx)=>Number.isFinite(x)&&x>=0?Math.min(mx,Math.round(x)):0,num=(x,mx)=>Number.isFinite(x)&&x>=0?Math.min(mx,Math.round(x*10)/10):0,ob=x=>x&&typeof x==='object'?x:{},dt=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)?x:'';
@@ -3664,7 +3680,7 @@ function ruClean(o){
   c.tr.s=int(tr.s,c.tr.n*99);c.sl.s=num(sl.s,c.sl.n*24);c.sl.lo=int(sl.lo,c.sl.n);c.aft.p=int(af.p,c.aft.n);c.aft.s=int(af.s,c.aft.n*500);
   return c}
 function ruLabel(){return (S.squad.unit||'').trim().slice(0,40)||(S.squad.name||'').trim().slice(0,40)||'Unit'}
-function ruCode(){return 'H2FRU1:'+JSON.stringify(Object.assign({v:1,u:ruLabel(),from:(S.squad.name||'').trim().slice(0,40),d:today()},ruAll()))}
+function ruCode(){return 'H2FRU1:'+JSON.stringify(Object.assign({v:1,u:ruLabel(),from:(S.squad.name||'').trim().slice(0,40),d:today()},ruMask(ruAll()),{hid:undefined}))}
 function ruAvg(s,n,unit){return n?(Math.round(s/n*10)/10)+(unit||''):'–'}
 function ruTiles(R){return `<div class="stats">
   <div><b>${R.n}</b><span>Soldiers</span></div>
@@ -3678,12 +3694,13 @@ function ruTrend(){let a=0,b=0,n=0,sa=0,sb=0,sn=0;const r=x=>Math.round(x*10)/10
   S.squad.members.forEach(m=>{if(!m.p)return;if(m.tr&&m.p.tr){a+=m.p.tr.c;b+=m.tr.c;n++}if(m.sl&&m.sl.n&&m.p.sl&&m.p.sl.n){sa+=m.p.sl.a;sb+=m.sl.a;sn++}});
   if(!n&&!sn)return '';
   return `<p class="tag">Against each Soldier's previous summary: ${[n?'workouts '+r(a/n)+' → '+r(b/n):'',sn?'sleep '+r(sa/sn)+' → '+r(sb/sn)+' h':''].filter(Boolean).join(', ')}.</p>`}
-function ruRow(name,sub,R,k){return `<tr><td><b>${esc(name)}</b>${sub?'<br><small>'+esc(sub)+'</small>':''}</td><td>${R.rep}/${R.n}</td><td>${ruAvg(R.tr.s,R.tr.n)}</td><td>${ruAvg(R.sl.s,R.sl.n)}</td><td>${R.aft.n?R.aft.p+'/'+R.aft.n:'–'}</td><td>${R.att}</td><td>${k?`<button class="x" data-a="rurm" data-v="${esc(k)}" aria-label="Remove ${esc(name)}">${sqArm==='u:'+k?'Sure?':'×'}</button>`:''}</td></tr>`}
+function ruRow(name,sub,R,k){if(k)R=ruMask(R);return `<tr><td><b>${esc(name)}</b>${sub?'<br><small>'+esc(sub)+'</small>':''}</td><td>${R.rep}/${R.n}</td><td>${ruAvg(R.tr.s,R.tr.n)}</td><td>${ruAvg(R.sl.s,R.sl.n)}</td><td>${R.aft.n?R.aft.p+'/'+R.aft.n:'–'}</td><td>${R.hid?'–':R.att}</td><td>${k?`<button class="x" data-a="rurm" data-v="${esc(k)}" aria-label="Remove ${esc(name)}">${sqArm==='u:'+k?'Sure?':'×'}</button>`:''}</td></tr>`}
 function ruHtml(){
   const Q=S.squad,U=Q.units||[],ms=Q.members,R=ruAll(),own=ruOwn();
   const att=ms.map(m=>[m,sqFlags(m)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
   const any=ms.length||U.length;
-  return `<p>Totals from the summaries your Soldiers sent you${U.length?' and the roll-ups from '+U.length+' unit'+(U.length===1?'':'s'):''}.</p>
+  return `<button type="button" class="opgo" data-a="sqmode" data-v="op"><span><b>Commander's one-pager</b><small>A 90-day trend to print or save as a PDF. No names.</small></span>${ico('chev')||'›'}</button>
+  <p>Totals from the summaries your Soldiers sent you${U.length?' and the roll-ups from '+U.length+' unit'+(U.length===1?'':'s'):''}.</p>
   ${any?ruTiles(R)+ruTrend():'<div class="empty">Nothing to total yet. Add Soldiers under My squad, or paste a unit roll-up below.</div>'}
   ${ms.length?`<h3 style="margin-top:16px">Needs attention</h3>${att.length?att.map(([m,f])=>`<div class="item" style="display:block"><b>${esc(m.n)}</b><div class="tag">${f.map(esc).join(' · ')}</div></div>`).join(''):'<div class="empty">No one on your roster is flagged.</div>'}
   <p class="tag">A Soldier is flagged for a summary older than 7 days, sleep averaging under 6 hours, no workouts finished, or an AFT below standard.</p>`:''}
@@ -3692,13 +3709,56 @@ function ruHtml(){
   <div class="form"><label class="wide">Unit name<input class="nin" type="text" id="ruUnit" maxlength="40" data-f="squnit" value="${esc(Q.unit||'')}" placeholder="e.g. 1st Squad, 2nd Platoon" autocomplete="off"></label></div>
   <textarea id="ruCode" readonly rows="3" style="width:100%;box-sizing:border-box;font:12px var(--mono)" aria-label="Roll-up code">${esc(ruCode())}</textarea>
   <div class="row"><button class="btn" data-a="rucopy"${any?'':' disabled'}>Copy roll-up to send</button></div><div class="note" id="ruSendMsg" hidden></div>
-  <p class="tag">The roll-up holds counts and averages only. No names and no individual results leave your phone.</p>
+  <p class="tag">The roll-up holds counts and averages only. No names and no individual results leave your phone. With fewer than ${RU_MIN} Soldiers it sends the headcount and nothing else, so nobody can be picked out.</p>
   <h3 style="margin-top:18px">Add a unit's roll-up</h3>
   <textarea id="ruIn" rows="3" style="width:100%;box-sizing:border-box;font:12px var(--mono)" placeholder="Paste a code that starts with H2FRU1:" aria-label="Paste roll-up code"></textarea>
   ${ruMsg?`<div class="note warn">${esc(ruMsg)}</div>`:''}
   <div class="row"><button class="btn" data-a="ruadd">Add unit</button><button class="btn ghost" data-a="sqclose">Close</button></div>
   <p class="tag">A newer roll-up from the same leader and unit replaces the old one.</p>`}
-function sqMeInner(){const m=sqMake(),L=sqLines(m);return `<b>${esc(m.n||'(add your name)')}</b>${m.id?' · ID '+m.id:''} · ${esc(jrLabel(m.d))}${L.length?'<br>'+L.map(esc).join('<br>'):'<br>Nothing selected to share.'}`}
+/* Commander's one-pager: weekly totals only, kept on the leader's phone. No names, no sleep, no nutrition. */
+let opEx=false;
+const OP_WK=13;
+function opClean(a){const int=(x,mx)=>Number.isFinite(x)&&x>=0?Math.min(mx,Math.round(x)):0;
+  return (Array.isArray(a)?a:[]).filter(r=>r&&typeof r==='object'&&/^\d{4}-\d\d-\d\d$/.test(r.w)).slice(-OP_WK*2).map(r=>{const n=int(r.n,1e5),tn=int(r.tn,n),an=int(r.an,n);return {w:r.w,n,rep:int(r.rep,n),tn,ts:int(r.ts,tn*99),an,ap:int(r.ap,an)}})}
+/* this week so far. A unit whose roll-up is over 7 days old still counts in the headcount, not as reporting. */
+function opNow(){const R=ruOwn();(S.squad.units||[]).forEach(u=>{const m=ruMask(u);if(sqAge(u.d)>7){m.rep=0;m.tr=ruZero().tr}ruAdd(R,m)});return {w:chWeekStart(today()),n:R.n,rep:R.rep,tn:R.tr.n,ts:R.tr.s,an:R.aft.n,ap:R.aft.p}}
+function opSnap(){const r=opNow(),L=S.squad.log;if(!r.n)return;const i=L.findIndex(x=>x.w===r.w);if(i>=0){if(JSON.stringify(L[i])===JSON.stringify(r))return;L[i]=r}else L.push(r);L.sort((a,b)=>a.w<b.w?-1:1);S.squad.log=L.slice(-OP_WK*2);save()}
+function opWeeks(){const w0=chMs(chWeekStart(today()));return Array.from({length:OP_WK},(_,i)=>chDk(w0-(OP_WK-1-i)*7*864e5))}
+/* made-up numbers for the example, the same every time */
+function opSample(){const rep=[52,58,61,60,66,71,69,74,78,76,81,83,84],tr=[2.1,2.2,2.5,2.4,2.6,2.8,2.9,2.8,3.1,3.2,3.1,3.4,3.5],ap=[78,78,79,80,80,83,84,84,86,87,87,89,90];
+  return opWeeks().map((w,i)=>({w,n:112,rep:rep[i],tn:rep[i],ts:Math.round(tr[i]*rep[i]),an:100,ap:ap[i]}))}
+const OP_M=[['Taking part','Soldiers who sent a summary in the week',r=>r.n>=RU_MIN?r.rep/r.n*100:null,'%',r=>`${r.rep} of ${r.n} Soldiers`],
+  ['Workouts a week','Average for each Soldier taking part',r=>r.tn>=RU_MIN?r.ts/r.tn:null,'',r=>`${r.tn} Soldiers sharing training`],
+  ['AFT pass rate','Latest score each Soldier saved in the app',r=>r.an>=RU_MIN?r.ap/r.an*100:null,'%',r=>`${r.ap} of ${r.an} passing`]];
+function opFmt(v,u){return u?Math.round(v)+u:(Math.round(v*10)/10).toFixed(1)}
+function opShort(w){return new Date(w+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function opChart(vals,u,name){const W=300,H=84,L=6,R=44,T=12,B=16,xs=i=>L+i*(W-L-R)/(OP_WK-1),mx=u?100:Math.max(5,Math.ceil(Math.max(...vals.filter(v=>v!==null)))),ys=v=>T+(1-v/mx)*(H-T-B);
+  let d='',pen=false;vals.forEach((v,i)=>{if(v===null){pen=false;return}d+=(pen?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1);pen=true});
+  const wk=opWeeks(),li=vals.reduce((a,v,i)=>v===null?a:i,-1);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)} by week: ${vals.map((v,i)=>v===null?'':opShort(wk[i])+' '+opFmt(v,u)).filter(Boolean).join(', ')}"><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#b9c2bb"/><line x1="${L}" x2="${W-R}" y1="${T}" y2="${T}" stroke="#e3e7e3"/><text x="${W-R+6}" y="${T+3}" class="ax">${mx}${u}</text><text x="${W-R+6}" y="${H-B+3}" class="ax">0</text>
+  <path d="${d}" fill="none" stroke="#1d5038" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${vals.map((v,i)=>v===null?'':`<circle cx="${xs(i).toFixed(1)}" cy="${ys(v).toFixed(1)}" r="${i===li?3.6:1.8}" fill="#1d5038"/>`).join('')}
+  <text x="${L}" y="${H-3}" class="ax">${opShort(wk[0])}</text><text x="${W-R}" y="${H-3}" class="ax" text-anchor="end">${opShort(wk[OP_WK-1])}</text></svg>`}
+function opDoc(ex){const log=ex?opSample():S.squad.log,wk=opWeeks(),rows=wk.map(w=>log.find(r=>r.w===w)||null),last=rows.filter(Boolean).pop()||{n:0,rep:0,tn:0,ts:0,an:0,ap:0};
+  const cards=OP_M.map(([name,sub,f,u,cnt])=>{const vals=rows.map(r=>r?f(r):null),pts=vals.map((v,i)=>[v,i]).filter(x=>x[0]!==null),a=pts[0],z=pts[pts.length-1];
+    if(!z)return `<section><h4>${name}</h4><p>${sub}</p><p class="opna">Not shown: fewer than ${RU_MIN} Soldiers shared this.</p></section>`;
+    const df=u?Math.round(z[0])-Math.round(a[0]):Math.round(z[0]*10)/10-Math.round(a[0]*10)/10,dt=Math.abs(u?df:Math.round(df*10)/10);
+    return `<section><h4>${name}</h4><p>${sub}</p><div class="opnum"><b>${opFmt(z[0],u)}</b><span>${pts.length<2?'First week. The trend builds from here.':(dt?(df>0?'Up ':'Down ')+dt+(u?' points':''):'No change')+' since '+opShort(wk[a[1]])}<br>${cnt(rows[z[1]])}</span></div>${opChart(vals,u,name)}</section>`}).join('');
+  const who=ex?'':(S.squad.name||'').trim(),bl=ex?'Taking part has grown every month since we started, and more Soldiers are passing the AFT.':(S.squad.bl||'').trim();
+  return `<article class="opdoc">${ex?'<div class="opsample">EXAMPLE ONLY: made-up numbers</div>':''}<header><div><h3>${esc(ex?'Example Company':ruLabel())}</h3><p>Fitness and readiness, last 90 days</p></div><p>${esc(jrLabel(today()))}${who?'<br>'+esc(who):''}</p></header>
+  ${bl?`<p class="opbl"><b>Bottom line:</b> ${esc(bl)}</p>`:''}${cards}
+  <footer><b>How to read this.</b> Sharing is voluntary and self-reported, so these numbers show the Soldiers who chose to take part, not the whole unit. Totals only: no names, no sleep or nutrition, and nothing based on fewer than ${RU_MIN} Soldiers. AFT results come from scores saved in the app, not record tests. Made with H2F Trainer (h2ftrainer.com), an independent app. Not an official Army product.</footer></article>`}
+function opHtml(){opSnap();const has=(S.squad.log||[]).some(r=>r.n>=RU_MIN),ex=opEx||!has;
+  return `<h2>Commander's one-pager</h2><div class="row" style="margin-top:0"><button class="btn ghost" data-a="sqmode" data-v="db">Back to Dashboard</button>${has?`<button class="btn ghost" data-a="opex">${opEx?'Show my unit':'See an example'}</button>`:''}</div>
+  ${has?'':`<div class="note">This is an example. Yours fills in once at least ${RU_MIN} Soldiers share with you, through a live squad, pasted codes or unit roll-ups.</div>`}
+  ${ex?'':`<div class="form"><label class="wide">Unit name<input class="nin" type="text" maxlength="40" data-f="squnit" value="${esc(S.squad.unit||'')}" placeholder="e.g. 2nd Platoon" autocomplete="off"></label>
+  <label class="wide">Bottom line (optional)<textarea class="nin" id="opBl" rows="2" maxlength="240" placeholder="One sentence your commander should remember">${esc(S.squad.bl||'')}</textarea></label></div>`}
+  <div id="opDoc">${opDoc(ex)}</div>
+  <div class="row"><button class="btn" data-a="opprint">Print or save as PDF</button><button class="btn ghost" data-a="sqclose">Close</button></div>
+  <p class="tag">${ex?'':'The trend gets one point a week, kept on this phone. Open the app at least once a week so none are missed. '}On iPhone, tap Print, then the share button on the preview to save a PDF.</p>`}
+document.addEventListener('input',ev=>{const t=ev.target,d=document.getElementById('opDoc');if(!d)return;if(t.id==='opBl'){S.squad.bl=t.value.slice(0,240);save()}else if(!t.dataset||t.dataset.f!=='squnit')return;setTimeout(()=>{d.innerHTML=opDoc(false)},0)});
+function opPrint(){let el=document.getElementById('sgPrint');if(!el){el=document.createElement('div');el.id='sgPrint';document.body.appendChild(el)}
+  el.innerHTML=document.getElementById('opDoc').innerHTML;document.body.classList.add('sgp');try{window.print()}catch(e){}setTimeout(()=>document.addEventListener('click',sgPrintOff,{once:true,capture:true}),0)}
+function sqMeInner(){const m=sqMake(),L=sqLines(m);return `<b>${esc(jrLabel(m.d))}</b>${L.length?'<br>'+L.map(esc).join('<br>'):'<br>Nothing selected to share.'}`}
 /* Leader PT plan sharing: the leader copies a plan code for the week; a Soldier pastes it to load that week. */
 var ptPend=null,ptArm=false,ptMsg='';
 var ptSpan=1;
@@ -3759,16 +3819,18 @@ function ptBanner(){const f=S.ptFrom;if(!f)return '';const multi=S.ptPrev&&S.ptP
 function sqHtml(){
   const Q=S.squad;
   const head=`<h2>Squad</h2><div class="chips cats" role="group" aria-label="Squad view"><button class="chip" aria-pressed="${sqMode==='me'}" data-a="sqmode" data-v="me">Share my week</button><button class="chip" aria-pressed="${sqMode==='sq'}" data-a="sqmode" data-v="sq">My squad (${sqMembersAll().length})</button><button class="chip" aria-pressed="${sqMode==='pt'}" data-a="sqmode" data-v="pt">Training plan</button><button class="chip" aria-pressed="${sqMode==='db'}" data-a="sqmode" data-v="db">Dashboard</button></div>`;
+  if(sqMode==='op')return opHtml();
   if(sqMode==='db')return head+ruHtml();
   if(sqMode==='pt')return head+ptHtml();
   if(sqMode==='me')return head+`<p>Sharing is your choice. Nothing leaves your phone unless you join your leader's live squad or copy this code and send it yourself.</p>
-  <div class="form"><label class="wide">Your name or rank and name<input class="nin" type="text" maxlength="40" data-f="sqname" value="${esc(Q.name)}" placeholder="e.g. SPC Smith" autocomplete="off"></label></div>
-  <div class="tag" style="margin-top:8px">Include in the summary</div>
+  <div class="tag" style="margin-top:8px">Include in the summary. Sleep and nutrition stay off unless you turn them on.</div>
   <div class="chips" role="group" aria-label="Include">${SQ_INC.map(([k,n])=>`<button class="chip" aria-pressed="${!!Q.inc[k]}" data-a="sqinc" data-v="${k}">${n}</button>`).join('')}</div>
   <h3 style="margin-top:14px">What your leader will see</h3>
   <div class="res" id="sqPrev">${sqMeInner()}</div>
   ${lsMeHtml()}
   <h3 style="margin-top:16px">Or send a code</h3>
+  <p class="tag">Goes straight to your leader in your own message, never through the squad server. Your name is part of it.</p>
+  <div class="form"><label class="wide">Your name or rank and name<input class="nin" type="text" maxlength="40" data-f="sqname" value="${esc(Q.name)}" placeholder="e.g. SPC Smith" autocomplete="off"></label></div>
   <textarea id="sqCode" readonly rows="4" style="width:100%;box-sizing:border-box;margin-top:10px;font:12px var(--mono)" aria-label="Summary code">${esc(sqCode())}</textarea>
   <div class="row"><button class="btn" data-a="sqcopy" data-v="sqCode">Copy message to send</button><button class="btn ghost" data-a="sqclose">Close</button></div><div class="note" id="sqSendMsg" hidden></div>
   <p class="tag">Copy the message, then paste it into a text or email to your leader. Your leader pastes it under My squad in their app. It covers the last 7 days and holds only what you selected. Journals are never included.</p>`;
@@ -3777,7 +3839,7 @@ function sqHtml(){
   <textarea id="sqIn" rows="3" style="width:100%;box-sizing:border-box;font:12px var(--mono)" placeholder="Paste a code that starts with H2FSQ1:" aria-label="Paste summary code"></textarea>
   ${sqMsg?`<div class="note warn">${esc(sqMsg)}</div>`:''}
   <div class="row"><button class="btn" data-a="sqadd">Add to my squad</button>${ms.length?'<button class="btn ghost" data-a="print" data-k="sq">Print roster</button>':''}<button class="btn ghost" data-a="sqclose">Close</button></div>
-  ${sqCheckHtml(ms)}${sqBoardHtml()}${ms.length?ms.map(m=>{const fl=sqFlags(m);return `<details class="cmx${fl.length?' sqatt':''}" id="sqm-${esc(m.k)}" open><summary><b>${esc(m.n)}${m.id?' · ID '+m.id:''}</b><small>${fl.length?'<span class="sqflag">Check in</span> ':''}${m.live?'<span class="lslive">Live</span> ':''}${m.isNew?'<span class="lslive">New</span> ':''}Summary from ${esc(jrLabel(m.d))}</small></summary><div style="margin:6px 0 10px">${fl.length?`<div class="sqwhy">${fl.map(esc).join(' · ')}</div>`:''}${sqLines(m).filter(x=>!/^Ribbons:/.test(x)).map(esc).join('<br>')||(m.rb?'':'No details shared.')}${rbMini(m)}</div><div class="row" style="margin:0">${m.live?`<button class="btn ghost" data-a="lsrm" data-v="${esc(m.lid)}">${lsArm==='rm'+m.lid?'Tap again to remove':'Remove'}</button>`:`<button class="btn ghost" data-a="sqrm" data-v="${esc(m.k)}">${sqArm===m.k?'Tap again to remove':'Remove'}</button>`}</div></details>`}).join(''):'<div class="empty">No Soldiers yet. Ask them to open Squad, copy their summary code, and send it to you.</div>'}
+  ${sqCheckHtml(ms)}${sqBoardHtml()}${ms.length?ms.map(m=>{const fl=sqFlags(m);return `<details class="cmx${fl.length?' sqatt':''}" id="sqm-${esc(m.k)}" open><summary><b>${esc(m.n)}${m.id?' · ID '+m.id:''}</b><small>${fl.length?'<span class="sqflag">Check in</span> ':''}${m.live?'<span class="lslive">Live</span> ':''}${m.isNew?'<span class="lslive">New</span> ':''}Summary from ${esc(jrLabel(m.d))}</small></summary><div style="margin:6px 0 10px">${fl.length?`<div class="sqwhy">${fl.map(esc).join(' · ')}</div>`:''}${sqLines(m).filter(x=>!/^Ribbons:/.test(x)).map(esc).join('<br>')||(m.rb?'':'No details shared.')}${rbMini(m)}</div>${m.live?`<div class="form"><label class="wide">Name (kept on this phone only)<input class="nin" data-lsnm="${esc(m.lid)}" maxlength="30" autocomplete="off" value="${esc((lsGet().names||{})[m.lid]||'')}" placeholder="e.g. SPC Smith"></label></div>`:''}<div class="row" style="margin:0">${m.live?`<button class="btn ghost" data-a="lsrm" data-v="${esc(m.lid)}">${lsArm==='rm'+m.lid?'Tap again to remove':'Remove'}</button>`:`<button class="btn ghost" data-a="sqrm" data-v="${esc(m.k)}">${sqArm===m.k?'Tap again to remove':'Remove'}</button>`}</div></details>`}).join(''):'<div class="empty">No Soldiers yet. Ask them to open Squad, copy their summary code, and send it to you.</div>'}
   <div class="note">Keep this roster private. It holds personal health information that Soldiers chose to share with you.</div>`}
 /* ---- Live squad (Supabase): summaries reach the leader without codes. Keys live in their own storage key, never in S or backups. ---- */
 var lsMsg='',lsBusy=false,lsArm='';
@@ -3812,48 +3874,56 @@ async function hmRpc(fn,args){for(let i=0;i<2;i++){const pass=await hmPass(i>0),
     if(r.s===200&&r.j)return r.j.ok;if(r.s===401)continue;if(r.s===429)throw hmErr(HM_TXT.cap);errReport('server said '+fn+' failed',String(r.s));throw new Error('server '+r.s)}
   throw hmErr(HM_TXT.failed)}
 function lsAgo(ts){if(!ts)return 'never';const m=Math.round((Date.now()-ts)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
+/* roster number: 1 to 999, given out by the leader */
+function lsNum(x){const n=/^\s*#?\s*0*(\d{1,3})\s*$/.exec(String(x==null?'':x));return n&&+n[1]>0?n[1]:''}
 function lsFields(){return SQ_INC.filter(([k])=>S.squad.inc[k]).map(([,n])=>n)}
 async function lsPush(force){const o=lsGet();if(!o.mem||!o.mem.ok)return false;if(!force&&Date.now()-(o.mem.last||0)<3600e3)return false;
-  const nm=(S.squad.name||'').trim();if(!nm)return false;let sent=false;
-  try{const t=await lsRpc('push_summary',{p_squad:o.mem.sid,p_member_key:o.mk,p_name:nm,p_summary:sqMake()});const p=lsGet();
-    if(t===null){lsMsg=`You're no longer in ${p.mem?p.mem.sname:'the squad'}. Your leader removed you or deleted the squad.`;p.mem=null}else if(p.mem){p.mem.last=Date.now();sent=true;if(force)lsMsg='Sent.'}
+  if(!lsNum(o.num))return false;let sent=false;const sm=sqMake();delete sm.n;delete sm.id;/* the server gets a roster number, never a name */
+  try{const t=await lsRpc('push_summary',{p_squad:o.mem.sid,p_member_key:o.mk,p_name:'#'+o.num,p_summary:sm});const p=lsGet();
+    if(t===null){lsMsg=`You're no longer in ${p.mem?p.mem.sname:'the squad'}. Your leader removed you or deleted the squad, or nothing was sent for 30 days.`;p.mem=null}else if(p.mem){p.mem.last=Date.now();sent=true;if(force)lsMsg='Sent.'}
     lsSet(p)}catch(e){if(force)lsMsg="Couldn't reach the squad server. It will try again next time you open the app."}
   if(document.getElementById('sqSheet')&&!document.getElementById('sqSheet').hidden)sqShow();return sent}
 function lsMeHtml(){const o=lsGet(),f=lsFields();
   if(o.mem&&!o.mem.ok)return `<section class="lsbox"><h3>Live squad</h3><p>You joined <b>${esc(o.mem.sname)}</b>. Nothing has been sent yet.</p>
-  <p class="tag">${f.length?`It will get: ${esc(f.join(', '))}.`:'Only your name will be shared.'} Change this above first if you like. Not your squad? Tap Cancel.</p>
+  <p class="tag">${f.length?`It will get: ${esc(f.join(', '))}.`:'Only your roster number will be shared.'} Change this above first if you like. Not your squad? Tap Cancel.</p>
   <div class="row"><button class="btn" data-a="lsshare">Share these with ${esc(o.mem.sname)}</button><button class="btn ghost" data-a="lscancel">Cancel</button></div>${lsMsg?`<div class="note">${esc(lsMsg)}</div>`:''}</section>`;
-  if(o.mem)return `<section class="lsbox"><h3>Live squad</h3><p><b>Shared with ${esc(o.mem.sname)}</b><br><span class="tag">Last sent ${lsAgo(o.mem.last)}. It sends again when you open the app, at most once an hour.</span></p>
+  if(o.mem)return `<section class="lsbox"><h3>Live squad</h3><p><b>Shared with ${esc(o.mem.sname)}</b> as Soldier #${esc(o.num||'?')}<br><span class="tag">Last sent ${lsAgo(o.mem.last)}. It sends again when you open the app, at most once an hour.</span></p>
   <div class="row"><button class="btn ghost" data-a="lssend">Send now</button><button class="btn ghost" data-a="lsleave">${lsArm==='leave'?'Tap again to leave':'Leave squad'}</button></div>${lsMsg?`<div class="note">${esc(lsMsg)}</div>`:''}</section>`;
-  return `<section class="lsbox"><h3>Live squad</h3><p class="tag">Join your leader's squad and this summary is sent for you automatically, no codes to copy. Only your leader can read it.</p>
-  <div class="form"><label class="wide">Squad join code<input class="nin" id="lsCode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. K7QM-2PXD"></label></div>
-  <p class="tag">${f.length?`You'll share: ${esc(f.join(', '))}. Change this above any time.`:'Nothing is selected above, so only your name will be shared.'}${(S.squad.name||'').trim()?'':' Add your name above first.'}</p>
+  return `<section class="lsbox"><h3>Live squad</h3><p class="tag">Join your leader's squad and this summary is sent for you automatically, no codes to copy. The server stores your roster number, never your name, and deletes it 30 days after your last update. Only your leader can read it.</p>
+  <div class="form"><label class="wide">Squad join code<input class="nin" id="lsCode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="e.g. K7QM-2PXD"></label><label class="wide">Your roster number, from your leader<input class="nin" id="lsNo" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(o.num||'')}" placeholder="e.g. 7"></label></div>
+  <p class="tag">${f.length?`You'll share: ${esc(f.join(', '))}. Change this above any time.`:'Nothing is selected above, so only your roster number will be shared.'}</p>
   <div class="row"><button class="btn" data-a="lsjoin"${lsBusy?' disabled':''}>Join</button></div>${lsMsg?`<div class="note">${esc(lsMsg)}</div>`:''}</section>`}
+/* names live only on the leader's phone (h2f.cloud, never in backups), matched to the server's random member id */
+function lsWho(o,r){const no=lsNum(r.name),nm=o.names&&typeof o.names==='object'?String(o.names[r.id]||''):'';return ((nm?nm+(no?' (#'+no+')':''):no?'Soldier #'+no:'Soldier')).slice(0,40)}
 function lsLive(){const o=lsGet();if(!o.lead)return [];return o.cache.rows.map(r=>{const d=String(r.updated_at||r.joined_at||'').slice(0,10);
-  const c=sqClean(Object.assign({},r.summary&&typeof r.summary==='object'?r.summary:{},{v:1,n:String(r.name||'').slice(0,40),d:(r.summary&&r.summary.d)||d}))||{v:1,n:String(r.name||'Soldier').slice(0,40),id:'',d};
+  const c=sqClean(Object.assign({},r.summary&&typeof r.summary==='object'?r.summary:{},{v:1,n:lsWho(o,r),d:(r.summary&&r.summary.d)||d}))||{v:1,n:lsWho(o,r),id:'',d};
   if(c.d>today())c.d=today();
   return Object.assign(c,{live:true,lid:String(r.id||''),k:'live-'+String(r.id||''),isNew:Date.now()-Date.parse(r.joined_at||0)<7*864e5})})}
 /* live and pasted members are never merged by name, so nobody can hide a Soldier by joining under their name */
 function sqMembersAll(){return S.squad.members.concat(lsLive())}
 function lsLeadHtml(){const o=lsGet();
-  if(!o.lead)return `<section class="lsbox"><h3>Live squad</h3><p class="tag">Create a squad and give Soldiers the join code. Their summaries then arrive here on their own.</p>
-  <div class="form"><label class="wide">Squad name<input class="nin" id="lsName" maxlength="40" autocomplete="off" value="${esc((S.squad.unit||'').trim())}" placeholder="e.g. 2nd Squad, 1st Platoon"></label></div>
+  if(!o.lead)return `<section class="lsbox"><h3>Live squad</h3><p class="tag">Create a squad, then give each Soldier the join code and a roster number. Their summaries arrive here on their own. Names never go to the server: you add them here, and they stay on this phone.</p>
+  <div class="form"><label class="wide">Squad name<input class="nin" id="lsName" maxlength="40" autocomplete="off" placeholder="e.g. Morning Crew"></label></div>
+  <p class="tag">Pick a nickname, not your unit's name. Soldiers see it when they join.</p>
   <div class="row"><button class="btn" data-a="lscreate"${lsBusy?' disabled':''}>Create squad</button></div>
   <details class="cmx"><summary><b>Moving to a new phone?</b><small>Paste your leader key</small></summary><div class="form"><label class="wide">Leader key<input class="nin" id="lsKeyIn" autocomplete="off" spellcheck="false"></label></div><div class="row"><button class="btn ghost" data-a="lsadopt">Use this key</button></div></details>${lsMsg?`<div class="note">${esc(lsMsg)}</div>`:''}</section>`;
   const c=o.lead.code||'',code=c.length===8?c.slice(0,4)+'-'+c.slice(4):c;
   return `<section class="lsbox"><h3>Live squad: ${esc(o.lead.name)}</h3><p>Join code <b class="lscode">${esc(code)}</b></p><p class="tag">${o.cache.rows.length} Soldier${o.cache.rows.length===1?'':'s'} joined · updated ${lsAgo(o.cache.at)}</p>
   <div class="row"><button class="btn ghost" data-a="lscopy">Copy join message</button><button class="btn ghost" data-a="lsrefresh"${lsBusy?' disabled':''}>Refresh</button></div>
   <details class="cmx"><summary><b>Squad settings</b><small>Reset code, leader key, delete</small></summary><div class="row"><button class="btn ghost" data-a="lsreset">${lsArm==='reset'?'Tap again to reset':'Reset join code'}</button><button class="btn ghost" data-a="lskey">Copy leader key</button><button class="btn ghost" data-a="lsdel">${lsArm==='del'?'Tap again to delete':'Delete squad'}</button></div>
-  <p class="tag">Your leader key lets any phone run this squad and read its summaries. Keep it private. Deleting the squad removes every Soldier's data from the server.</p></details>${lsMsg?`<div class="note">${esc(lsMsg)}</div>`:''}</section>`}
-async function lsRefresh(){const o=lsGet();if(!o.lead)return;lsBusy=true;
-  try{const r=await lsRpc('leader_roster',{p_squad:o.lead.sid,p_leader_key:o.lk});const p=lsGet();if(r===null){p.lead=null;p.cache={at:0,rows:[]};lsMsg='This squad no longer exists on the server.'}else{p.cache={at:Date.now(),rows:Array.isArray(r)?r.slice(0,60):[]}}lsSet(p)}
+  <p class="tag">Your leader key lets any phone run this squad and read its summaries. Keep it private. Deleting the squad removes every Soldier's data from the server. Data also deletes itself 30 days after a Soldier's last update.</p></details>${lsMsg?`<div class="note">${esc(lsMsg)}</div>`:''}</section>`}
+async function lsRefresh(quiet){const o=lsGet();if(!o.lead)return;lsBusy=true;
+  try{const r=await lsRpc('leader_roster',{p_squad:o.lead.sid,p_leader_key:o.lk});const p=lsGet();if(r===null){p.lead=null;p.cache={at:0,rows:[]};lsMsg='This squad no longer exists on the server.'}else{p.cache={at:Date.now(),rows:Array.isArray(r)?r.slice(0,60):[]};if(p.names)Object.keys(p.names).forEach(k=>{if(!p.cache.rows.some(x=>x.id===k))delete p.names[k]})}lsSet(p);opSnap()}
   catch(e){lsMsg="Couldn't reach the squad server. Showing the last roster saved on this phone."}
-  lsBusy=false;sqShow()}
+  lsBusy=false;if(!quiet||!document.getElementById('sqSheet').hidden)sqShow()}
+document.addEventListener('change',ev=>{const t=ev.target,id=t.dataset&&t.dataset.lsnm;if(!id)return;const o=lsGet(),v=t.value.replace(/[\u0000-\u001f]/g,'').trim().slice(0,30);o.names=o.names&&typeof o.names==='object'?o.names:{};if(v)o.names[id]=v;else delete o.names[id];lsSet(o);
+  const h=t.closest('details').querySelector('summary b'),m=lsLive().find(x=>x.lid===id);if(h&&m)h.textContent=m.n});
 async function lsAct(a,v){const o=lsGet();lsMsg='';
   try{
-  if(a==='lsjoin'){const code=(document.getElementById('lsCode')||{}).value||'',nm=(S.squad.name||'').trim();if(!nm){lsMsg='Add your name or rank and name first.';sqShow();return}
-    if(code.replace(/[^A-Za-z0-9]/g,'').length!==8){lsMsg='Join codes have 8 letters and numbers, like K7QM-2PXD.';sqShow();return}
-    lsBusy=true;sqShow();const r=await hmRpc('join_squad',{p_code:code,p_member_key:o.mk,p_name:nm});lsBusy=false;
+  if(a==='lsjoin'){const code=(document.getElementById('lsCode')||{}).value||'',no=lsNum((document.getElementById('lsNo')||{}).value),keep=m=>{lsMsg=m;sqShow();const c=document.getElementById('lsCode');if(c)c.value=code};
+    if(code.replace(/[^A-Za-z0-9]/g,'').length!==8)return keep('Join codes have 8 letters and numbers, like K7QM-2PXD.');
+    if(!no)return keep('Add the roster number your leader gave you, 1 to 999.');o.num=no;lsSet(o);
+    lsBusy=true;sqShow();const r=await hmRpc('join_squad',{p_code:code,p_member_key:o.mk,p_name:'#'+no});lsBusy=false;
     if(!r){lsMsg="That code didn't work. Check it with your leader.";sqShow();return}
     const p=lsGet();p.mem={sid:r.squad_id,sname:String(r.squad_name||'your squad').slice(0,40),last:0,ok:false};lsSet(p);sqShow();return}
   if(a==='lsshare'&&o.mem){o.mem.ok=true;lsSet(o);if(await lsPush(true))lsMsg='Shared with '+o.mem.sname+'. Your summary was sent.';sqShow();return}
@@ -3866,7 +3936,7 @@ async function lsAct(a,v){const o=lsGet();lsMsg='';
     const r=await lsRpc('my_squad',{p_leader_key:k});if(!r){lsMsg='No squad uses that key.';sqShow();return}const p=lsGet();p.lk=k;p.lead={sid:r.squad_id,name:r.name,code:r.join_code};lsSet(p);await lsRefresh();return}
   if(!o.lead)return;
   if(a==='lsrefresh'){await lsRefresh();return}
-  if(a==='lscopy'){const c=o.lead.code;gtCopy(`Join ${o.lead.name} in H2F Trainer: open Unit, Squad, Share my week, and enter join code ${c.slice(0,4)}-${c.slice(4)}`);return}
+  if(a==='lscopy'){const c=o.lead.code;gtCopy(`Join ${o.lead.name} in H2F Trainer: open Unit, Squad, Share my week, and enter join code ${c.slice(0,4)}-${c.slice(4)}. Your roster number is: `);return}
   if(a==='lskey'){gtCopy(o.lk);lsMsg='Leader key copied. Anyone with it can run this squad, so keep it private.';sqShow();return}
   if(a==='lsreset'){if(lsArm!=='reset'){lsArm='reset';sqShow();return}lsArm='';const c=await lsRpc('reset_code',{p_squad:o.lead.sid,p_leader_key:o.lk});const p=lsGet();if(c&&p.lead){p.lead.code=c;lsSet(p);lsMsg='New join code made. The old one no longer works.'}sqShow();return}
   if(a==='lsdel'){if(lsArm!=='del'){lsArm='del';sqShow();return}lsArm='';await lsRpc('delete_squad',{p_squad:o.lead.sid,p_leader_key:o.lk});const p=lsGet();p.lead=null;p.cache={at:0,rows:[]};lsSet(p);lsMsg='Squad deleted from the server.';sqShow();return}
@@ -4379,6 +4449,7 @@ function viewSpirit(){
   ${huddleHtml()}
   ${spiritHelpHtml()}`}
 
+const NOT_OFFICIAL='H2F Trainer is an independent app made by a Soldier. It is not an official Army product, and the Army does not endorse it.';
 function viewCreator(){
   return `<h2>From the Creator</h2>
   <h3>Dedicated to Total Soldier Readiness</h3>
@@ -4388,6 +4459,7 @@ function viewCreator(){
   <h3>Get in Touch / Collaboration</h3>
   <p><b>SFC Deano Rowe</b><br>U.S. Army<br>Email: <a href="mailto:Deano.g.rowe.mil@army.mil" data-egg="1">Deano.g.rowe.mil@army.mil</a></p>
   <p><b>Lead from the front. Train with purpose.</b></p>
+  <p class="tag">${NOT_OFFICIAL}</p>
 `}
 
 /* ===== Ruck & Run: plan a route on a map, then track it with GPS. Leaflet is bundled in /vendor; map pictures come from
@@ -4834,7 +4906,7 @@ function hashSync(){try{if(!TABS.some(t=>t[0]===S.tab)||/^#(ex|gt)=/.test(locati
   if(!hashReady){location.replace(want);hashReady=true}else location.hash=want}catch(e){}}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==S.tab){document.querySelectorAll('.sheet:not([hidden])').forEach(x=>x.hidden=true);FX.view=true;S.tab=h;render();scrollTo(0,0)}});
 try{render()}catch(e){if(S.tab==='today')throw e;const bad=S.tab;S.tab='today';render();const v=document.getElementById('view');if(v)v.insertAdjacentHTML('afterbegin',`<div class="note warn" role="alert" style="margin-bottom:12px"><b>The ${esc(bad)} screen hit an error, so the app opened Today instead.</b> Your data is safe. Please send this to the app's developer: <code style="word-break:break-word">${esc((e&&e.message)||String(e))}</code></div>`)}BOOTED=true;
-setTimeout(()=>lsPush(false),1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lsPush(false)});
+setTimeout(()=>{lsPush(false);const o=lsGet();if(o.lead&&Date.now()-o.cache.at>864e5)lsRefresh(true)},1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lsPush(false)});
 
 /* Creator codes: each private code unlocks one special (hidden) ribbon. Only the SHA-256 of each code
    (uppercase, no spaces or dashes) is stored here, never the code itself. To add one: add the ribbon to RB_RAW
@@ -5008,7 +5080,7 @@ function cleanBackup(raw){
     out.aft={age:s8(a.age),sex:a.sex==='m'||a.sex==='f'?a.sex:'',std:a.std==='c'?'c':'g',in:{mdl:s8(i.mdl),hrp:s8(i.hrp),sdc:s8(i.sdc),plk:s8(i.plk),run:s8(i.run)},hist:[]};if([300,350,400,450,500].includes(a.goal))out.aft.goal=a.goal;if(isStr(a.date)&&/^\d{4}-\d\d-\d\d$/.test(a.date))out.aft.date=a.date;
     if(Array.isArray(a.hist))out.aft.hist=a.hist.filter(e=>e&&isStr(e.id)&&/^[a-z0-9]{1,24}$/.test(e.id)&&isStr(e.d)&&/^\d{4}-\d\d-\d\d$/.test(e.d)&&Number.isInteger(e.age)&&e.age>=17&&e.age<=99&&Array.isArray(e.r)&&e.r.length===5&&e.r.every(x=>Number.isFinite(x)&&x>=0&&x<=3600)&&Array.isArray(e.p)&&e.p.length===5&&e.p.every(x=>Number.isInteger(x)&&x>=0&&x<=100)).slice(0,100).map(e=>({id:e.id,d:e.d,age:e.age,sex:e.sex==='f'?'f':'m',std:e.std==='c'?'c':'g',r:e.r.slice(),p:e.p.slice(),t:e.p.reduce((s,x)=>s+x,0)}))}
   if(o.squad&&typeof o.squad==='object'){const q=o.squad,ic=q.inc&&typeof q.inc==='object'?q.inc:{};
-    out.squad={name:isStr(q.name)?q.name.slice(0,40):'',inc:{tr:ic.tr?1:0,sl:ic.sl?1:0,nu:ic.nu?1:0,aft:ic.aft?1:0,rb:ic.rb===0?0:1,ch:ic.ch===0?0:1,rk:ic.rk?1:0},members:[]};
+    out.squad={name:isStr(q.name)?q.name.slice(0,40):'',inc:{tr:ic.tr?1:0,sl:ic.sl?1:0,nu:ic.nu?1:0,aft:ic.aft?1:0,rb:ic.rb===0?0:1,ch:ic.ch===0?0:1,rk:ic.rk?1:0},members:[],pv:q.pv===2?2:0,log:opClean(q.log),bl:isStr(q.bl)?q.bl.slice(0,240):''};
     if(Array.isArray(q.members))q.members.slice(0,60).forEach(m=>{const c=sqClean(m);if(c&&isStr(m.k)&&/^[a-z0-9-]{1,40}$/.test(m.k)&&!out.squad.members.some(x=>x.k===m.k)){c.k=m.k;{const pr=rbCleanList(m.prb);if(pr)c.prb=pr}if(m.p&&typeof m.p==='object'){const pc=sqClean({v:1,n:'p',d:m.p.d,tr:m.p.tr,sl:m.p.sl,aft:m.p.aft});if(pc)c.p={d:pc.d,tr:pc.tr,sl:pc.sl,aft:pc.aft}}out.squad.members.push(c)}});out.squad.unit=isStr(q.unit)?q.unit.slice(0,40):'';out.squad.units=[];if(Array.isArray(q.units))q.units.slice(0,40).forEach(u=>{const c=ruClean(u);if(c&&isStr(u.k)&&/^[a-z0-9]{1,40}$/.test(u.k)&&!out.squad.units.some(x=>x.k===u.k)){c.k=u.k;out.squad.units.push(c)}})}
   if(o.sleep&&isStr(o.sleep.wake)&&/^\d\d:\d\d$/.test(o.sleep.wake))out.sleepWake=o.sleep.wake;
   if(o.sleep&&o.sleep.log&&typeof o.sleep.log==='object'){const lg={};Object.entries(o.sleep.log).slice(0,800).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&typeof v==='number'&&v>=0&&v<=24)lg[k]=Math.round(v*100)/100});out.sleepLog=lg}
@@ -5839,7 +5911,7 @@ document.addEventListener('click',ev=>{
   if(a==='aftdel'){if(aftArm!==v){aftArm=v;render()}else{S.aft.hist=S.aft.hist.filter(x=>x.id!==v);aftArm='';save();render()}return}
   if(a==='sqopen'){sqMsg='';sqArm='';ptMsg='';ptArm=false;if(v==='pt')sqMode='pt';sqShow();return}
   if(a==='sqclose'){document.getElementById('sqSheet').hidden=true;return}
-  if(a==='sqmode'){sqMode=v==='sq'?'sq':v==='pt'?'pt':v==='db'?'db':'me';ruMsg='';sqMsg='';sqArm='';ptMsg='';ptArm=false;lsMsg='';lsArm='';sqShow();if(sqMode!=='me'){const o=lsGet();if(o.lead&&Date.now()-o.cache.at>60000)lsRefresh()}return}
+  if(a==='sqmode'){sqMode=v==='sq'?'sq':v==='pt'?'pt':v==='db'?'db':v==='op'?'op':'me';ruMsg='';opEx=false;sqMsg='';sqArm='';ptMsg='';ptArm=false;lsMsg='';lsArm='';sqShow();if(sqMode!=='me'){const o=lsGet();if(o.lead&&Date.now()-o.cache.at>60000)lsRefresh()}return}
   if(a==='ptcheck'){const raw=(document.getElementById('ptIn').value||'').trim();let c=null;
     const js=sqCut(raw,'H2FPT1:');if(raw.length<=60000&&js){try{c=ptClean(JSON.parse(js))}catch(e){c=null}}
     if(!c){ptMsg=raw.indexOf('H2FSQ1:')>=0?'That is a weekly summary code, not a training plan. Paste it under My squad.':'That is not a valid training plan code. Ask your leader to copy it again in full.';sqShow();return}
@@ -5859,6 +5931,8 @@ document.addEventListener('click',ev=>{
     const wd=(new Date().getDay()+6)%7;S.day=wd<5?wd:0;S.tab='train';ptPend=null;ptArm=false;document.getElementById('sqSheet').hidden=true;save();render();window.scrollTo(0,0);return}
   if(a==='ptundo'){const pv=S.ptPrev;if(!pv)return;S.types=pv.types;S.plan=pv.plan.map(d=>d.filter(i=>EX[i.id]));if(pv.fmt)S.fmt=pv.fmt;if(pv.dst)S.dst=pv.dst;if(pv.dcir)S.dcir=pv.dcir;S.ptFrom=pv.from||null;if(pv.wk)Object.entries(pv.wk).forEach(([k,w])=>{if(w)S.weeks[k]=w;else delete S.weeks[k]});S.ptPrev=null;save();render();return}
   if(/^ls(join|share|cancel|send|leave|create|adopt|refresh|copy|key|reset|del|rm)$/.test(a)){lsAct(a,v);return}
+  if(a==='opex'){opEx=!opEx;sqShow();return}
+  if(a==='opprint'){opPrint();return}
   if(a==='sqboardcopy'){gtCopy(sqBoardText());return}
   if(a==='sqinc'){S.squad.inc[v]=S.squad.inc[v]?0:1;save();sqShow();lsPush(true);return}
   if(a==='sqcopy'&&v!=='ptCode'){S.rb.tally.sq[today()]=1;save()}
@@ -5871,14 +5945,14 @@ document.addEventListener('click',ev=>{
     c.k=(c.id||'x')+'-'+c.n.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,30);
     const old=S.squad.members.find(m=>m.k===c.k),had=!!old;if(old&&c.rb){c.prb=old.rb&&JSON.stringify(old.rb)===JSON.stringify(c.rb)?(old.prb||null):(old.rb||[])}if(old){if(old.d<c.d)c.p={d:old.d,tr:old.tr,sl:old.sl,aft:old.aft};else if(old.p)c.p=old.p}S.squad.members=S.squad.members.filter(m=>m.k!==c.k);
     if(S.squad.members.length>=60){sqMsg='Your roster is full at 60. Remove someone first.';sqShow();return}
-    S.squad.members.push(c);sqMsg=(had?'Updated ':'Added ')+c.n+'.';save();sqShow();return}
+    S.squad.members.push(c);opSnap();sqMsg=(had?'Updated ':'Added ')+c.n+'.';save();sqShow();return}
   if(a==='ruadd'){const raw=(document.getElementById('ruIn').value||'').trim();let c=null;
     const js=sqCut(raw,'H2FRU1:');if(raw.length<=4000&&js){try{c=ruClean(JSON.parse(js))}catch(e){c=null}}
     if(!c){ruMsg='That is not a valid roll-up code. Ask the leader to copy it again from Squad, Dashboard.';sqShow();return}
     c.k=(c.from+c.u).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,40)||'unit';
     const U=S.squad.units||[],had=U.some(x=>x.k===c.k),rest=U.filter(x=>x.k!==c.k);
     if(rest.length>=40){ruMsg='You can hold 40 units. Remove one first.';sqShow();return}
-    rest.push(c);S.squad.units=rest;ruMsg=(had?'Updated ':'Added ')+c.u+'.';save();sqShow();return}
+    rest.push(c);S.squad.units=rest;opSnap();ruMsg=(had?'Updated ':'Added ')+c.u+'.';save();sqShow();return}
   if(a==='rurm'){const key='u:'+v;if(sqArm!==key){sqArm=key;sqShow()}else{S.squad.units=(S.squad.units||[]).filter(x=>x.k!==v);sqArm='';ruMsg='';save();sqShow()}return}
   if(a==='rucopy'){const ta=document.getElementById('ruCode'),msg=document.getElementById('ruSendMsg');if(!ta)return;
     const txt='H2F Trainer roll-up for '+ruLabel()+'. In H2F Trainer, tap Squad, then Dashboard, and paste this whole message under Add a unit:\n\n'+ta.value;
