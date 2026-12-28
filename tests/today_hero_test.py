@@ -30,6 +30,8 @@ with sync_playwright() as p:
     check('untick works', E("document.querySelectorAll('#tdhero .rx-seg.on').length") == 1)
     E("render()"); pg.wait_for_timeout(200)
     check('state survives a re-render', E("document.querySelectorAll('.tdrow.done').length") == 1)
+    check('list starts folded', not E("document.getElementById('tdlist').classList.contains('open')"))
+    E("document.querySelector('[data-a=tdlist]').click()"); pg.wait_for_timeout(500); check('Show opens it', E("document.getElementById('tdlist').classList.contains('open')") and E("localStorage.getItem('h2f.tdlist')") == '1')
     E("document.querySelector('[data-a=tdlist]').click()"); pg.wait_for_timeout(600)
     check('list folds and remembers', not E("document.getElementById('tdlist').classList.contains('open')") and E("localStorage.getItem('h2f.tdlist')") == '0' and E("document.getElementById('tdlb').getBoundingClientRect().height") < 2)
     E("render()"); check('still folded after render', not E("document.getElementById('tdlist').classList.contains('open')"))
