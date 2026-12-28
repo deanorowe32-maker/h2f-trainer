@@ -19,6 +19,7 @@ with sync_playwright() as p:
         r = E("(p=>{const x=p.getBoundingClientRect();return [x.left,x.top,x.width===innerWidth,x.height===innerHeight,p.scrollWidth<=innerWidth]})(document.querySelector('.sheet.page:not([hidden]) .panel'))")
         check(f'{h}: full page with its own address', pg.url.endswith('#' + h) and r == [0, 0, True, True, True] and top())
         small = E("[...document.querySelectorAll('.sheet.page:not([hidden]) button,.sheet.page:not([hidden]) summary')].filter(x=>x.offsetWidth&&(x.getBoundingClientRect().height<43.5)).map(x=>x.textContent.slice(0,20)+' '+Math.round(x.getBoundingClientRect().height))")
+        check(f'{h}: icons are icon size', E("[...document.querySelectorAll('.sheet.page:not([hidden]) svg.ico,.launch svg.ico,.wktools svg.ico')].every(x=>x.getBoundingClientRect().width<=28)"))
         check(f'{h}: buttons big enough {small[:3]}', not small)
         pg.go_back(); pg.wait_for_timeout(400); check(f'{h}: Back returns to Train', E("!pgOpen()&&S.tab") == 'train' and pg.url.endswith('#train'))
         pg.click(f'.launch [data-a={a}]'); pg.wait_for_timeout(250); pg.click('.sheet.page:not([hidden]) .pgback'); pg.wait_for_timeout(300)
