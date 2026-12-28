@@ -1,6 +1,7 @@
 """Live squad against an in-memory stand-in for the Supabase functions (the real ones are tested in SQL). Server on :8765."""
 import sys, json, re, uuid, hashlib, random, time
 from playwright.sync_api import sync_playwright
+import _human
 fails = []
 def check(n, ok):
     print(('PASS ' if ok else 'FAIL ') + n)
@@ -62,7 +63,10 @@ with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     def phone(name):
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', permissions=['clipboard-read', 'clipboard-write'])
-        ctx.route('**/rest/v1/rpc/*', handle); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)[:150]))
+        def guarded(fn, a):
+            if DB['down']: raise Exception('down')
+            DB['calls'].append(fn); return rpc(fn, a)
+        ctx.route('**/rest/v1/rpc/*', handle); _human.allow(ctx, guarded); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)[:150]))
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
         pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
         return ctx, pg

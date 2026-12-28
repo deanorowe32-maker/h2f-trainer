@@ -4,6 +4,7 @@ and typed questions go to the coach function with device id, context and chat; r
 question; caps; clear and turn off; reply text is escaped. The function is stubbed."""
 import sys, json
 from playwright.sync_api import sync_playwright
+import _human
 fails=[]
 def check(n,ok):
     print(('PASS ' if ok else 'FAIL ')+n)
@@ -20,7 +21,7 @@ def handle(r):
 with sync_playwright() as p:
     br=p.chromium.launch();ctx=br.new_context(viewport={'width':390,'height':844});pg=ctx.new_page();E=pg.evaluate
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));dialogs=[];pg.on('dialog',lambda d:(dialogs.append(1),d.dismiss()))
-    pg.route('**/functions/v1/coach',handle)
+    pg.route('**/functions/v1/coach',handle); _human.allow(pg)
     pg.goto('http://localhost:8765/');pg.wait_for_timeout(400)
     E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')");pg.reload();pg.wait_for_timeout(900)
     pg.add_style_tag(content='#rbSheet{display:none!important}')

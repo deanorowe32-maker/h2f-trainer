@@ -38,6 +38,9 @@ html,body,button,a,input,select,textarea,label,[role=button],[data-a]{touch-acti
 #gate{overflow-y:auto;align-items:safe center}
 #gate .gabout{margin:0;font:400 13px/1.45 var(--body);color:var(--ink-muted);text-align:center}
 #gate .glink{background:none;border:0;padding:0 2px;min-height:44px;font:600 13px var(--body);color:var(--gold,#e3b23c);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hmbox{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:130;padding:0;border-radius:14px}
+.hmbox p{display:none;margin:0 0 10px;font:600 14px/1.3 var(--body);color:#f4f3ec;text-align:center}
+.hmbox.on{padding:14px;background:#0f1c14;box-shadow:0 0 0 1px rgba(232,191,85,.45),0 18px 50px rgba(0,0,0,.6)}.hmbox.on p{display:block}
 </style>
 </head>
 <body>
@@ -1385,7 +1388,7 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c51',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c52',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -3794,6 +3797,29 @@ function lsSet(o){try{localStorage.setItem('h2f.cloud',JSON.stringify(o))}catch(
 async function lsRpc(fn,args){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
   try{const r=await fetch(CLOUD.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify(args),signal:ac.signal});
     if(!r.ok){if(r.status!==429)errReport('server said '+fn+' failed',String(r.status));throw new Error('server '+r.status)}const tx=await r.text();return tx?JSON.parse(tx):null}finally{clearTimeout(t)}}
+/* Human check. Feedback, squads and Coach Jolt go through a server that first wants proof of a person: Cloudflare Turnstile,
+   loaded only when one of those is used. A passed check gives this phone a 12-hour pass, so it is rarely seen.
+   The pass is tied to the same random phone id Coach Jolt uses; the server keeps only daily counts for it. */
+const HM_KEY='0x4AAAAAAHF4j1L0TBDn3nxb';
+let hmJob=null;
+function hmErr(m){const e=new Error(m);e.human=m;return e}
+const HM_TXT={blocked:"The check that keeps bots out couldn't load. Your network may be blocking it. Try mobile data.",failed:"We couldn't confirm you're a person. Try again in a moment.",cap:"That's the limit for today. Try again tomorrow."};
+function hmLoad(){return window.turnstile?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script'),t=setTimeout(()=>{s.remove();no(hmErr(HM_TXT.blocked))},12000);
+  s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=()=>{clearTimeout(t);window.turnstile?ok():no(hmErr(HM_TXT.blocked))};s.onerror=()=>{clearTimeout(t);s.remove();no(hmErr(HM_TXT.blocked))};document.head.appendChild(s)})}
+function hmToken(){return new Promise((ok,no)=>{const w=document.createElement('div');w.id='hmBox';w.className='hmbox';w.setAttribute('role','dialog');w.setAttribute('aria-label','Quick check that you are a person');w.innerHTML='<p>Quick check that you are a person</p><div></div>';document.body.appendChild(w);
+  let id=null,done=false;const end=(f,v)=>{if(done)return;done=true;clearTimeout(t);try{if(id!=null)turnstile.remove(id)}catch(e){}w.remove();f(v)},t=setTimeout(()=>end(no,hmErr(HM_TXT.failed)),90000);
+  try{id=turnstile.render(w.lastChild,{sitekey:HM_KEY,action:'h2f',theme:'dark',appearance:'interaction-only',callback:x=>end(ok,x),'error-callback':()=>{end(no,hmErr(HM_TXT.failed));return true},'before-interactive-callback':()=>w.classList.add('on')})}catch(e){end(no,hmErr(HM_TXT.failed))}})}
+async function hmPost(b){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+  try{const r=await fetch(CLOUD.url+'/functions/v1/human',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:ac.signal});return {s:r.status,j:await r.json().catch(()=>null)}}finally{clearTimeout(t)}}
+/* the phone's pass, from storage or a new check. Calls at the same time share one check. */
+function hmPass(fresh){const o=cxS();cxSave(o);
+  if(!fresh)try{const h=JSON.parse(localStorage.getItem('h2f.human')||'null');if(h&&h.d===o.dev&&+String(h.p).split('.')[0]>Date.now()+60000)return Promise.resolve(h.p)}catch(e){}
+  return hmJob||(hmJob=(async()=>{await hmLoad();const r=await hmPost({act:'pass',token:await hmToken(),dev:o.dev});
+    if(r.s!==200||!r.j||!r.j.pass){if(r.s!==401&&r.s!==429)errReport('server said human pass failed',String(r.s));throw hmErr(r.s===429?HM_TXT.cap:HM_TXT.failed)}
+    try{localStorage.setItem('h2f.human',JSON.stringify({p:r.j.pass,d:o.dev}))}catch(e){}return r.j.pass})().finally(()=>{hmJob=null}))}
+async function hmRpc(fn,args){for(let i=0;i<2;i++){const pass=await hmPass(i>0),r=await hmPost({act:'rpc',fn,args,dev:cxS().dev,pass});
+    if(r.s===200&&r.j)return r.j.ok;if(r.s===401)continue;if(r.s===429)throw hmErr(HM_TXT.cap);errReport('server said '+fn+' failed',String(r.s));throw new Error('server '+r.s)}
+  throw hmErr(HM_TXT.failed)}
 function lsAgo(ts){if(!ts)return 'never';const m=Math.round((Date.now()-ts)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
 function lsFields(){return SQ_INC.filter(([k])=>S.squad.inc[k]).map(([,n])=>n)}
 async function lsPush(force){const o=lsGet();if(!o.mem||!o.mem.ok)return false;if(!force&&Date.now()-(o.mem.last||0)<3600e3)return false;
@@ -3836,7 +3862,7 @@ async function lsAct(a,v){const o=lsGet();lsMsg='';
   try{
   if(a==='lsjoin'){const code=(document.getElementById('lsCode')||{}).value||'',nm=(S.squad.name||'').trim();if(!nm){lsMsg='Add your name or rank and name first.';sqShow();return}
     if(code.replace(/[^A-Za-z0-9]/g,'').length!==8){lsMsg='Join codes have 8 letters and numbers, like K7QM-2PXD.';sqShow();return}
-    lsBusy=true;sqShow();const r=await lsRpc('join_squad',{p_code:code,p_member_key:o.mk,p_name:nm});lsBusy=false;
+    lsBusy=true;sqShow();const r=await hmRpc('join_squad',{p_code:code,p_member_key:o.mk,p_name:nm});lsBusy=false;
     if(!r){lsMsg="That code didn't work. Check it with your leader.";sqShow();return}
     const p=lsGet();p.mem={sid:r.squad_id,sname:String(r.squad_name||'your squad').slice(0,40),last:0,ok:false};lsSet(p);sqShow();return}
   if(a==='lsshare'&&o.mem){o.mem.ok=true;lsSet(o);if(await lsPush(true))lsMsg='Shared with '+o.mem.sname+'. Your summary was sent.';sqShow();return}
@@ -3844,7 +3870,7 @@ async function lsAct(a,v){const o=lsGet();lsMsg='';
   if(a==='lssend'){await lsPush(true);return}
   if(a==='lsleave'&&o.mem){if(lsArm!=='leave'){lsArm='leave';sqShow();return}lsArm='';await lsRpc('leave_squad',{p_squad:o.mem.sid,p_member_key:o.mk});const p=lsGet();lsMsg='You left '+o.mem.sname+'. Your data was deleted from the server.';p.mem=null;lsSet(p);sqShow();return}
   if(a==='lscreate'){const nm=((document.getElementById('lsName')||{}).value||'').trim();if(!nm){lsMsg='Give the squad a name.';sqShow();return}
-    lsBusy=true;sqShow();const r=await lsRpc('create_squad',{p_name:nm,p_leader_key:o.lk});lsBusy=false;const p=lsGet();p.lead={sid:r.squad_id,name:r.name,code:r.join_code};lsSet(p);lsMsg='Squad created. Share the join code with your Soldiers.';await lsRefresh();return}
+    lsBusy=true;sqShow();const r=await hmRpc('create_squad',{p_name:nm,p_leader_key:o.lk});lsBusy=false;const p=lsGet();p.lead={sid:r.squad_id,name:r.name,code:r.join_code};lsSet(p);lsMsg='Squad created. Share the join code with your Soldiers.';await lsRefresh();return}
   if(a==='lsadopt'){const k=((document.getElementById('lsKeyIn')||{}).value||'').trim().toLowerCase();if(!/^[0-9a-f]{64}$/.test(k)){lsMsg='That is not a leader key. It has 64 letters and numbers.';sqShow();return}
     const r=await lsRpc('my_squad',{p_leader_key:k});if(!r){lsMsg='No squad uses that key.';sqShow();return}const p=lsGet();p.lk=k;p.lead={sid:r.squad_id,name:r.name,code:r.join_code};lsSet(p);await lsRefresh();return}
   if(!o.lead)return;
@@ -3854,7 +3880,7 @@ async function lsAct(a,v){const o=lsGet();lsMsg='';
   if(a==='lsreset'){if(lsArm!=='reset'){lsArm='reset';sqShow();return}lsArm='';const c=await lsRpc('reset_code',{p_squad:o.lead.sid,p_leader_key:o.lk});const p=lsGet();if(c&&p.lead){p.lead.code=c;lsSet(p);lsMsg='New join code made. The old one no longer works.'}sqShow();return}
   if(a==='lsdel'){if(lsArm!=='del'){lsArm='del';sqShow();return}lsArm='';await lsRpc('delete_squad',{p_squad:o.lead.sid,p_leader_key:o.lk});const p=lsGet();p.lead=null;p.cache={at:0,rows:[]};lsSet(p);lsMsg='Squad deleted from the server.';sqShow();return}
   if(a==='lsrm'){if(lsArm!=='rm'+v){lsArm='rm'+v;sqShow();return}lsArm='';await lsRpc('remove_member',{p_squad:o.lead.sid,p_leader_key:o.lk,p_member:v});await lsRefresh();if(!lsMsg){lsMsg='Removed. If they might rejoin from a new phone, reset the join code under Squad settings.';sqShow()}return}
-  }catch(e){lsBusy=false;lsMsg="Couldn't reach the squad server. Check your connection and try again.";sqShow()}}
+  }catch(e){lsBusy=false;lsMsg=e&&e.human||"Couldn't reach the squad server. Check your connection and try again.";sqShow()}}
 /* Squad challenge board: this week's summaries only, ranked by dailies done, then weekly level, then weekly total */
 function sqBoard(){const ws=chWeekStart(today());let old=0;const rows=sqMembersAll().filter(m=>m.ch).filter(m=>{if(chWeekStart(m.d)!==ws){old++;return false}return true})
   .sort((a,b)=>b.ch.dd-a.ch.dd||b.ch.wl-a.ch.wl||b.ch.wt-a.ch.wt||(a.n<b.n?-1:1));return {rows,old,ws}}
@@ -4646,7 +4672,7 @@ function cxSentHtml(){return `<details class="cxsent"><summary>What gets sent</s
 function viewCoach(){const o=cxS();
   if(!o.on)return `<h2>Coach Jolt</h2>
   <p>Ask about training, the AFT, food, sleep and recovery. Answers use your own logs, so they fit you.</p>
-  <div class="cxintro"><p><b>How it works.</b> Replies are written by an open AI model run by Cloudflare. To answer, your question and a short summary of your app data go to Cloudflare through H2F Trainer's server. Your chat stays on this phone. Nothing is sent until you turn Coach Jolt on.</p>
+  <div class="cxintro"><p><b>How it works.</b> Replies are written by an open AI model run by Cloudflare. To answer, your question and a short summary of your app data go to Cloudflare through H2F Trainer's server. Your chat stays on this phone. Cloudflare also checks now and then that you are a person, to keep bots out. Nothing is sent until you turn Coach Jolt on.</p>
   <p><b>AI can be wrong.</b> Coach Jolt is not medical advice. For pain, injury or feeling unwell, see your medic.</p></div>
   ${cxSentHtml()}
   <button class="btn" data-a="cxon">Turn on Coach Jolt</button>`;
@@ -4662,13 +4688,14 @@ function cxScroll(){const l=document.getElementById('cxLog');if(l&&l.lastElement
 function cxRedraw(){if(S.tab!=='coach')return;const y=scrollY;render();scrollTo(0,y);cxScroll()}
 async function cxAsk(q){q=String(q||'').trim().slice(0,600);if(!q||cxBusy)return;const o=cxS();if(!o.on)return;
   o.msgs.push({r:'u',t:q});cxSave(o);cxBusy=true;cxErr='';cxRedraw();
-  let res=null,code=0;
-  try{const r=await fetch(CLOUD.url+'/functions/v1/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:o.dev,ctx:cxCtx(),msgs:o.msgs.slice(-8).map(m=>({r:m.r,t:m.t}))})});
-    code=r.status;res=await r.json().catch(()=>null)}catch(e){code=-1}
+  let res=null,code=0,why='';
+  try{for(let i=0;i<2;i++){const pass=await hmPass(i>0);
+    const r=await fetch(CLOUD.url+'/functions/v1/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:o.dev,pass,ctx:cxCtx(),msgs:o.msgs.slice(-8).map(m=>({r:m.r,t:m.t}))})});
+    code=r.status;res=await r.json().catch(()=>null);if(code!==401)break}if(code===401)why=HM_TXT.failed}catch(e){code=-1;why=e&&e.human&&navigator.onLine?e.human:''}
   const o2=cxS();cxBusy=false;
   if(code===200&&res&&typeof res.text==='string'&&res.text){const P=cxPlanParse(res.text);o2.msgs.push(P.p?{r:'a',t:P.t.slice(0,4000),p:P.p}:{r:'a',t:P.t.slice(0,4000)});if(typeof res.left==='number')cxLeft=res.left}
   else{if(o2.msgs.length&&o2.msgs[o2.msgs.length-1].r==='u')o2.msgs.pop();
-    cxErr=code===-1?'No signal. Your question was not sent. Try again when you have a connection.':code===503?'Coach Jolt is not switched on for the app yet. Check back soon.':code===429&&res&&res.error==='cap'?'You have used today\'s 20 questions. More tomorrow.':code===429?'Coach Jolt is resting. Try again in a few minutes, or tomorrow.':'Coach Jolt could not answer that. Try again.';
+    cxErr=why?why:code===-1?'No signal. Your question was not sent. Try again when you have a connection.':code===503?'Coach Jolt is not switched on for the app yet. Check back soon.':code===429&&res&&res.error==='cap'?'You have used today\'s 20 questions. More tomorrow.':code===429?'Coach Jolt is resting. Try again in a few minutes, or tomorrow.':'Coach Jolt could not answer that. Try again.';
     if(code===429&&res&&res.error==='cap')cxLeft=0;setTimeout(()=>{const i=document.getElementById('cxIn');if(i&&!i.value)i.value=q},0)}
   cxSave(o2);cxRedraw()}
 function cxAct(a,v,b){const o=cxS();
@@ -5979,11 +6006,14 @@ function rmdPushable(){return 'serviceWorker' in navigator&&'PushManager' in win
 /* Anonymous usage counts: once a day per phone, send 'open' and each screen name opened (no id, name or logs).
    Only from the live site, and never when switched off in Unit, Your data. */
 function useOn(){try{return localStorage.getItem('h2f.usage')!=='off'}catch(e){return false}}
-let useQ=[],useT=0;
+let useQ=[],useT=0,useTap=false;
 function useHit(k){if(!useOn()||!unlocked()||!/^(open|tab:[a-z]{2,12}|feat:[a-z]{2,16})$/.test(k)||!/^(www\.)?h2ftrainer\.com$/.test(location.hostname))return;
   let o;try{o=JSON.parse(localStorage.getItem('h2f.useq')||'null')}catch(e){}const d=today();if(!o||o.d!==d||!Array.isArray(o.s))o={d,s:[]};
   const ks=o.s.includes('open')?[k]:['open',k];const nw=ks.filter(x=>!o.s.includes(x)&&!useQ.includes(x));if(!nw.length)return;
-  useQ.push(...nw);clearTimeout(useT);useT=setTimeout(useFlush,3000)}
+  useQ.push(...nw);clearTimeout(useT);if(useTap)useT=setTimeout(useFlush,3000)}
+/* Bots open pages but do not tap: nothing is counted until the first real tap or key. */
+function useTapped(e){if(!e.isTrusted||useTap)return;useTap=true;removeEventListener('pointerup',useTapped,true);removeEventListener('keydown',useTapped,true);if(useQ.length){clearTimeout(useT);useT=setTimeout(useFlush,3000)}}
+addEventListener('pointerup',useTapped,true);addEventListener('keydown',useTapped,true);
 async function useFlush(){if(!useQ.length||!navigator.onLine)return;const ks=useQ.slice(0,12);useQ=useQ.slice(12);
   try{await lsRpc('usage_hit',{p_keys:ks});let o;try{o=JSON.parse(localStorage.getItem('h2f.useq')||'null')}catch(e){}const d=today();if(!o||o.d!==d||!Array.isArray(o.s))o={d,s:[]};
     o.s=o.s.concat(ks).slice(-60);localStorage.setItem('h2f.useq',JSON.stringify(o))}catch(e){}if(useQ.length)useT=setTimeout(useFlush,3000)}
@@ -5992,7 +6022,7 @@ try{useHit('tab:'+S.tab)}catch(e){}
 /* Feedback: a bug report or idea goes to the creator's server table. Nothing else is attached unless the Soldier adds contact info. */
 let fbMsg='',fbKind='bug',fbBusy=false,fbDone=false;
 function fbHtml(){if(fbDone)return `<h2>Thanks</h2><p class="tag">Your feedback was sent to the creator.</p><div class="row"><button class="btn" data-a="fbclose">Close</button></div>`;
-  return `<h2>Send feedback</h2><p class="tag">Found a bug or have an idea? It goes straight to the creator. Sent with it: which screen you were on and your phone type. Nothing you logged is sent.</p>
+  return `<h2>Send feedback</h2><p class="tag">Found a bug or have an idea? It goes straight to the creator. Sent with it: which screen you were on and your phone type. Nothing you logged is sent. Cloudflare checks that you are a person, to keep bots out.</p>
   <div class="chips" role="group" aria-label="Type of feedback">${[['bug','Bug'],['idea','Idea'],['other','Other']].map(([k,l])=>`<button type="button" class="chip" data-a="fbkind" data-v="${k}" aria-pressed="${fbKind===k}">${l}</button>`).join('')}</div>
   <div class="form"><label class="wide">What happened, or what would help?<textarea id="fbText" rows="5" maxlength="1000" placeholder="${fbKind==='bug'?'e.g. Tapping Add a cup twice only added one':'e.g. Let me log push-ups by voice'}"></textarea></label>
   <label class="wide">Contact, if you want a reply (optional)<input type="text" id="fbContact" maxlength="120" autocomplete="off" placeholder="Email or phone"></label></div>
@@ -6006,9 +6036,9 @@ function fbDev(){const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad/
 async function fbSend(){const t=document.getElementById('fbText'),c=document.getElementById('fbContact'),msg=(t&&t.value||'').trim();
   if(msg.length<3){fbMsg='Write a few words first.';fbShow(true);if(t)t.focus();return}
   if(!navigator.onLine){fbMsg='You are offline. Try again when you have signal.';fbShow(true);return}
-  fbBusy=true;fbMsg='';fbShow(true);let ok=false;
-  try{ok=await lsRpc('send_feedback',{p_kind:fbKind,p_msg:msg.slice(0,1000),p_screen:String(S.tab||'').slice(0,20),p_ver:fbDev(),p_contact:(c&&c.value||'').trim().slice(0,120)})===true}catch(e){}
-  fbBusy=false;if(ok){fbDone=true;fbMsg='';fbShow();useHit('feat:feedback')}else{fbMsg='Could not send right now. Try again in a minute.';fbShow(true)}}
+  fbBusy=true;fbMsg='';fbShow(true);let ok=false,why='';
+  try{ok=await hmRpc('send_feedback',{p_kind:fbKind,p_msg:msg.slice(0,1000),p_screen:String(S.tab||'').slice(0,20),p_ver:fbDev(),p_contact:(c&&c.value||'').trim().slice(0,120)})===true}catch(e){why=e&&e.human||''}
+  fbBusy=false;if(ok){fbDone=true;fbMsg='';fbShow();useHit('feat:feedback')}else{fbMsg=why||'Could not send right now. Try again in a minute.';fbShow(true)}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='fbopen'){fbDone=false;fbMsg='';fbKind='bug';fbShow();setTimeout(()=>{const t=document.getElementById('fbText');if(t)t.focus()},50)}
   else if(a==='fbclose')document.getElementById('fbSheet').hidden=true;

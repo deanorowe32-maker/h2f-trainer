@@ -48,6 +48,26 @@ Rules for the block:
 - Use only ids from this list: ${LIB}
 - For a multi-week plan, put week 1 in the block and explain in the text how to progress after that.`;
 
+// --- human pass (same code in human/ and coach/) ---
+// A pass is "<expiry>.<signature>", tied to one phone's random id, good for 12 hours. Signed with the Turnstile secret,
+// so only our server can make one.
+const enc = new TextEncoder();
+async function sign(dev: string, exp: number, secret: string) {
+  const k = await crypto.subtle.importKey("raw", enc.encode("h2f-pass:" + secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const s = new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(dev + "." + exp)));
+  return [...s].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function passOk(pass: unknown, dev: string, secret: string) {
+  const m = typeof pass === "string" ? /^(\d{13})\.([a-f0-9]{64})$/.exec(pass) : null;
+  if (!m || +m[1] < Date.now() || +m[1] > Date.now() + 13 * 3600e3) return false;
+  const want = await sign(dev, +m[1], secret); let diff = 0;
+  for (let i = 0; i < 64; i++) diff |= want.charCodeAt(i) ^ m[2].charCodeAt(i);
+  return diff === 0;
+}
+// --- end human pass ---
+// While the live app does not send a pass yet, a question without one is still answered. Set to true when it ships.
+const PASS_REQUIRED = false;
+
 type Msg = { r: string; t: string };
 function clean(body: Record<string, unknown>) {
   const dev = typeof body.dev === "string" && /^[a-z0-9]{8,32}$/.test(body.dev) ? body.dev : null;
@@ -82,6 +102,11 @@ Deno.serve(async (req) => {
     const c = body && typeof body === "object" ? clean(body as Record<string, unknown>) : null;
     if (!c) return json(req, { error: "input" }, 400);
     const key = Deno.env.get("CF_AI_TOKEN"), acct = Deno.env.get("CF_ACCOUNT_ID"); if (!key || !acct || !/^[a-f0-9]{32}$/.test(acct)) return json(req, { error: "no key" }, 503);
+    const given = (body as Record<string, unknown>).pass;
+    if (PASS_REQUIRED || given !== undefined) {
+      const secret = Deno.env.get("TURNSTILE_SECRET"); if (!secret) return json(req, { error: "no key" }, 503);
+      if (!await passOk(given, c.dev, secret)) return json(req, { error: "human" }, 401);
+    }
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "anon";
     const n = await count(["d:" + c.dev, "i:" + ip, "all"]);
     if (!n) return json(req, { error: "count" }, 500);

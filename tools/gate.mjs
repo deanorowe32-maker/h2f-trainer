@@ -31,8 +31,11 @@ const acts = new Set([...html.matchAll(/data-a="([a-z0-9]+)"/gi)].map((m) => m[1
 check(`all ${acts.size} button actions are handled`, [...acts].filter((a) => !new RegExp(`['"\`]${a}['"\`]`).test(html.replaceAll(`data-a="${a}"`, '')) && !new RegExp(`data-a=\\\\?["']?${a}["']?\\]`).test(html)).map((a) => 'nothing handles ' + a));
 
 // 5. each server function the app calls has a real check
-const rpcs = new Set([...html.matchAll(/lsRpc\('([a-z_]+)'|\/rpc\/([a-z_]+)'/g)].map((m) => m[1] || m[2]));
+const rpcs = new Set([...html.matchAll(/(?:lsRpc|hmRpc)\('([a-z_]+)'|\/rpc\/([a-z_]+)'/g)].map((m) => m[1] || m[2]));
 check(`all ${rpcs.size} server functions are covered by supabase/check.sql`, rpcs.size > 5 ? [...rpcs].filter((r) => !sql.includes('public.' + r + '(')) : ['found too few, so this check is broken']);
+
+const cut = (f) => (/\/\/ --- human pass[\s\S]*?\/\/ --- end human pass ---/.exec(read(f)) || [f])[0];
+check('both servers check the human pass the same way', cut('supabase/functions/coach/index.ts') === cut('supabase/functions/human/index.ts') ? [] : ['the pass code differs between coach and human']);
 
 // 6. nothing private is about to go public
 const secret = /sb_secret_[A-Za-z0-9]{6}|"role"\s*:\s*"service_role"|gsk_[A-Za-z0-9]{20}|sk-ant-[A-Za-z0-9-]{10}|gh[pousr]_[A-Za-z0-9]{30}|-----BEGIN [A-Z ]*PRIVATE KEY/;

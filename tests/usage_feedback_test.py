@@ -3,6 +3,7 @@ switch stops them, and the Your data text says what is counted. Feedback: header
 message, screen and phone type (no logs), handles errors and offline. Supabase RPCs are stubbed."""
 import sys, json
 from playwright.sync_api import sync_playwright
+import _human
 fails = []
 def check(n, ok):
     print(('PASS ' if ok else 'FAIL ') + n)
@@ -13,16 +14,16 @@ def rpc(r):
     H = {'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json'}
     b = json.loads(r.request.post_data or '{}')
     if r.request.url.endswith('/usage_hit'): hits.append(b['p_keys']); return r.fulfill(status=204, headers=H, body='')
-    if r.request.url.endswith('/send_feedback'):
-        fb.append(b)
-        if mode['fb'] == 'err': return r.fulfill(status=500, headers=H, body='{}')
-        return r.fulfill(status=200, headers=H, body='true')
     r.continue_()
+def guarded(fn, a):
+    fb.append(a)
+    if mode['fb'] == 'err': raise Exception('down')
+    return True
 with sync_playwright() as p:
     br = p.chromium.launch(); errs = []
     def page(host):
         ctx = br.new_context(viewport={'width': 390, 'height': 844})
-        pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+        _human.allow(ctx, guarded); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.route('**/rest/v1/rpc/**', rpc)
         return pg
     # localhost: nothing sent
@@ -41,6 +42,8 @@ with sync_playwright() as p:
     E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     E("eval(useHit.toString().replace('!/^(www\\\\.)?h2ftrainer\\\\.com$/.test(location.hostname)','false').replace('function useHit','window.useHit=function'))")
     E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);S.tab='today';render();S.tab='train';render();S.tab='today';render()"); pg.wait_for_timeout(3600)
+    check('a visitor who only loads the page is not counted', hits == [])
+    pg.mouse.click(4, 500); pg.wait_for_timeout(3600)
     flat = [k for b in hits for k in b]
     check('sends open + today + train once each', sorted(flat) == ['open', 'tab:today', 'tab:train'])
     E("S.tab='train';render();S.tab='today';render()"); pg.wait_for_timeout(3600)
