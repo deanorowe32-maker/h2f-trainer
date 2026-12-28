@@ -24,7 +24,7 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.route('**/functions/v1/coach', handle); _human.allow(pg)
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(400)
-    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     pg.add_style_tag(content='#rbSheet{display:none!important}')
     E("S.rk={seen:0};document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);S.tab='coach';render()"); pg.wait_for_timeout(300)
     pg.click('[data-a=cxon]'); pg.wait_for_timeout(200)

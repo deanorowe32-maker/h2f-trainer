@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(600)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(800)
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(800)
     E = pg.evaluate
     try:
         E("Object.assign(S.aft,{age:'28',sex:'m',std:'g'});S.aft.in={mdl:'200',hrp:'20',sdc:'2:30',plk:'1:30',run:'18:30'}")

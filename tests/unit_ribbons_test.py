@@ -13,7 +13,7 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     E = pg.evaluate
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
-    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     html = E("document.documentElement.outerHTML")
     for rid, name, col in RIBS:
         check(f'{name}: hidden ribbon', E(f"!!RB_BY.{rid}&&RB_BY.{rid}.area==='Hidden'&&RB_BY.{rid}.name==='{name}'"))

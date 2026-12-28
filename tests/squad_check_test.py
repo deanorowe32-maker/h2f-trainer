@@ -12,7 +12,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = ctx.new_page()
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.add_init_script(MON)
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
         E = pg.evaluate
         add = "(o)=>{const c=sqClean(o);c.k=(c.id||'x')+'-'+c.n.toLowerCase().replace(/[^a-z0-9]/g,'');S.squad.members.push(c)}"
         E(f"(()=>{{const add={add};S.squad.members=[];add({{v:1,n:'SPC Adams',d:'2026-11-24',tr:{{c:4}},sl:{{n:6,a:7.4,r:4}}}});add({{v:1,n:'PFC Zed',d:'2026-11-24',tr:{{c:3}},sl:{{n:5,a:7}}}});save()}})()")

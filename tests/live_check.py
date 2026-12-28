@@ -16,16 +16,16 @@ print('PASS live site serves', want)
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844})
-    pg.add_init_script("try{localStorage.setItem('h2f.usage','off');localStorage.setItem('h2f.tour','1');sessionStorage.setItem('h2f.boot','1')}catch(e){}")
+    pg.add_init_script("try{localStorage.setItem('h2f.usage','off');sessionStorage.setItem('h2f.boot','1')}catch(e){}")
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto(SITE); pg.wait_for_timeout(2500)
-    if not pg.locator('#gateCode').is_visible(): errs.append('the access-code screen did not show')
-    pg.evaluate("localStorage.setItem('h2f.access',CODE_HASH)"); pg.reload(); pg.wait_for_timeout(2500)
+    if pg.locator('#welcome .wopt').count() != 4 or not pg.locator('#welcome').is_visible(): errs.append('the welcome screen did not show')
+    pg.click('#welcome [data-wel=today]'); pg.wait_for_timeout(1000)
     for t in ['today', 'coach', 'train', 'ruck', 'pt', 'assess', 'lib', 'fm', 'nut', 'sleep', 'mind', 'spirit', 'creator', 'unit']:
         pg.evaluate("t=>{S.tab=t;render()}", t); pg.wait_for_timeout(150)
         if len(pg.evaluate("document.getElementById('view').textContent.trim()")) < 20: errs.append(f'{t} is blank')
     b.close()
-for f in ('/tests/gate_test.py', '/supabase/check.sql', '/tools/gate.mjs'):
+for f in ('/tests/welcome_test.py', '/supabase/check.sql', '/tools/gate.mjs'):
     try: urllib.request.urlopen(urllib.request.Request(SITE + f, headers=UA), timeout=20); errs.append(f + ' is public')
     except urllib.error.HTTPError as e:
         if e.code != 404: errs.append(f'{f} answered {e.code}')

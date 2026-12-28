@@ -16,7 +16,7 @@ with sync_playwright() as p:
         ctx.route('**/*', lambda r: r.continue_() if '//localhost:8765' in r.request.url else r.abort())
         ctx.on('page', lambda q: q.close() if q != pg else None)
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-        E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
+        E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
         if who == 'regular': E(SEED)
         E("window.print=()=>{};window.open=()=>null;navigator.share=undefined;window.__base=JSON.stringify(S)")
         for tab in TABS:

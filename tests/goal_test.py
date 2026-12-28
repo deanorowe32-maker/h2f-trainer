@@ -13,7 +13,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(700)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')")
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')")
     pg.reload(); pg.wait_for_timeout(1000)
     E = pg.evaluate
 

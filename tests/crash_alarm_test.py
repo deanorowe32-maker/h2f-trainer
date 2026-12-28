@@ -12,7 +12,7 @@ def check(n, ok):
 CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*'}
 with sync_playwright() as p:
     b = p.chromium.launch()
-    def page(host, html=HTML, off=False, usage_status=204, code=False):
+    def page(host, html=HTML, off=False, usage_status=204):
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = ctx.new_page(); sent = []; pg.counts = []
         def handle(r):
             u = r.request.url
@@ -26,7 +26,6 @@ with sync_playwright() as p:
         ctx.route('**/*', handle)
         pg.add_init_script("try{sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')%s}catch(e){}" % (";localStorage.setItem('h2f.usage','off')" if off else ''))
         pg.goto(host + '/'); pg.wait_for_timeout(1200)
-        if code: pg.evaluate("localStorage.setItem('h2f.access',CODE_HASH)"); pg.reload(); pg.wait_for_timeout(1200)
         return pg, sent
     boom = "setTimeout(()=>{throw new Error('Cannot read \"Smith knee 185\" of undefined at 4417')},0)"
     pg, sent = page('https://h2ftrainer.com')
@@ -41,10 +40,10 @@ with sync_playwright() as p:
     pg.evaluate("for(let i=0;i<20;i++)setTimeout(()=>{throw new Error('kind '+'abcdefghijklmnopqrstu'[i]+' broke')},0)"); pg.wait_for_timeout(500)
     check('at most 5 reports per visit', len(sent) == 5)
     pg.wait_for_timeout(3000)
-    check('someone stopped at the access code is not counted as using the app', pg.counts == [])
-    pg, sent = page('https://h2ftrainer.com', code=True); pg.mouse.click(4, 500); pg.wait_for_timeout(3500)
+    check('someone who never taps is not counted as using the app', pg.counts == [])
+    pg, sent = page('https://h2ftrainer.com'); pg.mouse.click(4, 500); pg.wait_for_timeout(3500)
     check('opening the app counts the first screen', sorted(pg.counts) == ['open', 'tab:today'])
-    pg, sent = page('https://h2ftrainer.com', code=True, usage_status=400); pg.mouse.click(4, 500); pg.wait_for_timeout(3500)
+    pg, sent = page('https://h2ftrainer.com', usage_status=400); pg.mouse.click(4, 500); pg.wait_for_timeout(3500)
     check('a failing server function is reported', any('usage_hit' in x['p_msg'] for x in sent))
     pg, sent = page('https://h2ftrainer.com', off=True); pg.evaluate(boom); pg.wait_for_timeout(400)
     check('nothing sent when switched off', sent == [])

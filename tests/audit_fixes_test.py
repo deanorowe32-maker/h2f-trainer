@@ -8,7 +8,7 @@ def check(n, ok):
 U = 'http://localhost:8765/'
 def fresh(pg):
     pg.goto(U); pg.wait_for_timeout(500)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
 with sync_playwright() as p:
     b = p.chromium.launch()
     try:

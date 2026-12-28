@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 390, 'height': 844}, accept_downloads=True); pg = ctx.new_page()
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     E = pg.evaluate
     try:
         E("S.tab='unit';render()"); pg.wait_for_timeout(200)

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     # Today only lists exercises on a weekday, so pin the clock to Monday 23 Nov 2026
     pg.add_init_script("(()=>{const O=Date,off=new O('2026-11-23T09:00:00').getTime()-O.now();class D extends O{constructor(...a){super(...(a.length?a:[O.now()+off]))}static now(){return O.now()+off}};window.Date=D})()")
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     try:
         for t in ['today', 'train', 'lib', 'pt']:
             pg.evaluate(f"S.tab='{t}';render()"); pg.wait_for_timeout(200)

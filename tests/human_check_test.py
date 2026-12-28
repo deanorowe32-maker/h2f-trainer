@@ -35,7 +35,7 @@ with sync_playwright() as p:
             r.fulfill(status=200, headers=H, body='{"text":"Run easy.","left":19}')
         ctx.route('https://challenges.cloudflare.com/**', ts); ctx.route('**/functions/v1/human', human); ctx.route('**/functions/v1/coach', coach); ctx.route('**/rest/v1/rpc/**', lambda r: r.abort())
         pg.add_init_script(f"window.__mode='{mode}'"); pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-        pg.evaluate("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
         pg.add_style_tag(content='#rbSheet{display:none!important}'); return pg
     def feedback(pg, t='The timer is great'): pg.click('header .fbbtn'); pg.fill('#fbText', t); pg.click('[data-a=fbsend]')
     body = lambda pg: pg.evaluate("document.getElementById('fbBody').textContent")

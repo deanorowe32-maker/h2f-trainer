@@ -12,7 +12,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = ctx.new_page()
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.add_init_script(MON)
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
         E = pg.evaluate
         setup = "(done,lite)=>{S.week=0;S.plan[0]=[{id:'bsq',rx:'4x5',w:'135',done},{id:'hrpu',rx:'3x10',w:'20',done:true}];S.plan[1]=[{id:'bsq',rx:'4x5',w:''},{id:'hrpu',rx:'3x10',w:''}];if(lite)S.plan[1][0].rx0='4x5';S.tab='train';S.day=1;save();render()}"
         E(f"({setup})(true,false)"); pg.wait_for_timeout(150)

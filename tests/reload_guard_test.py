@@ -11,7 +11,7 @@ with sync_playwright() as p:
     navs = []
     a = ctx.new_page(); errs = []; a.on('pageerror', lambda e: errs.append(str(e)))
     a.goto('http://localhost:8765/'); a.wait_for_timeout(400)
-    a.evaluate("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); a.reload(); a.wait_for_timeout(1200)
+    a.evaluate("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); a.reload(); a.wait_for_timeout(1200)
     c = ctx.new_page(); c.on('pageerror', lambda e: errs.append(str(e)))
     # count every page load of either copy (reloads may be answered by the service worker, so watch navigations)
     for pg in (a, c): pg.on('framenavigated', lambda f, pg=pg: navs.append(pg) if f == pg.main_frame else None)

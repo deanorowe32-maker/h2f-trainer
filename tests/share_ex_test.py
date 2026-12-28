@@ -11,7 +11,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, permissions=['clipboard-read', 'clipboard-write']); pg = ctx.new_page()
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
         return pg
     try:
         A = phone(); E = A.evaluate

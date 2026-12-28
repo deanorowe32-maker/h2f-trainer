@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(600)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     E = pg.evaluate
     check('clean gives defaults for junk', E("JSON.stringify(remClean('x'))") == '{"st":"","days":[0,1,2,3,4],"sw":{},"v":2}')
     check('clean keeps good data, drops bad', E("(()=>{const r=remClean({st:'2026-11-02',days:[1,1,9,3],sw:{'s_db.0.0':'pu','bad':'pu','s_db.0.1':'nope'}});return r.st==='2026-11-02'&&r.days.join()==='1,3'&&Object.keys(r.sw).join()==='s_db.0.0'})()"))

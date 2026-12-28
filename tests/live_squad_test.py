@@ -68,7 +68,7 @@ with sync_playwright() as p:
             DB['calls'].append(fn); return rpc(fn, a)
         ctx.route('**/rest/v1/rpc/*', handle); _human.allow(ctx, guarded); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)[:150]))
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
         return ctx, pg
     try:
         lctx, L = phone('leader'); sctx, P = phone('soldier')

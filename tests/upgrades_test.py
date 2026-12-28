@@ -13,7 +13,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = ctx.new_page()
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.add_init_script(clock('2026-11-24T09:00:00'))  # Tuesday
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
         E = pg.evaluate
 
         # --- swap ---

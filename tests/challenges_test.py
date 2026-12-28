@@ -10,7 +10,7 @@ def check(name, ok):
     if not ok: fails.append(name)
 
 def fresh(pg):
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')")
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')")
     pg.reload(); pg.wait_for_timeout(900)
 
 with sync_playwright() as p:

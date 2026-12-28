@@ -14,7 +14,7 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': 390, 'height': 844}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
         pg.evaluate("""(()=>{S.plan[1]=[{id:'bsq',rx:'3x5',rx0:'4x5',w:'225',done:true,s:'M'},{id:'bench',rx:'4x6',w:'185'}];
           S.weeks[mkey(-1)]={plan:[[{id:'bsq',rx:'4x5',w:'220',done:true}],[],[],[],[]],types:S.types.slice()};
           S.sleep.log[slKey(1)]=7.5;S.hyd.n=5;const m=monday(0);m.setHours(9);S.hist=[{id:'a',ts:m.getTime(),day:'Mon',type:'x',ms:1e6,d:1,n:1}];save()})()""")

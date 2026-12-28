@@ -10,7 +10,7 @@ with sync_playwright() as p:
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(600)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     pg.evaluate("""S.squad.name='SSG T';S.squad.members=[{v:1,n:'SPC A',d:today()}];sgAct('sgnew');S.sg.cur.rows[0].age='28';sgAct('sgdone');sgAct('sgnew');
       S.aft.goal=400;chLog(chState(today()).day.k,50,today());S.sleep.log[slKey(0)]=7;save()""")
     pg.wait_for_timeout(800)

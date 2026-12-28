@@ -16,7 +16,7 @@ def open_ruck(pg, clear=True):
     E = pg.evaluate
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(400)
     if clear: E("localStorage.clear()")
-    E("sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(800)
+    E("sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(800)
     pg.add_style_tag(content='#rbSheet{display:none!important}')
     E("S.rk={seen:0};document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);S.tab='ruck';render()"); pg.wait_for_timeout(2000)
 with sync_playwright() as p:

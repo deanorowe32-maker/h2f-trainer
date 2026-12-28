@@ -29,7 +29,7 @@ with sync_playwright() as p:
     # localhost: nothing sent
     pg = page('localhost'); E = pg.evaluate
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(400)
-    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);S.tab='unit';render()"); pg.wait_for_timeout(3600)
     check('no counts sent from localhost', hits == [])
     txt = E("document.getElementById('view').textContent")
@@ -39,7 +39,7 @@ with sync_playwright() as p:
     # live-host behaviour: same code with the host check switched off for the test
     pg = page('localhost'); E = pg.evaluate
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(400)
-    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     E("eval(useHit.toString().replace('!/^(www\\\\.)?h2ftrainer\\\\.com$/.test(location.hostname)','false').replace('function useHit','window.useHit=function'))")
     E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);S.tab='today';render();S.tab='train';render();S.tab='today';render()"); pg.wait_for_timeout(3600)
     check('a visitor who only loads the page is not counted', hits == [])

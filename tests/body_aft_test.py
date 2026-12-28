@@ -1,4 +1,4 @@
-"""Body weigh-ins with the Army waist-to-height check, the AFT test date (countdown, calendar, push prefs) and the HUD lock screen. Server on :8765."""
+"""Body weigh-ins with the Army waist-to-height check, the AFT test date (countdown, calendar, push prefs) and the HUD welcome screen. Server on :8765."""
 import sys
 from playwright.sync_api import sync_playwright
 fails = []
@@ -10,14 +10,12 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     E = pg.evaluate
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500); E("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(900)
-    # lock screen
-    check('lock screen shows the logo inside the ring', E("!!document.querySelector('#gate .gcore .gring') && !!document.querySelector('#gate .gcore .gatelogo')"))
-    check('lock screen has four corner brackets', E("document.querySelectorAll('#gate .gpanel .gk').length") == 4)
-    check('lock screen covers the app (opaque)', 'rgb(5, 7, 5)' in E("getComputedStyle(document.getElementById('gate')).backgroundColor") or E("getComputedStyle(document.getElementById('gate')).backgroundColor") == 'rgb(5, 7, 5)')
-    pg.fill('#gateCode', 'NOPE'); pg.click('#gate .btn'); pg.wait_for_timeout(200)
-    check('wrong code shakes the panel and says so', E("document.getElementById('gate').classList.contains('bad')") and 'not right' in E("document.getElementById('gateErr').textContent"))
+    # welcome screen
+    check('welcome screen shows the logo inside the ring', E("!!document.querySelector('#welcome .gcore .gring') && !!document.querySelector('#welcome .gcore .gatelogo')"))
+    check('welcome screen has four corner brackets', E("document.querySelectorAll('#welcome .gpanel .gk').length") == 4)
+    check('welcome screen covers the app (opaque)', 'rgb(5, 7, 5)' in E("getComputedStyle(document.getElementById('welcome')).backgroundColor") or E("getComputedStyle(document.getElementById('welcome')).backgroundColor") == 'rgb(5, 7, 5)')
     check('ring animation is transform only', E("[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(r=>r.name==='gspin'&&r.cssText.includes('rotate'))}catch(e){return false}})"))
-    E("localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    E("localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     # body
     E("S.nut.unit='lb';S.nut.hu='in';S.nut.ht='';S.body={log:[]};save();pgShow()"); pg.wait_for_timeout(300)
     check('Progress has a Body section', E("!!document.getElementById('bcpTop')"))

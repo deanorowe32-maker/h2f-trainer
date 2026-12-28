@@ -8,7 +8,7 @@ def check(n, ok):
 MON = "(()=>{const O=Date,off=new O('2026-11-23T09:00:00').getTime()-O.now();class D extends O{constructor(...a){super(...(a.length?a:[O.now()+off]))}static now(){return O.now()+off}};window.Date=D})()"
 def fresh(pg):
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(400)
-    pg.evaluate("localStorage.clear();sessionStorage.clear();localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1200)
+    pg.evaluate("localStorage.clear();sessionStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1200)
 with sync_playwright() as p:
     b = p.chromium.launch()
     try:

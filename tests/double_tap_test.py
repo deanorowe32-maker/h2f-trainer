@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=3);pg=c.new_page();E=pg.evaluate
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
     pg.goto('http://localhost:8765/');pg.wait_for_timeout(400)
-    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.access',CODE_HASH);localStorage.setItem('h2f.tour','1')");pg.reload();pg.wait_for_timeout(1500)
+    E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')");pg.reload();pg.wait_for_timeout(1500)
     E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true)");pg.add_style_tag(content='#rbSheet{display:none!important}')
     check('buttons use touch-action manipulation',E("getComputedStyle(document.querySelector('button')).touchAction")=='manipulation')
     E("S.tab='nut';render()");pg.wait_for_timeout(400)
