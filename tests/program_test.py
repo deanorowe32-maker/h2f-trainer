@@ -48,8 +48,8 @@ with sync_playwright() as p:
         check('T1 reopen boots', E("BOOTED") == True and E("S.prog&&S.prog.n") == 'RTP')
         # ---------- Task 2: sheet + My group ----------
         E("S.prog=null;S.grp={g:'',w0:{}};S.tab='train';render()"); A.wait_for_timeout(150)
-        order = E("[...document.querySelectorAll('#view .menulist.tools button')].map(b=>b.dataset.a).join(',')")
-        check('T2 tools order', ',cibuild,propen,remopen,print' in order)
+        order = E("[...document.querySelectorAll('#view .launch button,#view .wktools button')].map(b=>b.dataset.a).join(',')")
+        check('T2 launch tiles include the program', 'propen' in order)
         E("document.querySelector('#view [data-a=propen]').click()"); A.wait_for_timeout(150)
         t = A.locator('#prBody').text_content()
         check('T2 empty state', not E("document.getElementById('pgSheet').hidden") and 'Paste a program from your leader' in t and 'Build a program' in t)
@@ -68,7 +68,7 @@ with sync_playwright() as p:
         A.fill('#prBody [data-f=prw0][data-k=rk]', '13:20'); A.wait_for_timeout(100)
         check('T2 ruck split parsed', E("S.grp.w0.rk") == 800)
         check('T2 today button', (E("!!prDayAt(today())") == (A.locator('#prBody [data-a=prtoday]').count() == 1)))
-        E("document.querySelector('#prBody [data-a=pgclose]').click()"); A.wait_for_timeout(100)
+        E("document.querySelector('#pgSheet [data-a=pgclose]').click()"); A.wait_for_timeout(100)
         check('T2 close', E("document.getElementById('pgSheet').hidden"))
         # ---------- Task 3: leader editing ----------
         E("S.prog=null;prOpen()"); A.wait_for_timeout(100)
@@ -215,7 +215,7 @@ with sync_playwright() as p:
         Q = phone(); R = Q.evaluate
         R("S.week=0;S.day=0;S.types[0]='upper';S.plan[0]=genDay('upper');S.fmt=['n','n','n','n','n'];S.tab='train';render()"); Q.wait_for_timeout(150)
         qa = R("[...document.querySelectorAll('#view .mainquick [data-a]')].map(b=>b.dataset.a).join()")
-        check('Q quick buttons', qa == 'stopen,cibuild,propen,remopen')
+        check('Q quick buttons', qa == 'cibuild,stopen,propen,remopen')
         for a, sid in [('stopen', 'stSheet'), ('cibuild', 'ciSheet'), ('propen', 'pgSheet')]:
             R(f"document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);document.querySelector('#view .mainquick [data-a={a}]').click()"); Q.wait_for_timeout(150)
             check('Q opens ' + a, R(f"!document.getElementById('{sid}').hidden"))
@@ -252,7 +252,7 @@ with sync_playwright() as p:
         # ---------- Building a program never hides your own workout ----------
         V = phone(); W2 = V.evaluate
         W2("S.tab='train';S.prog=null;render();document.querySelector('#view [data-a=propen]').click()"); V.wait_for_timeout(100)
-        W2("document.querySelector('#prBody [data-a=prnew]').click();document.querySelector('#prBody [data-a=pgclose]').click();wkGo(1);wkGo(0);wkGo(1);render()"); V.wait_for_timeout(100)
+        W2("document.querySelector('#prBody [data-a=prnew]').click();document.querySelector('#pgSheet [data-a=pgclose]').click();wkGo(1);wkGo(0);wkGo(1);render()"); V.wait_for_timeout(100)
         check('B own build does not mark days', 'p' not in W2("S.fmt.join('')") and 'Main workout' in V.locator('#view').text_content())
         W2("S.fmt=['p','p','n','p','p'];delete S.progLoaded;save()"); V.reload(); V.wait_for_timeout(900)
         check('B startup cleanup of own-built program days', W2("S.fmt.join('')") == 'nnnnn' and W2("S.progLoaded") == False and W2("BOOTED"))

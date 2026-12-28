@@ -102,8 +102,8 @@ with sync_playwright() as p:
         check('week switch keeps', E(f"S.fmt[{d}]") == 'c' and E(f"S.dcir[{d}].mode") == 'r')
         # standalone Circuit in the Train tools menu, between Stations and Print week plan
         E("S.tab='train';render()"); pg.wait_for_timeout(100)
-        order = E("[...document.querySelectorAll('#view .menulist.tools button')].map(b=>b.dataset.a).join(',')")
-        check('menu order', ',stopen,cibuild,' in order and order.index('cibuild') < order.index('print'))
+        order = E("[...document.querySelectorAll('#view .launch button,#view .wktools button')].map(b=>b.dataset.a).join(',')")
+        check('launch tiles, then this week', order == 'cibuild,stopen,propen,remopen,genweek,sqopen,print')
         E("document.querySelector('#view [data-a=cibuild]').click()"); pg.wait_for_timeout(150)
         check('builder opens', not E("document.getElementById('ciSheet').hidden") and 'Add exercise' in pg.locator('#ciBody').text_content())
         check('start hidden when empty', pg.locator('#ciBody [data-a=ciopen]').count() == 0)
@@ -122,7 +122,7 @@ with sync_playwright() as p:
         check('rounds set', E("S.circuit.rounds") == 1)
         E("document.querySelector('#ciBody [data-a=ciopen]').click()"); pg.wait_for_timeout(150)
         check('runs quick circuit', E("CI.started&&CI.n===5&&CI.ctx===null"))
-        check('menu says open', 'Open circuit' in pg.locator('#ciOpenBtn').text_content())
+        check('the tile says it is running', 'Running' in pg.locator('#ciOpenBtn').text_content())
         for _ in range(8):
             if E("CI.done"): break
             E("document.querySelector('#ciBody [data-a=cinext]').click()"); pg.wait_for_timeout(30)
