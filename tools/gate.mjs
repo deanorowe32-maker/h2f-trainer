@@ -21,11 +21,11 @@ check('app version matches the offline version', app && app === cache ? [] : [`i
 
 // 3. nothing it needs is missing
 const refs = new Set();
-for (const m of (html + sw).matchAll(/["'(](?:\.?\/)?((?:ph|icons|fonts|video|vendor)\/[A-Za-z0-9_./-]+\.[a-z0-9]{2,5})(?:\?[^"')]*)?["')]/g)) refs.add(m[1]);
+for (const m of (html + sw).matchAll(/["'(](?:\.?\/)?((?:ph|icons|fonts|vendor)\/[A-Za-z0-9_./-]+\.[a-z0-9]{2,5})(?:\?[^"')]*)?["')]/g)) refs.add(m[1]);
 check(`all ${refs.size} files the app names exist`, refs.size > 10 ? [...refs].filter((f) => !existsSync(f)) : ['found too few file names, so this check is broken']);
 for (const f of ['manifest.webmanifest']) check(f + ' is valid', (() => { try { return JSON.parse(read(f)).icons.map((i) => i.src.replace(/^\.?\//, '').split('?')[0]).filter((x) => !existsSync(x)).map((x) => 'missing ' + x); } catch (e) { return [e.message]; } })());
 const big = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? big(d + '/' + e.name) : statSync(d + '/' + e.name).size > 25 * 1048576 ? [d + '/' + e.name] : []);
-check('no file over the 25 MB hosting limit', ['ph', 'icons', 'fonts', 'video', 'vendor'].flatMap(big));
+check('no file over the 25 MB hosting limit', ['ph', 'icons', 'fonts', 'vendor'].flatMap(big));
 
 // 4. no dead buttons: each data-a name used in a button is handled somewhere in the code
 const acts = new Set([...html.matchAll(/data-a="([a-z0-9]+)"/gi)].map((m) => m[1]));

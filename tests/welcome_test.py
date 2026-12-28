@@ -17,15 +17,14 @@ with sync_playwright() as p:
     check('a new visitor sees the welcome', shown(pg) and not pg.locator('main').is_visible())
     check('no access code anywhere', pg.locator('#gateCode').count() == 0 and 'access code' not in E("document.body.innerText.toLowerCase()"))
     check('says what the app is and that it is not official', 'Holistic Health and Fitness' in pg.inner_text('#welcome') and 'not an official Army product' in pg.inner_text('#welcome'))
-    check('four first steps, each big enough to tap', E("[...document.querySelectorAll('#welcome .wopt')].map(x=>x.getBoundingClientRect().height).every(h=>h>=44)") and pg.locator('#welcome .wopt').count() == 4)
+    check('three first steps, each big enough to tap', E("[...document.querySelectorAll('#welcome .wopt')].map(x=>x.getBoundingClientRect().height).every(h=>h>=44)") and pg.locator('#welcome .wopt').count() == 3)
     pg.click('#welcome [data-a=fbopen]'); pg.wait_for_timeout(500)
     check('Contact support opens on top', E("(r=>!!document.elementFromPoint(r.x+r.width/2,r.y+20).closest('#fbSheet'))(document.querySelector('#fbSheet .panel').getBoundingClientRect())"))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     check('Escape closes it, back to the welcome', shown(pg) and not pg.locator('#fbSheet').is_visible())
-    for v, tab in (('train', 'train'), ('assess', 'assess'), ('pt', 'pt'), ('tour', 'today'), ('today', 'today')):
+    for v, tab in (('train', 'train'), ('assess', 'assess'), ('pt', 'pt'), ('today', 'today')):
         pg = new(); pg.click(f'#welcome :is(.wopt,.glink)[data-wel={v}]'); pg.wait_for_timeout(500)
         check(f'{v}: opens the right screen', pg.evaluate("S.tab") == tab and not shown(pg) and pg.locator('main').is_visible() and len(pg.inner_text('#view')) > 40)
-        check(f'{v}: tour only when asked', pg.locator('#tourSheet').is_visible() == (v == 'tour'))
         if v == 'today':
             pg.reload(); pg.wait_for_timeout(900); check('not shown a second time', not shown(pg) and pg.locator('main').is_visible())
     pg = new(); pg.wait_for_timeout(300)

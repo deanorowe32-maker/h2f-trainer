@@ -19,7 +19,7 @@ with sync_playwright() as p:
     pg.add_init_script("try{localStorage.setItem('h2f.usage','off');sessionStorage.setItem('h2f.boot','1')}catch(e){}")
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto(SITE); pg.wait_for_timeout(2500)
-    if pg.locator('#welcome .wopt').count() != 4 or not pg.locator('#welcome').is_visible(): errs.append('the welcome screen did not show')
+    if pg.locator('#welcome .wopt').count() != 3 or not pg.locator('#welcome').is_visible(): errs.append('the welcome screen did not show')
     pg.click('#welcome [data-wel=today]'); pg.wait_for_timeout(1000)
     for t in ['today', 'coach', 'train', 'ruck', 'pt', 'assess', 'lib', 'fm', 'nut', 'sleep', 'mind', 'spirit', 'creator', 'unit']:
         pg.evaluate("t=>{S.tab=t;render()}", t); pg.wait_for_timeout(150)
