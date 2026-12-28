@@ -14,7 +14,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(600)
     pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(800)
     E = pg.evaluate
-    pg.click('#welcome [data-wel=tour]'); pg.wait_for_timeout(700)
+    pg.click('#welcome .wopt[data-wel=tour]'); pg.wait_for_timeout(700)
     check('Watch the tour on the welcome screen shows the video', not pg.locator('#tourSheet').is_hidden() and pg.locator('#tourSheet video[src*="video/tour.mp4"]').count() == 1)
     check('video has a poster, controls and plays inline', E("(v=>!!v&&v.poster.includes('video/tour.jpg')&&v.controls&&v.playsInline)(document.querySelector('#tourSheet video'))"))
     pg.click('#tourSheet [data-a=tourdone]'); pg.wait_for_timeout(450)

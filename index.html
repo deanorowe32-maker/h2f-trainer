@@ -1334,6 +1334,31 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 /* computers: the menu bar stays as wide as the page, and shortcuts have room to wrap */
 @media (min-width:700px){nav#tabs.tabs{left:max(12px,calc(50% - 320px));right:max(12px,calc(50% - 320px))}.subwrap{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
  .jump{flex-wrap:wrap;margin-inline:0;padding-inline:0;-webkit-mask-image:none;mask-image:none}}
+/* ---- Front page: what a new visitor sees, also at h2ftrainer.com/#about ---- */
+#welcome{display:block;padding:0;overscroll-behavior:contain}
+.wpage{position:relative;max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(20px,env(safe-area-inset-left,0px))}
+.wpage h2{margin:0 0 8px;font:800 28px/1.15 var(--body);letter-spacing:-.02em;text-wrap:balance}.wsec>p,.wlead2>div:first-child p,.wlead{margin:0;color:#b9cbbf;font:400 16px/1.55 var(--body);max-width:56ch}
+.whero{display:grid;justify-items:center;gap:26px;text-align:center;padding-bottom:20px}.wintro{display:grid;justify-items:center;gap:10px}
+#welcome .whero .mark{font-size:44px}.wtag{margin:0;font:700 18px/1.3 var(--body);color:var(--gold)}
+.wcta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}.wcta .btn{min-height:52px;padding:0 24px}
+.wphone{width:min(250px,66vw);padding:7px;border-radius:34px;background:#0a0f0c;border:1px solid rgba(232,191,85,.35);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 50px rgba(232,191,85,.09)}.wphone img{display:block;width:100%;height:auto;border-radius:27px}
+.wsec{padding:38px 0 0}
+.wfive{display:grid;gap:20px;justify-items:center;margin-top:20px}.wfive ul{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px}
+.wfive li{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid rgba(232,191,85,.18);border-radius:12px;background:rgba(5,7,5,.5)}.wfive li .ico{flex:none;width:24px;height:24px;color:var(--gold)}.wfive li b{display:block;font:700 16px/1.25 var(--body)}.wfive li small{font:400 14px/1.35 var(--body);color:#a9bdb0}
+.wshots{display:flex;gap:18px;margin:20px -20px 0;padding:4px 20px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.wshots::-webkit-scrollbar{display:none}.wshots:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.wshots figure{flex:none;margin:0;width:min(250px,66vw);scroll-snap-align:center}.wshots .wphone{box-sizing:border-box;width:100%}.wshots figcaption{margin-top:12px;color:#a9bdb0;font:400 15px/1.4 var(--body)}.wshots b{display:block;color:#f4f3ec;font-weight:700;font-size:17px}
+.wtick{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;max-width:62ch}.wtick li{position:relative;padding-left:32px;color:#dfe6e0;font:400 16px/1.5 var(--body)}.wtick li::before{content:"";position:absolute;left:3px;top:4px;width:15px;height:8px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
+.wlead2{display:grid;gap:22px}.wdoc{text-align:left;max-height:420px;overflow:hidden;border-radius:8px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.wdoc .opdoc{margin:0}
+.wfirst{display:grid;justify-items:center;gap:8px;scroll-margin-top:12px}.wfirst .gpanel{box-sizing:border-box;max-width:420px}.wfirst h2.glab{font-size:20px}.wfirst h2.glab:focus{outline:none}
+.wfoot{display:grid;gap:4px;justify-items:center;padding-top:34px}.wfoot .gabout{max-width:62ch}
+@media (min-width:860px){.whero{grid-template-columns:1.15fr .85fr;align-items:center;min-height:min(720px,96vh);padding:0}.wphone.wtilt{width:300px}#welcome .whero .mark{font-size:60px}.wpage h2{font-size:36px}.wsec{padding-top:76px}
+ .wfive{grid-template-columns:260px 1fr;align-items:center}.wfive ul{grid-template-columns:1fr 1fr}.wshots{justify-content:space-between;overflow:visible;margin-inline:0;padding-inline:0}.wshots figure{width:270px}.wlead2{grid-template-columns:1fr 1fr;align-items:center;gap:48px}}
+@media (prefers-reduced-motion:no-preference){
+ .wr.wait>*{opacity:0}.wr.come>*{animation:fxCome .6s cubic-bezier(.2,.8,.2,1) both}.wr.come>:nth-child(2){animation-delay:.08s}.wr.come>:nth-child(3){animation-delay:.16s}
+ .wr.wait .wfive li{opacity:0}.wr.come .wfive li{animation:fxCome .5s calc(.25s + var(--i)*.11s) cubic-bezier(.2,.8,.2,1) both}
+ .whero .wtilt{animation:wfloat 7s ease-in-out infinite alternate}.whero .wintro>*{animation:fxRise .6s cubic-bezier(.2,.8,.2,1) backwards}.wintro>:nth-child(2){animation-delay:.08s}.wintro>:nth-child(3){animation-delay:.16s}.wintro>:nth-child(4){animation-delay:.24s}.wintro>:nth-child(5){animation-delay:.32s}
+}
+@keyframes wfloat{from{transform:perspective(900px) rotateY(-9deg) rotateX(3deg) translateY(5px)}to{transform:perspective(900px) rotateY(3deg) rotateX(0) translateY(-7px)}}
 /* boot sequence, once per visit */
 .fx-boot{position:fixed;inset:0;z-index:150;pointer-events:none;display:grid;place-items:center;background:#050705;animation:fxBootOut .45s 1.15s ease forwards}
 .fx-boot{grid-auto-flow:row;align-content:center;gap:22px}.fx-blogo{justify-self:center;filter:drop-shadow(0 0 18px rgba(232,191,85,.35))}
@@ -1344,7 +1369,8 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 @keyframes fxBootOut{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.fx-boot{display:none}}
 </style>
-<div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welName"><div class="ggrid" aria-hidden="true"></div><div class="box">
+<div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welName"><div class="ggrid" aria-hidden="true"></div><div class="wpage">
+<section class="whero"><div class="wintro">
   <div class="gcore" aria-hidden="true"><svg class="gring" viewBox="0 0 220 220" width="220" height="220">
     <circle class="gr-glow" cx="110" cy="110" r="78"/>
     
@@ -1352,15 +1378,27 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
     <g class="gr-a gr-t"><line x1="110" y1="6" x2="110" y2="14" transform="rotate(0 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(10 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(20 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(30 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(40 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(50 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(60 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(70 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(80 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(90 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(100 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(110 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(120 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(130 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(140 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(150 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(160 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(170 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(180 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(190 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(200 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(210 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(220 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(230 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(240 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(250 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(260 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(270 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(280 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(290 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(300 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(310 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(320 110 110)"/><line x1="110" y1="6" x2="110" y2="14" transform="rotate(330 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(340 110 110)"/><line x1="110" y1="9" x2="110" y2="14" transform="rotate(350 110 110)"/></g>
   </svg><svg class="gatelogo" viewBox="0 0 100 106" width="86" height="92" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="#0b2418" stroke="#e3b23c" stroke-width="1.2"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="#e3b23c" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="#e3b23c" stroke-width="5.5"/></svg></div>
   <h1 class="mark" id="welName">H2F Trainer</h1>
-  <div class="sub">Your H2F Program, All in one place</div>
-  <div class="gpanel"><span class="gk tl"></span><span class="gk tr"></span><span class="gk br"></span><span class="gk bl"></span>
-  <h2 class="glab">What do you want to do first?</h2>
-  <div id="welOpts" style="display:contents"></div>
-  </div>
-  <button type="button" class="glink" data-wel="today">Just look around</button>
-  <p class="gabout">Free, with no account. What you log stays on your phone unless you choose to share it.</p>
-  <p class="gabout">H2F Trainer is a fitness and readiness app for U.S. Army Soldiers, built around the Army's Holistic Health and Fitness (H2F) program: workouts and PT plans, injury recovery exercises, AFT practice, nutrition, sleep and mental readiness. Independent app; not an official Army product.</p>
-  <p class="gabout">Questions or problems? <button type="button" class="glink" data-a="fbopen">Contact support</button></p>
+  <p class="wtag">Your H2F Program, All in one place</p>
+  <p class="wlead">Workouts, injury recovery, AFT scores, sleep, food and mindset for Soldiers. Free, with no account.</p>
+  <div class="wcta"><button type="button" class="btn" data-wgo="welFirst">Get started</button><button type="button" class="btn ghost" data-wel="tour">Watch the tour</button></div>
+</div><div class="wphone wtilt"><img src="ph/site-today.webp" width="520" height="1040" alt="The Today screen, with the Five Strong ring at 3 of 5 areas done"></div></section>
+<section class="wsec wr"><h2>Five areas. One ring.</h2><p>The Army's Holistic Health and Fitness (H2F) program covers five areas. Do a little in each one every week and close the ring.</p>
+  <div class="wfive"><div id="welRing"></div><ul id="welAreas"></ul></div></section>
+<section class="wsec wr"><h2>See it for yourself</h2><p>Real screens from the app, with example numbers.</p>
+  <div class="wshots" tabindex="0" role="group" aria-label="App screens">
+  <figure><div class="wphone"><img loading="lazy" src="ph/site-train.webp" width="520" height="1040" alt="The training week, with a lower body workout open"></div><figcaption><b>Your week, planned</b>More than 300 exercises, with how to do each one.</figcaption></figure>
+  <figure><div class="wphone"><img loading="lazy" src="ph/site-aft.webp" width="520" height="1040" alt="An AFT score of 432 points with the result for each event"></div><figcaption><b>Know your AFT score</b>And see what it takes to reach your goal.</figcaption></figure>
+  <figure><div class="wphone"><img loading="lazy" src="ph/site-pt.webp" width="520" height="1040" alt="The recovery body map"></div><figcaption><b>Recover smarter</b>Tap where it hurts to find rehab exercises.</figcaption></figure></div></section>
+<section class="wsec wlead2 wr"><div><h2>For leaders</h2><p>Soldiers choose what to share. You see who to check on first, and your commander gets one page.</p>
+  <ul class="wtick"><li>A 90-day trend of who's taking part, workouts and AFT pass rate</li><li>Totals only, nothing shown for fewer than 5 Soldiers</li><li>Send a week of training to your whole squad</li></ul></div><div class="wdoc" id="welDoc"></div></section>
+<section class="wsec wr"><h2>Your data stays yours</h2>
+  <ul class="wtick"><li>What you log stays on your phone. No account, no ads.</li><li>Joining a squad is your choice. The server gets a roster number, never your name, and deletes it 30 days after your last update.</li><li>Sleep and nutrition sharing are off until you turn them on.</li><li>Coach Jolt is AI. Your question and a summary of your logs are sent to answer it, and only when you ask.</li><li>The app counts which screens get opened, with no name and nothing you logged. You can switch that off.</li></ul></section>
+<section class="wsec wfirst wr" id="welFirst"><div class="gpanel"><span class="gk tl"></span><span class="gk tr"></span><span class="gk br"></span><span class="gk bl"></span>
+  <h2 class="glab" tabindex="-1">What do you want to do first?</h2>
+  <div id="welOpts" style="display:contents"></div></div>
+  <button type="button" class="glink" data-wel="today">Just look around</button></section>
+<footer class="wfoot"><p class="gabout">H2F Trainer is a fitness and readiness app for U.S. Army Soldiers, built around the Army's Holistic Health and Fitness (H2F) program and made by a Soldier. Independent app; not an official Army product, and the Army does not endorse it.</p>
+  <p class="gabout">Questions or problems? <button type="button" class="glink" data-a="fbopen">Contact support</button></p></footer>
 </div></div>
 <div class="fx-world" aria-hidden="true"><div class="fx-stars a"></div><div class="fx-stars b"></div><div class="fx-scan"></div><div class="fx-floor"><div class="fx-plane"><div class="fx-grid"></div></div></div></div>
 <header class="top"><div class="topin"><svg class="logo" viewBox="0 0 100 106" width="34" height="36" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="var(--logo-bg)"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="var(--gold)" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="var(--gold)" stroke-width="5.5"/></svg><div class="brand"><div class="mark" role="heading" aria-level="1">H2F Trainer</div></div><div id="saveStat" aria-live="polite"></div><button type="button" class="fbbtn" data-a="fbopen" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="fx-tele" id="fxTele" aria-hidden="true"></div></header>
@@ -1399,7 +1437,7 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c55',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c56',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -1952,7 +1990,7 @@ function viewUnit(){const row=(a,ic,t,d,cls='')=>`<button type="button" class="u
 <p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged. If the app hits an error, it sends the error, the screen, the app version and your phone type, so it can be fixed. Text and numbers from your logs are removed first.</p>
 <div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts and error reports: ${useOn()?'On':'Off'}</button></div>
 <div class="ulist">${row('bkopen','backup','Backup','Copy a backup code to move everything to a new phone.')}${row('fbopen','chat','Send feedback','Report a bug or suggest an idea to the creator.')}</div></section>
-  <section class="grp"><h3>App</h3><div class="ulist">${row('shareapp','share','Share the app','Send H2F Trainer to another Soldier by text, email or QR code.')}${row('hsopen','home','Add to Home Screen','Open H2F Trainer full screen, like any other app.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup reminders, in your calendar or as notifications.')}${row('touropen','tour','App tour','A short video of the app, with captions. Earns a ribbon.')}</div></section>
+  <section class="grp"><h3>App</h3><div class="ulist">${row('shareapp','share','Share the app','Send H2F Trainer to another Soldier by text, email or QR code.')}${row('hsopen','home','Add to Home Screen','Open H2F Trainer full screen, like any other app.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup reminders, in your calendar or as notifications.')}${row('about','home','About H2F Trainer','The front page: what the app does, for Soldiers and leaders.')}${row('touropen','tour','App tour','A short video of the app, with captions. Earns a ribbon.')}</div></section>
   <p class="tag">${NOT_OFFICIAL}</p>`}
 
 function moreShow(){document.getElementById('moreList').innerHTML=TABS.filter(t=>!PRIMARY.includes(t[0])).map(([id,n])=>`<button type="button" data-a="tab" data-v="${id}" aria-current="${S.tab===id?'page':'false'}">${ico(id)}${n}</button>`).join('');document.getElementById('moreSheet').hidden=false}
@@ -4865,7 +4903,7 @@ document.addEventListener('click',ev=>{
 
 /* Keep the open tab in the address: Back goes to the previous tab instead of leaving the app */
 var hashReady=false;
-function hashSync(){try{if(!TABS.some(t=>t[0]===S.tab)||/^#(ex|gt)=/.test(location.hash))return;const want='#'+S.tab;if(location.hash===want){hashReady=true;return}
+function hashSync(){try{if(!TABS.some(t=>t[0]===S.tab)||/^#((ex|gt)=|about$)/.test(location.hash))return;const want='#'+S.tab;if(location.hash===want){hashReady=true;return}
   if(!hashReady){location.replace(want);hashReady=true}else location.hash=want}catch(e){}}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==S.tab){document.querySelectorAll('.sheet:not([hidden])').forEach(x=>x.hidden=true);FX.view=true;S.tab=h;render();scrollTo(0,0)}});
 try{render()}catch(e){if(S.tab==='today')throw e;const bad=S.tab;S.tab='today';render();const v=document.getElementById('view');if(v)v.insertAdjacentHTML('afterbegin',`<div class="note warn" role="alert" style="margin-bottom:12px"><b>The ${esc(bad)} screen hit an error, so the app opened Today instead.</b> Your data is safe. Please send this to the app's developer: <code style="word-break:break-word">${esc((e&&e.message)||String(e))}</code></div>`)}BOOTED=true;
@@ -4879,11 +4917,19 @@ const CRE_CODES=[{h:CRE_HASH,id:'cre'},{h:'7e31d10dc9b18a3a8931d322ca6556f63f27f
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}
 /* Welcome screen: first visit only. Anyone who used the app before (access code or tour on this phone) goes straight in. */
 const WEL=[['train','train','Start a workout','Your plan for the day, step by step.'],['assess','assess','Check my AFT score','Enter your numbers and see where to gain points.'],['pt','pt','Recover from an injury','Rehab exercises, picked by body part.'],['tour','tour','Watch the tour','About 90 seconds, with sound and captions.']];
+const WEL_A=['Training plans, rucks, runs and AFT practice','Meals, water and simple plate checks','Nights logged, bedtimes and wind-down','Check-ins, breathing and mental prep','Values, purpose and reflection'];
 function welNew(){try{return !['h2f.welcome','h2f.access','h2f.tour'].some(k=>localStorage.getItem(k))}catch(e){return false}}
 function welShow(on){if(on)document.getElementById('welOpts').innerHTML=WEL.map(([v,ic,t,d])=>`<button type="button" class="wopt" data-wel="${v}">${ico(ic)}<span><b>${t}</b><small>${d}</small></span></button>`).join('');
-  document.getElementById('welcome').hidden=!on;document.querySelector('main').hidden=on}
+  const w=document.getElementById('welcome');w.hidden=!on;document.querySelector('main').hidden=on;if(!on)return;
+  document.getElementById('welAreas').innerHTML=FV.map(([,tab,n],i)=>`<li style="--i:${i}">${ico(tab)}<span><b>${n}</b><small>${WEL_A[i]}</small></span></li>`).join('');
+  document.getElementById('welRing').innerHTML=fvRing([1,1,1,1,1],190);document.getElementById('welDoc').innerHTML=opDoc(true);w.scrollTop=0;
+  const rs=[...w.querySelectorAll('.wr')];if(!('IntersectionObserver' in window)||RM())return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.remove('wait');e.target.classList.add('come');const r=e.target.querySelector('#welRing');if(r)r.classList.add('go')}),{root:w,rootMargin:'0px 0px -12% 0px'});
+  rs.forEach(r=>{r.classList.remove('come');r.classList.add('wait');io.observe(r)})}
+function aboutOpen(){document.querySelectorAll('.sheet:not([hidden])').forEach(x=>x.hidden=true);welShow(true)}
 document.getElementById('welcome').addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-wel]');if(!b)return;const v=b.dataset.wel;
+  const g=ev.target.closest('[data-wgo]');if(g){const t=document.getElementById(g.dataset.wgo);t.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});t.querySelector('h2').focus({preventScroll:true});return}
+  const b=ev.target.closest('[data-wel]');if(!b)return;const v=b.dataset.wel;if(location.hash==='#about')history.replaceState(null,'',location.pathname+location.search);
   try{localStorage.setItem('h2f.welcome','1')}catch(e){}
   welShow(false);const wd=(new Date().getDay()+6)%7;if(v==='train'&&wd<5)S.day=wd;
   S.tab=v==='tour'?'today':v;FX.view=true;render();scrollTo(0,0);if(v==='tour')tourShow();
@@ -5923,6 +5969,7 @@ document.addEventListener('click',ev=>{
     try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied ✓';say('Copied. Paste it into a text or email to your leader.')},sel)}catch(e){sel()}return}
   if(a==='sqrm'){if(sqArm!==v){sqArm=v;sqMsg='';sqShow()}else{S.squad.members=S.squad.members.filter(m=>m.k!==v);sqArm='';sqMsg='';save();sqShow()}return}
   if(a==='touropen'){tourShow();return}
+  if(a==='about'){aboutOpen();return}
   if(a==='tourdone'){try{localStorage.setItem('h2f.tour','1')}catch(e){}const v=document.querySelector('#tourSheet video');if(v)v.pause();document.getElementById('tourSheet').hidden=true;return}
   if(a==='slr'){const d=slDay||today(),dr=slGet(d);dr.r=dr.r===+v?0:+v;const hv=document.getElementById('sl_h').value;render();document.getElementById('sl_h').value=hv;return}
   if(a==='slc'||a==='sls'){const d=slDay||today(),dr=slGet(d);const k=a==='slc'?'c':'s';dr[k]=!dr[k];const hv=document.getElementById('sl_h').value;render();document.getElementById('sl_h').value=hv;return}
@@ -6283,7 +6330,8 @@ document.addEventListener('click',async ev=>{
 phInit();
 
 /* a shared exercise or goal test opens on its own; the welcome waits for the next visit */
-if(welNew()&&!/^#(ex|gt)=/.test(location.hash))welShow(true);
+if(location.hash==='#about'||welNew()&&!/^#(ex|gt)=/.test(location.hash))welShow(true);
+addEventListener('hashchange',()=>{if(location.hash==='#about')aboutOpen()});
 </script>
 
 <script>

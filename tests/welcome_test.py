@@ -23,11 +23,21 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     check('Escape closes it, back to the welcome', shown(pg) and not pg.locator('#fbSheet').is_visible())
     for v, tab in (('train', 'train'), ('assess', 'assess'), ('pt', 'pt'), ('tour', 'today'), ('today', 'today')):
-        pg = new(); pg.click(f'#welcome [data-wel={v}]'); pg.wait_for_timeout(500)
+        pg = new(); pg.click(f'#welcome :is(.wopt,.glink)[data-wel={v}]'); pg.wait_for_timeout(500)
         check(f'{v}: opens the right screen', pg.evaluate("S.tab") == tab and not shown(pg) and pg.locator('main').is_visible() and len(pg.inner_text('#view')) > 40)
         check(f'{v}: tour only when asked', pg.locator('#tourSheet').is_visible() == (v == 'tour'))
         if v == 'today':
             pg.reload(); pg.wait_for_timeout(900); check('not shown a second time', not shown(pg) and pg.locator('main').is_visible())
+    pg = new(); pg.wait_for_timeout(300)
+    check('front page: screens, leaders, privacy', all(x in pg.inner_text('#welcome') for x in ('Five areas', 'For leaders', 'Your data stays yours', 'EXAMPLE ONLY')) and pg.evaluate("document.querySelectorAll('#welAreas li').length") == 5)
+    check('every picture loads and is described', pg.evaluate("(async()=>{const a=[...document.querySelectorAll('#welcome img')];a.forEach(i=>i.loading='eager');await Promise.all(a.map(i=>i.decode()));return a.length===4&&a.every(i=>i.naturalWidth>0&&i.alt.length>10)})()"))
+    pg.click('#welcome [data-wgo]'); pg.wait_for_timeout(1500)
+    check('Get started goes to the first steps', pg.evaluate("(r=>r.top>=0&&r.top<innerHeight/2)(document.querySelector('#welFirst').getBoundingClientRect())") and pg.evaluate("document.activeElement.textContent") == 'What do you want to do first?')
+    pg.evaluate("document.getElementById('welcome').scrollTo(0,1e5)"); pg.wait_for_timeout(1500)
+    check('nothing stays hidden at the bottom', pg.evaluate("getComputedStyle(document.querySelector('#welFirst>*')).opacity") == '1')
+    pg = new(url=URL + '#about', keep="localStorage.setItem('h2f.tour','1')"); check('h2ftrainer.com/#about shows it to anyone', shown(pg))
+    pg.click('#welcome .glink[data-wel=today]'); pg.wait_for_timeout(500); check('and leads back into the app', not shown(pg) and 'about' not in pg.url)
+    pg.evaluate("S.tab='unit';render()"); pg.click('#view [data-a=about]'); pg.wait_for_timeout(500); check('About H2F Trainer in Unit opens it', shown(pg))
     for k in ('h2f.access', 'h2f.tour'):
         pg = new(keep=f"localStorage.setItem('{k}','x')"); check(f'someone who used the app before ({k}) goes straight in', not shown(pg) and pg.locator('main').is_visible())
     pg = new(); link = pg.evaluate("'#gt='+gtEnc({id:'x1',who:'',name:'Shared test',why:'',due:'',appr:{by:'',d:''},ev:[{name:'Push-Up',exId:null,m:'reps',unit:'',note:'',base:20,goal:40}],log:[]})")
