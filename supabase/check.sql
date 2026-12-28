@@ -1,17 +1,21 @@
--- Runs every server function the app calls, for real, as an anonymous visitor would. It always ends with an error on
+-- Runs every server function the app calls, for real: as an anonymous visitor, or as the human/ function for the three
+-- writes that need a human check (a visitor must be refused those). It always ends with an error on
 -- purpose: that undoes everything it wrote. "SERVER CHECKS OK" in that message means pass; anything else is a bug.
 do $$
 declare sq json; sq2 json; j json; sid uuid; mid uuid; code text; b boolean; r text; ts timestamptz; done int := 0; before_n int; after_n int;
 begin
   select count(*) into before_n from feedback;
-  set local role anon;
+  if has_function_privilege('anon', 'public.create_squad(text,text)', 'execute') or has_function_privilege('anon', 'public.join_squad(text,text,text)', 'execute')
+     or has_function_privilege('anon', 'public.send_feedback(text,text,text,text,text)', 'execute') then raise exception 'FAIL a visitor can skip the human check'; end if;
+  set local role service_role;
   sq := public.create_squad(p_name => 'Check Squad', p_leader_key => repeat('a1', 32)); done := done + 1;
+  set local role anon;
   j := public.my_squad(p_leader_key => repeat('a1', 32)); done := done + 1;
   if j is null then raise exception 'FAIL my_squad found nothing after create_squad: %', sq; end if;
   reset role;
   select id, join_code into sid, code from squads where name = 'Check Squad' order by created_at desc limit 1;
   if sid is null then raise exception 'FAIL create_squad saved nothing: %', sq; end if;
-  set local role anon;
+  set local role service_role;
   sq2 := public.join_squad(p_code => code, p_member_key => repeat('b2', 32), p_name => 'Checker'); done := done + 1;
   reset role;
   select id into mid from members where squad_id = sid limit 1;
@@ -27,6 +31,7 @@ begin
   if r is null or r = code then raise exception 'FAIL reset_code kept the old code'; end if;
   b := public.leave_squad(p_squad => sid, p_member_key => repeat('b2', 32)); done := done + 1;
   if b is not true then raise exception 'FAIL leave_squad returned %', b; end if;
+  set local role service_role;
   sq2 := public.join_squad(p_code => r, p_member_key => repeat('c3', 32), p_name => 'Second');
   reset role;
   select id into mid from members where squad_id = sid limit 1;
@@ -36,8 +41,10 @@ begin
   b := public.delete_squad(p_squad => sid, p_leader_key => repeat('a1', 32)); done := done + 1;
   if b is not true then raise exception 'FAIL delete_squad returned %', b; end if;
   perform public.usage_hit(p_keys => array['feat:selfcheck', 'feat:selfcheck']); done := done + 1;
+  set local role service_role;
   b := public.send_feedback(p_kind => 'bug', p_msg => 'server check', p_screen => 'today', p_ver => 'check', p_contact => null); done := done + 1;
   if b is not true then raise exception 'FAIL send_feedback returned %', b; end if;
+  set local role anon;
   b := public.report_error(p_msg => 'server check', p_screen => 'today', p_ver => 'c0', p_dev => 'check');
   b := b and public.report_error(p_msg => 'server check', p_screen => 'today', p_ver => 'c0', p_dev => 'check'); done := done + 1;
   if b is not true then raise exception 'FAIL report_error returned %', b; end if;

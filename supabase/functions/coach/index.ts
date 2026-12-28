@@ -65,8 +65,8 @@ async function passOk(pass: unknown, dev: string, secret: string) {
   return diff === 0;
 }
 // --- end human pass ---
-// While the live app does not send a pass yet, a question without one is still answered. Set to true when it ships.
-const PASS_REQUIRED = false;
+// Every question needs a pass (since app version c52, 2026-12-28).
+const PASS_REQUIRED = true;
 
 type Msg = { r: string; t: string };
 function clean(body: Record<string, unknown>) {
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("CF_AI_TOKEN"), acct = Deno.env.get("CF_ACCOUNT_ID"); if (!key || !acct || !/^[a-f0-9]{32}$/.test(acct)) return json(req, { error: "no key" }, 503);
     const given = (body as Record<string, unknown>).pass;
     if (PASS_REQUIRED || given !== undefined) {
-      const secret = Deno.env.get("TURNSTILE_SECRET"); if (!secret) return json(req, { error: "no key" }, 503);
+      const secret = (Deno.env.get("TURNSTILE_SECRET") || "").trim(); if (!secret) return json(req, { error: "no key" }, 503);
       if (!await passOk(given, c.dev, secret)) return json(req, { error: "human" }, 401);
     }
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "anon";

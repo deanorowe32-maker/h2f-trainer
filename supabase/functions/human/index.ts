@@ -7,6 +7,7 @@ const PREVIEW = /^https:\/\/h2f-trainer-git-[a-z0-9-]+-h2-f-trainer\.vercel\.app
 const PAGES = /^https:\/\/(([a-z0-9-]+\.)?h2f-trainer\.pages\.dev|([a-z0-9-]+-)?h2f-trainer\.deanorowe32\.workers\.dev)$/; // Cloudflare site and its previews
 const allowed = (o: string) => ORIGINS.includes(o) || PREVIEW.test(o) || PAGES.test(o);
 const HOSTS = /^(www\.)?h2ftrainer\.com$|^([a-z0-9-]+-)?h2f-trainer\.deanorowe32\.workers\.dev$/;
+const SITE_KEY = "0x4AAAAAAHF4j1L0TBDn3nxb"; // public, only used to notice when it was pasted in place of the secret
 const ACTION = "h2f", FNS: Record<string, number> = { send_feedback: 10, create_squad: 5, join_squad: 20 }; // most a day per phone
 function cors(req: Request) {
   const o = req.headers.get("origin") || "";
@@ -46,7 +47,7 @@ Deno.serve(async (req: Request) => {
   if (!o || !allowed(o)) return json(req, { error: "origin" }, 403);
   if (req.method !== "POST") return json(req, { error: "method" }, 405);
   try {
-    const secret = Deno.env.get("TURNSTILE_SECRET"); if (!secret) return json(req, { error: "no key" }, 503);
+    const secret = (Deno.env.get("TURNSTILE_SECRET") || "").trim(); if (!secret) return json(req, { error: "no key" }, 503);
     const b = await req.json().catch(() => null) as Record<string, unknown> | null;
     if (!b || typeof b.dev !== "string" || !/^[a-z0-9]{16}$/.test(b.dev)) return json(req, { error: "input" }, 400);
     const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "anon";
@@ -54,9 +55,9 @@ Deno.serve(async (req: Request) => {
       if (typeof b.token !== "string" || !b.token || b.token.length > 2048) return json(req, { error: "input" }, 400);
       if (await over({ ["t:" + ip]: 100 })) return json(req, { error: "cap" }, 429);
       const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ secret, response: b.token, remoteip: ip === "anon" ? "" : ip }), signal: AbortSignal.timeout(10000) });
-      const g = v.ok ? await v.json() : null;
-      if (!g || g.success !== true || g.action !== ACTION || !HOSTS.test(String(g.hostname || ""))) {
-        console.log("turnstile no", v.status, JSON.stringify({ e: g?.["error-codes"], a: g?.action, h: g?.hostname }));
+      const g = await v.json().catch(() => null);
+      if (!v.ok || !g || g.success !== true || g.action !== ACTION || !HOSTS.test(String(g.hostname || ""))) {
+        console.log("turnstile no", v.status, JSON.stringify({ e: g?.["error-codes"], a: g?.action, h: g?.hostname, keyLength: secret.length, isSiteKey: secret === SITE_KEY }));
         return json(req, { error: "human" }, 401);
       }
       const exp = Date.now() + 12 * 3600e3;

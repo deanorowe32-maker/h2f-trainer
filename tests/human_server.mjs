@@ -21,6 +21,8 @@ const p = await post(human, { act: 'pass', token: 'real1', dev }); check('a pers
 check('the same token cannot be used twice', (await post(human, { act: 'pass', token: 'real1', dev })).s === 401);
 site.hostname = 'evil.com'; check('a token from another site is refused', (await post(human, { act: 'pass', token: 'real2', dev })).s === 401); site.hostname = 'h2ftrainer.com.evil.com'; check('a look-alike site is refused', (await post(human, { act: 'pass', token: 'real3', dev })).s === 401); site.hostname = 'h2ftrainer.com';
 site.action = 'other'; check('a token for something else is refused', (await post(human, { act: 'pass', token: 'real4', dev })).s === 401); site.action = 'h2f';
+env.TURNSTILE_SECRET = ' test-secret\n'; used.clear(); const real0 = globalThis.fetch; let sentSecret; globalThis.fetch = async (u, o) => { if (String(u).includes('siteverify')) { sentSecret = o.body.get('secret'); return new Response(JSON.stringify({ success: true, ...site })); } return real0(u, o); };
+check('spaces around the key are ignored', (await post(human, { act: 'pass', token: 'real5', dev })).s === 200 && sentSecret === 'test-secret'); globalThis.fetch = real0; env.TURNSTILE_SECRET = 'test-secret';
 const args = { p_kind: 'bug', p_msg: 'hello' }, rpc = (pass, d = dev, fn = 'send_feedback', ip) => post(human, { act: 'rpc', fn, args, dev: d, pass }, undefined, ip);
 check('feedback goes through with a pass', (await rpc(p.j.pass)).j.ok === true && calls.join() === 'send_feedback');
 for (const [n, r] of [['no pass', rpc()], ['a made-up pass', rpc(Date.now() + 9e6 + '.' + 'a'.repeat(64))], ["someone else's pass", rpc(p.j.pass, dev2)], ['a pass with a later expiry', rpc((+p.j.pass.slice(0, 13) + 5) + p.j.pass.slice(13))]]) check(n + ' is refused', (await r).s === 401);
