@@ -25,6 +25,7 @@ with sync_playwright() as p:
     check('weekday hero shows the workout ring in a deck', has)
     if has:
         check('four dots: Workout Sleep Water Fuel', E("[...document.querySelectorAll('.rxdot span')].map(x=>x.textContent).join()") == 'Workout,Sleep,Water,Fuel')
+        E("document.querySelector('#tdlist.open')||document.querySelector('[data-a=tdlist]').click()"); pg.wait_for_timeout(500)
         pg.click('.tdchk >> nth=0'); pg.wait_for_timeout(150)
         check('ticking fills a workout segment', E("document.querySelectorAll('.rx-work .rx-seg.on').length") == 1)
         pg.click('#rxdeck .rxring'); pg.wait_for_timeout(200)
