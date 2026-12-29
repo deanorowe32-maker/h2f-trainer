@@ -29,7 +29,7 @@ with sync_playwright() as p:
             pg.reload(); pg.wait_for_timeout(900); check('not shown a second time', not shown(pg) and pg.locator('main').is_visible())
     pg = new(); pg.wait_for_timeout(300)
     check('front page: screens, leaders, privacy', all(x in pg.inner_text('#welcome') for x in ('Five areas', 'For leaders', 'Your data stays yours', 'EXAMPLE ONLY')) and pg.evaluate("document.querySelectorAll('#welAreas li').length") == 5)
-    check('every picture loads and is described', pg.evaluate("(async()=>{const a=[...document.querySelectorAll('#welcome img')];a.forEach(i=>i.loading='eager');await Promise.all(a.map(i=>i.decode()));return a.length===4&&a.every(i=>i.naturalWidth>0&&i.alt.length>10)})()"))
+    check('every picture loads and is described', pg.evaluate("(async()=>{const a=[...document.querySelectorAll('#welcome img')];a.forEach(i=>i.loading='eager');await Promise.all(a.map(i=>i.decode()));return a.length===5&&a.every(i=>i.naturalWidth>0&&i.alt.length>10)})()"))
     pg.click('#welcome [data-wgo]'); pg.wait_for_timeout(1500)
     check('Get started goes to the first steps', pg.evaluate("(r=>r.top>=0&&r.top<innerHeight/2)(document.querySelector('#welFirst').getBoundingClientRect())") and pg.evaluate("document.activeElement.textContent") == 'What do you want to do first?')
     pg.evaluate("document.getElementById('welcome').scrollTo(0,1e5)"); pg.wait_for_timeout(1500)
