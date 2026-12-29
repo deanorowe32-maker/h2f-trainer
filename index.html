@@ -1509,7 +1509,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c60',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c61',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -3926,7 +3926,7 @@ function ptHtml(){
   <p>This shares your plan from Train: each day's focus, exercises, sets, reps, weights and percentages. Your personal data is not included.</p>
   <div class="chips" role="group" aria-label="How much to send"><button class="chip" aria-pressed="${ptSpan===1}" data-a="ptspan" data-v="1">This week</button><button class="chip" aria-pressed="${ptSpan===4}" data-a="ptspan" data-v="4">4 weeks</button></div>
   ${ptSpan===4?`<p class="tag">${planned===3?'Sends the week on your Train plan and the 3 weeks after it.':`Only ${planned+1} of the 4 weeks are planned. Unplanned weeks are left out. Plan them in the 4-week plan under Train.`}</p>`:''}
-  <div class="form"><label class="wide">Your name or rank and name<input class="nin" type="text" maxlength="40" data-f="sqname" value="${esc(S.squad.name)}" placeholder="e.g. SFC Rowe" autocomplete="off"></label>
+  <div class="form"><label class="wide">Your name or rank and name<input class="nin" type="text" maxlength="40" data-f="sqname" value="${esc(S.squad.name)}" placeholder="e.g. SFC Smith" autocomplete="off"></label>
   <label class="wide">Note for the week (optional)<input class="nin" type="text" maxlength="200" data-f="ptnote" value="${esc(S.squad.note||'')}" placeholder="e.g. 0630 at the track, bring water" autocomplete="off"></label></div>
   <div class="res">${ptSummary(m).map(esc).join('<br>')}</div>
   <textarea id="ptCode" readonly rows="4" style="width:100%;box-sizing:border-box;margin-top:6px;font:12px var(--mono)" aria-label="Training plan code">${esc(ptCode())}</textarea>
@@ -4580,10 +4580,10 @@ function viewCreator(){
   return `<h2>From the Creator</h2>
   <h3>Dedicated to Total Soldier Readiness</h3>
   <p>Over a decade of service in the United States Army has given me a front-row seat to the continuous evolution of military physical training and performance culture. Doctrines evolve, standards change, and fitness methodologies adapt, yet one core truth remains unbroken: the disciplined commitment built during morning PT and the drive to be mission-ready every single day.</p>
-  <p>As a Sergeant First Class, I developed this platform to bridge tactical experience with modern readiness initiatives. My mission is to empower Holistic Health and Fitness (H2F) Integrator partners, unit leaders, and individual Soldiers across the force with accessible, actionable tools for personal development, structured training, and overall wellness.</p>
+  <p>I developed this platform to bridge tactical experience with modern readiness initiatives. My mission is to empower Holistic Health and Fitness (H2F) Integrator partners, unit leaders, and individual Soldiers across the force with accessible, actionable tools for personal development, structured training, and overall wellness.</p>
   <p>True lethality starts with holistic readiness: mental, physical, and nutritional. Whether you are leading a squad through PT or taking ownership of your personal fitness journey, this application is built to support your mission.</p>
   <h3>Get in Touch / Collaboration</h3>
-  <p><b>SFC Deano Rowe</b><br>U.S. Army<br>Email: <a href="mailto:Deano.g.rowe.mil@army.mil" data-egg="1">Deano.g.rowe.mil@army.mil</a></p>
+  <p><b>Deano Rowe</b><br>Email: <a href="mailto:h2ftrainer@gmail.com" data-egg="1">h2ftrainer@gmail.com</a></p>
   <p><b>Lead from the front. Train with purpose.</b></p>
   <p class="tag">${NOT_OFFICIAL}</p>
 `}
@@ -5412,7 +5412,7 @@ function gtEditorHtml(){const D=gtDraft,bad=k=>D.err[k]?' aria-invalid="true"':'
     <div class="gtrow"><label>Now<input id="gtEvBase${i}" inputmode="decimal" value="${esc(e.base)}" placeholder="${gtPh(e.m)}"${bad('b'+i)}></label><label>Goal<input id="gtEvGoal${i}" inputmode="decimal" value="${esc(e.goal)}" placeholder="${gtPh(e.m)}"${bad('g'+i)}></label></div>
     <label>Note (optional)<input id="gtEvNote${i}" maxlength="60" value="${esc(e.note)}" placeholder="e.g. 35 lb ruck"></label>
     ${D.ev.length>1?`<button type="button" class="btn ghost small" data-a="gtrmev" data-i="${i}">Remove event</button>`:''}</fieldset>`).join('');
-  return `<div class="gted"><label>Your rank and name<input id="gtWho" maxlength="40" value="${esc(D.who)}" placeholder="e.g. SPC Rowe"></label>
+  return `<div class="gted"><label>Your rank and name<input id="gtWho" maxlength="40" value="${esc(D.who)}" placeholder="e.g. SPC Smith"></label>
   <label>Test name<input id="gtName" maxlength="50" value="${esc(D.name)}" placeholder="e.g. Air Assault prep"${bad('name')}></label>
   <label>Why this goal (optional)<textarea id="gtWhy" maxlength="200" rows="2" placeholder="e.g. Preparing for Air Assault selection.">${esc(D.why)}</textarea></label>
   <label>Target date<input id="gtDue" type="date" value="${esc(D.due)}"></label>

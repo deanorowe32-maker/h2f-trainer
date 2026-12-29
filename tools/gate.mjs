@@ -27,6 +27,9 @@ for (const f of ['manifest.webmanifest']) check(f + ' is valid', (() => { try { 
 const big = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? big(d + '/' + e.name) : statSync(d + '/' + e.name).size > 25 * 1048576 ? [d + '/' + e.name] : []);
 check('no file over the 25 MB hosting limit', ['ph', 'icons', 'fonts', 'video', 'vendor'].flatMap(big));
 
+// the app is a personal project: no military email address, no rank next to the creator's name
+check('no military email or creator rank', [...html.matchAll(/[\w.+-]+@[\w.-]*\.mil\b|\b(?:SFC|SSG|MSG|SGT)\.? (?:Deano|Rowe)\b|As a Sergeant First Class/gi)].map((m) => m[0]));
+
 // 4. no dead buttons: each data-a name used in a button is handled somewhere in the code
 const acts = new Set([...html.matchAll(/data-a="([a-z0-9]+)"/gi)].map((m) => m[1]));
 check(`all ${acts.size} button actions are handled`, [...acts].filter((a) => !new RegExp(`['"\`]${a}['"\`]`).test(html.replaceAll(`data-a="${a}"`, '')) && !new RegExp(`data-a=\\\\?["']?${a}["']?\\]`).test(html)).map((a) => 'nothing handles ' + a));
