@@ -111,9 +111,9 @@ with sync_playwright() as p:
     if want(3):
         try:
             fresh(pg)
-            E("S.rb=rbClean(null);S.ch=chClean(null);S.tab='unit';render()")  # pagehide re-saves S on reload; pg.wait_for_timeout(300)
+            E("S.rb=rbClean(null);S.ch=chClean(null);S.tab='unit';render();rbPageShow()")  # pagehide re-saves S on reload; pg.wait_for_timeout(300)
             check('109 to earn', pg.locator('#rbcase .rbhead b').inner_text() == '109 ribbons to earn')
-            check('challenge area listed', 'Challenge' in pg.locator('#rbcase').inner_text())
+            check('challenge area listed', 'Challenge' in pg.locator('#rbPage').inner_text())
             ts0 = E("rbCount('tsol').n")
             E("chLog('pu',50,'2026-01-05');rbCheck()")
             check('chpu awarded', E("S.rb.aw.chpu&&S.rb.aw.chpu.n") == 1)

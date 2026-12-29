@@ -271,6 +271,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sage-text)}
 #cftClock{font:800 48px/1 var(--display,var(--body));font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #cftLeft{margin-top:6px;font:600 14px var(--body);opacity:.85}
 #cftLeft.over{color:var(--gold);opacity:1}
+.rbgo{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%}.rbgo:focus-visible,.rbareas button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:12px}.rbgot{display:flex;justify-content:space-between;align-items:center;min-height:30px}.rbgot b{font:700 19px var(--body)}.rbgot .ico{width:20px;height:20px;color:var(--gold)}.rbgor{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 12px;padding:8px;border-radius:10px;background:#0b2418}.rbgor svg{width:100%;height:auto}.rbgob{display:block;height:6px;margin:10px 0;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.rbgob i{display:block;height:100%;border-radius:3px;background:var(--gold)}.rbgo small{font:400 15px/1.45 var(--body);color:var(--muted)}.rbgo small b{color:var(--fg)}
+.pgstick+div>.rbareas{margin-top:0}@media (max-width:859px){.pgstick+div>.rbareas{margin-top:18px}}.rbareas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rbareas button{all:unset;box-sizing:border-box;cursor:pointer;min-height:76px;padding:11px 11px 12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,16,12,.75)}.rbareas button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(160deg,#1f5a3c,#0f2e1f)}.rbareas b{display:flex;align-items:center;gap:6px;font:700 14px/1.2 var(--body)}.rbareas small{display:block;margin-top:4px;font:400 13px var(--body);color:var(--muted)}.rbareas button[aria-pressed=true] small{color:#d5e3da}.rbareas .rbbar{margin-top:7px}.rbareas .rbdot{flex:none}
+.rbnear{margin-top:18px;padding:16px;border:1px solid var(--eline);border-radius:18px;background:rgba(9,16,12,.75)}.rbnear h3{margin:0 0 8px;font:700 18px var(--body)}.rbnear h3 small{font:400 14px var(--body);color:var(--muted)}#rbPage .rbrow b{font-size:16px}#rbPage .rbrow small{font-size:14px}#rbPage .rbrow{min-height:56px}#rbPage .rbrack{grid-template-columns:repeat(4,1fr)}#rbPage .rbrack svg{width:100%;height:auto;display:block}
+@media (max-width:359px){.rbareas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rbnext{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-align:left;font:500 14px var(--body);color:var(--muted);cursor:pointer}
 .rbnext svg{flex:none;width:64px;height:auto}.rbnext span{display:flex;flex-direction:column;gap:2px}.rbnext small{font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase}.rbnext b{font:700 16px var(--body);color:var(--fg)}
 .focus{margin:12px 0;padding:14px 16px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
@@ -1499,6 +1503,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 <div class="sheet" id="rmdSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Reminders"><div id="rmdBody"></div></div></div>
 <div class="sheet" id="hsSheet" hidden style="z-index:76"><div class="panel" role="dialog" aria-label="Help"><div id="hsBody"></div></div></div>
 <div class="sheet page" id="pgSheet" hidden style="z-index:48"><div class="panel" role="dialog" aria-label="Integrator program"><header class="pghd"><button type="button" class="pgback" data-a="pgclose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Train</button><span id="pgSheetName">Integrator program</span></header><div class="pgwrap" id="prBody"></div></div></div>
+<div class="sheet page" id="rbPage" hidden style="z-index:47"><div class="panel" role="dialog" aria-label="Ribbons"><header class="pghd"><button type="button" class="pgback" data-a="rbpgclose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><span>Ribbons</span></header><div class="pgwrap" id="rbPageBody"></div></div></div>
 <div class="sheet page" id="ciSheet" hidden style="z-index:49"><div class="panel" role="dialog" aria-label="Circuit"><header class="pghd"><button type="button" class="pgback" data-a="ciclose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Train</button><span id="ciSheetName">Circuit</span></header><div class="pgwrap" id="ciBody" aria-live="polite"></div></div></div>
 <div class="sheet page" id="stSheet" hidden style="z-index:49"><div class="panel" role="dialog" aria-label="Stations"><header class="pghd"><button type="button" class="pgback" data-a="stclose"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Train</button><span id="stSheetName">Stations</span></header><div class="pgwrap" id="stBody"></div></div></div>
 <div class="sheet" id="cmSheet" hidden style="z-index:57"><div class="panel" role="dialog" aria-label="Share exercises"><div id="cmBody"></div></div></div>
@@ -1512,7 +1517,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c62',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c63',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -2016,7 +2021,7 @@ const GROUPS=[['today','Today',['today','coach']],['train','Train',['train','ruc
 const SUBLAB={today:'Today',coach:'Coach Jolt',train:'Plan',ruck:'Ruck & Run',lib:'Library',assess:'Test',sleep:'Sleep',nut:'Fuel',mind:'Mind',spirit:'Spirit',unit:'Unit',fm:'FM 7-22',creator:'Creator'};
 Object.assign(TAB_ICON,{chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',rehab:TAB_ICON.pt,ready:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',unit:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M16 14.2c2.4.1 4.1 1.7 4.6 4.3"/>',
  backup:'<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',heart:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',home:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6M9 11h6"/>',
- bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',chev:'<path d="M9 6l6 6-6 6"/>'});
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>',tour:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',chev:'<path d="M9 6l6 6-6 6"/>'});
 function grpOf(t){return Math.max(0,GROUPS.findIndex(g=>g[2].includes(t)))}
 let navPrev=null;
 function renderTabs(){const gi=grpOf(S.tab),g=GROUPS[gi];S.lastSub=S.lastSub||{};S.lastSub[g[0]]=S.tab;
@@ -2069,14 +2074,15 @@ function setHdr(){const h=document.querySelector('header.top');if(h)document.doc
 addEventListener('resize',setHdr);
 /* Unit: the squad, your data and app settings, all in one place */
 function viewUnit(){const row=(a,ic,t,d,cls='')=>`<button type="button" class="urow${cls}" data-a="${a}">${ico(ic)}<span><b>${t}</b><small>${d}</small></span>${ico('chev')}</button>`;
-  return `<h2>Unit</h2><p>Work with your squad, keep your data safe and set up the app.</p>
+  return `<h2>Unit</h2><p>Your squad, your ribbons and your settings.</p>
   <section class="grp sqtop"><div class="ulist">${row('sqopen','unit','Squad','Share your week with your leader. Leaders: see your Soldiers and send them a training plan.',' sqhero')}</div></section>
-  ${rbCaseHtml()}
-  <section class="grp"><h3>Your data</h3><p class="tag">Everything you log stays on this phone. There is no account. Nothing you log is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader, under a roster number instead of your name. Make a backup before you change phones.</p>
-<p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged. If the app hits an error, it sends the error, the screen, the app version and your phone type, so it can be fixed. Text and numbers from your logs are removed first.</p>
-<div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts and error reports: ${useOn()?'On':'Off'}</button></div>
-<div class="ulist">${row('bkopen','backup','Backup','Copy a backup code to move everything to a new phone.')}${row('fbopen','chat','Send feedback','Report a bug or suggest an idea to the creator.')}</div></section>
-  <section class="grp"><h3>App</h3><div class="ulist">${row('shareapp','share','Share the app','Send H2F Trainer to another Soldier by text, email or QR code.')}${row('hsopen','home','Add to Home Screen','Open H2F Trainer full screen, like any other app.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup reminders, in your calendar or as notifications.')}${row('about','home','About H2F Trainer','The front page: what the app does, for Soldiers and leaders.')}${row('touropen','tour','App tour','A 72-second video of the app, with sound. Earns a ribbon.')}</div></section>
+  ${rbCardHtml()}
+  <section class="grp"><h3>On this phone</h3><div class="ulist">${row('bkopen','backup','Backup','Move everything to a new phone with a code.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup.')}${row('hsopen','home','Add to Home Screen','Open it full screen, like any other app.')}</div></section>
+  <section class="grp"><h3>Share and help</h3><div class="ulist">${row('shareapp','share','Share the app','By text, email or QR code.')}${row('fbopen','chat','Send feedback','Report a bug or suggest an idea to the creator.')}${row('touropen','tour','App tour','A 72-second video, with sound. Earns a ribbon.')}${row('about','about','About H2F Trainer','What the app does, for Soldiers and leaders.')}</div></section>
+  <section class="grp"><h3>Your privacy</h3><p>Everything you log stays on this phone. There is no account.</p>
+<details class="howto uprv"><summary>What can leave this phone</summary><p class="tag">Nothing you log is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader, under a roster number instead of your name. Make a backup before you change phones.</p>
+<p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged. If the app hits an error, it sends the error, the screen, the app version and your phone type, so it can be fixed. Text and numbers from your logs are removed first.</p></details>
+<div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts and error reports: ${useOn()?'On':'Off'}</button></div></section>
   <p class="tag">${NOT_OFFICIAL}</p>`}
 
 function moreShow(){document.getElementById('moreList').innerHTML=TABS.filter(t=>!PRIMARY.includes(t[0])).map(([id,n])=>`<button type="button" data-a="tab" data-v="${id}" aria-current="${S.tab===id?'page':'false'}">${ico(id)}${n}</button>`).join('');document.getElementById('moreSheet').hidden=false}
@@ -2409,8 +2415,9 @@ function readyHtml(wd){const items=readyItems(wd);if(!items.length)return '';
   if(!why.length)return '';
   return `<div class="ready"><p><b>Readiness check:</b> ${why.join(' and ')}. A lighter session today lowers injury risk and still keeps your streak.</p><button class="btn small" data-a="readylite">Make today lighter</button></div>`}
 /* the ribbon closest to being earned, shown on Today */
-function rbNext(){let best=null;RB_SHOW.forEach(r=>{if(r.area==='Challenge')return;if(['tt','ps','or','tw'].includes(r.id))return;if(!r.rep&&S.rb.aw[r.id])return;let p;try{p=rbProgress(r.id)}catch(e){return}
-  if(!(p.count>0&&p.count<p.target))return;const f=p.count/p.target,left=p.target-p.count;if(!best||f>best.f||(f===best.f&&left<best.left))best={r,p,f,left}});return best}
+function rbNear(max=1){const out=[];RB_SHOW.forEach(r=>{if(r.area==='Challenge')return;if(['tt','ps','or','tw'].includes(r.id))return;if(!r.rep&&S.rb.aw[r.id])return;let p;try{p=rbProgress(r.id)}catch(e){return}
+  if(p.count>0&&p.count<p.target)out.push({r,p,f:p.count/p.target,left:p.target-p.count})});return out.sort((a,b)=>b.f-a.f||a.left-b.left).slice(0,max)}
+function rbNext(){return rbNear()[0]||null}
 function rbNextHtml(){if(!S.rb)return '';const b=rbNext();if(!b)return '';const {r,p}=b;
   return `<button class="rbnext" data-a="rbopen" data-v="${r.id}">${rbSvg(r.id,64)}<span><small>Closest ribbon${S.rb.aw[r.id]?', again':''}</small><b>${esc(r.name)}</b>${esc(rbProgLine(r,p))}</span></button>`}
 function startHtml(){const st=S.start||{};if(st.hide)return '';
@@ -2746,12 +2753,12 @@ function ciMid(c,n){if(!n)return '<b>0</b><span>Add exercises to build the loop<
 /* stations as a floor plan */
 function stFlow(c,at){return `<ol class="stflow" aria-label="Order of stations">${c.st.map((a,i)=>`<li class="${at===undefined?'':i===at?'on':i<at?'done':''}"${i===at?' aria-current="step"':''}><b>${i+1}</b><small>${c.mins} min</small></li>`).join('')}</ol>`}
 function stRot(c){const n=c.st.length;if(n<2)return '';return `<details class="howto strot"><summary>Who goes where</summary><p class="tag">Split into ${n} groups. Every group starts at its own station and moves to the next one when the timer sounds, so all ${n} stations stay busy.</p><div style="overflow-x:auto"><table class="ptable"><thead><tr><th>Group</th>${c.st.map((_,r)=>`<th>${r+1}${['st','nd','rd'][r]||'th'}</th>`).join('')}</tr></thead><tbody>${c.st.map((_,g)=>`<tr><td><b>${g+1}</b></td>${c.st.map((_,r)=>`<td>${(g+r)%n+1}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
-/* the three training pages have an address (#circuit), so Back closes them */
-const PGS={ciSheet:'circuit',stSheet:'stations',pgSheet:'program'};
+/* full-screen pages have an address (#circuit, #ribbons), so Back closes them */
+const PGS={ciSheet:'circuit',stSheet:'stations',pgSheet:'program',rbPage:'ribbons'};
 function pgOpen(){return Object.keys(PGS).find(id=>!document.getElementById(id).hidden)}
 function pgHash(id){return id==='ciSheet'&&document.getElementById('ciSheetName').textContent==='Remedial PT'?'remedial':PGS[id]}
 function pgClose(){Object.keys(PGS).forEach(id=>{const e=document.getElementById(id);if(!e.hidden){e.hidden=true;if(S.tab==='train')render()}})}
-try{const mo=new MutationObserver(()=>{const id=pgOpen();document.body.classList.toggle('haspage',!!id);if(id){const h='#'+pgHash(id);if(location.hash!==h)location.hash=h}else if(/^#(circuit|stations|program|remedial)$/.test(location.hash)){history.replaceState(null,'','#'+S.tab);launchUpd()}});Object.keys(PGS).forEach(id=>mo.observe(document.getElementById(id),{attributes:true,attributeFilter:['hidden']}))}catch(e){}
+try{const mo=new MutationObserver(()=>{const id=pgOpen();document.body.classList.toggle('haspage',!!id);if(id){const h='#'+pgHash(id);if(location.hash!==h)location.hash=h}else if(/^#(circuit|stations|program|remedial|ribbons)$/.test(location.hash)){if(S.tab==='unit')render();history.replaceState(null,'','#'+S.tab);launchUpd()}});Object.keys(PGS).forEach(id=>mo.observe(document.getElementById(id),{attributes:true,attributeFilter:['hidden']}))}catch(e){}
 addEventListener('hashchange',()=>{const id=pgOpen();if(id&&location.hash!=='#'+pgHash(id))pgClose()});
 document.addEventListener('click',ev=>{if(ev.target.closest('#tabs button'))pgClose()},true);
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a=cistep],[data-a=ststep]');if(!b)return;const k=b.dataset.k,by=+b.dataset.v;
@@ -3117,7 +3124,8 @@ document.addEventListener('click',ev=>{
   if(a==='pggo'){document.getElementById('pgrSheet').hidden=true;S.tab=v;render();scrollTo(0,0);return}
   if(a==='rbopen'){rbDetail(v);return}
   if(a==='rbmore'){const m=b.closest('.rbmini');if(m)m.classList.add('all');b.remove();return}
-  if(a==='rbcase'){document.getElementById('rbSheet').hidden=true;if(S.tab!=='unit'){FX.view=true;S.tab='unit';render()}const c=document.getElementById('rbcase');if(c)c.scrollIntoView({block:'start'});return}
+  if(a==='rbcase'){document.getElementById('rbSheet').hidden=true;rbPageShow();return}
+  if(a==='rbpgclose'){document.getElementById('rbPage').hidden=true;return}
   if(a==='ptdone'){const T=S.rb.tally,k=today();if(T.pt[k])delete T.pt[k];else T.pt[k]=1;save();render();return}
   if(a==='tab'){if(S.tab!==v)FX.view=true;S.tab=v;render();window.scrollTo(0,0)}
   else if(a==='tdday'){if(S.week!==0)wkGo(0);S.day=+v;S.tab='train';FX.view=true;render();window.scrollTo(0,0)}
@@ -3488,13 +3496,22 @@ function rbShort(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB
 function rbEarnedList(){return Object.entries(S.rb.aw).sort((a,b)=>a[1].d<b[1].d?1:a[1].d>b[1].d?-1:RB_IDS.indexOf(b[0])-RB_IDS.indexOf(a[0]))}
 function rbProgLine(r,p){if(r.id==='tt'||r.id==='ps')return `Best ${p.count} of ${r.target} points`;if(r.id==='or')return `${p.count} of 20 points gained`;return `${p.count} of ${r.target} ${r.unit}`}
 
-/* ---- medal case (Unit) ---- */
-function rbCaseHtml(){const A=S.rb.aw,earned=rbEarnedList();
-  const rack=earned.length?`<div class="rbrack">${earned.map(([id,a])=>`<button type="button" class="rbr" data-a="rbopen" data-v="${id}" aria-label="${esc(RB_BY[id].name)}">${rbSvg(id,64,a.n)}</button>`).join('')}</div>`:`<p class="rbempty">Your first one is close: finish any workout to earn First Formation.</p>`;
-  const areas=RB_AREAS.map(([ar,e1])=>{const list=RB.filter(r=>r.area===ar),got=list.filter(r=>A[r.id]).length;
-    return `<details class="cmx rbarea"><summary><b><i class="rbdot" style="background:${RB_C[e1]}"></i>${ar}</b><small>${got?got+' of '+list.length+' earned':list.length+' to earn'}</small></summary><div class="rblist">${list.map(r=>{const a=A[r.id],p=rbProgress(r.id),pct=Math.round(Math.min(1,p.count/r.target)*100);
-      return `<button type="button" class="rbrow${a?'':' locked'}" data-a="rbopen" data-v="${r.id}">${rbSvg(r.id,72,a?a.n:0,!a)}<span><b>${esc(r.name)}</b><small>${a?'Earned '+esc(rbShort(a.d))+(a.n>1?' · earned '+a.n+' times':''):esc(rbProgLine(r,p))+(r.fresh&&S.rb.since?' · Counting from '+esc(rbShort(S.rb.since)):'')}</small>${a?'':`<i class="rbbar"><i style="width:${pct}%"></i></i>`}</span></button>`}).join('')}</div></details>`}).join('');
-  return `<section class="grp rbcase" id="rbcase"><h3>Medal case</h3><div class="rbpanel"><div class="rbhead">${earned.length?`<b>${earned.length} of ${RB_SHOW.length+RB.filter(r=>r.area==='Hidden'&&A[r.id]).length} earned</b><small>Newest first. Tap a ribbon for details.</small>`:`<b>${RB_SHOW.length} ribbons to earn</b><small>Tap any area below to see what each one takes.</small>`}</div>${rack}</div>${areas}</section>`}
+/* ---- ribbons: a card on Unit that opens their own page (#ribbons) ---- */
+let rbArea='';
+function rbTotal(){return RB_SHOW.length+RB.filter(r=>r.area==='Hidden'&&S.rb.aw[r.id]).length}
+function rbCardHtml(){const e=rbEarnedList(),n=rbNext();
+  return `<section class="grp"><button type="button" class="rbgo" data-a="rbcase"><span class="rbgot"><b>Ribbons</b>${ico('chev')}</span>${e.length?`<span class="rbgor">${e.slice(0,6).map(([id,a])=>rbSvg(id,74,a.n)).join('')}</span>`:''}<span class="rbgob"><i style="width:${Math.round(e.length/rbTotal()*100)}%"></i></span><small>${e.length?`<b>${e.length} of ${rbTotal()}</b> earned`:`<b>${RB_SHOW.length}</b> to earn. Finish any workout for your first`}${n?`. Closest: ${esc(n.r.name)}, ${esc(rbProgLine(n.r,n.p).toLowerCase())}`:''}</small></button></section>`}
+function rbRow(r){const a=S.rb.aw[r.id],p=rbProgress(r.id),pct=Math.round(Math.min(1,p.count/r.target)*100);
+  return `<button type="button" class="rbrow${a?'':' locked'}" data-a="rbopen" data-v="${r.id}">${rbSvg(r.id,72,a?a.n:0,!a)}<span><b>${esc(r.name)}</b><small>${a?'Earned '+esc(rbShort(a.d))+(a.n>1?' · earned '+a.n+' times':''):esc(rbProgLine(r,p))+(r.fresh&&S.rb.since?' · Counting from '+esc(rbShort(S.rb.since)):'')}</small>${a?'':`<i class="rbbar"><i style="width:${pct}%"></i></i>`}</span></button>`}
+function rbCaseHtml(){const A=S.rb.aw,earned=rbEarnedList(),near=rbNear(3);if(!RB_AREAS.some(a=>a[0]===rbArea))rbArea=near[0]?near[0].r.area:RB_AREAS[0][0];
+  const rack=earned.length?`<div class="rbrack">${earned.map(([id,a])=>`<button type="button" class="rbr" data-a="rbopen" data-v="${id}" aria-label="${esc(RB_BY[id].name)}">${rbSvg(id,72,a.n)}</button>`).join('')}</div>`:`<p class="rbempty">Your first one is close: finish any workout to earn First Formation.</p>`;
+  const list=RB.filter(r=>r.area===rbArea),got=l=>l.filter(r=>A[r.id]).length;
+  const tiles=RB_AREAS.map(([ar,c])=>{const l=RB.filter(r=>r.area===ar),g=got(l);return `<button type="button" data-rb-area="${ar}" aria-pressed="${ar===rbArea}"><b><i class="rbdot" style="background:${RB_C[c]}"></i>${ar}</b><small>${g} of ${l.length}</small><i class="rbbar"><i style="width:${Math.round(g/l.length*100)}%"></i></i></button>`}).join('');
+  return `<h2>Ribbons</h2><p class="pglead">Earned by doing the work, never by how you rank against anyone else.</p><div class="pgcols"><div class="pgstick"><section class="rbcase" id="rbcase"><div class="rbpanel"><div class="rbhead">${earned.length?`<b>${earned.length} of ${rbTotal()} earned</b><small>Newest first. Tap a ribbon for details.</small>`:`<b>${RB_SHOW.length} ribbons to earn</b><small>Pick an area to see what each one takes.</small>`}</div>${rack}</div></section>
+  ${near.length?`<section class="rbnear"><h3>Closest to earning</h3><div class="rblist">${near.map(x=>rbRow(x.r)).join('')}</div></section>`:''}</div>
+  <div><div class="rbareas" role="group" aria-label="Ribbon areas">${tiles}</div><section class="rbnear"><h3 id="rbAreaT">${rbArea} <small>${got(list)} of ${list.length} earned</small></h3><div class="rblist">${[...list].sort((a,b)=>!!A[b.id]-!!A[a.id]).map(rbRow).join('')}</div></section></div></div>`}
+function rbPageShow(){document.getElementById('rbPageBody').innerHTML=rbCaseHtml();const p=document.getElementById('rbPage');p.hidden=false;const n=p.querySelector('.panel');if(n)n.scrollTop=0;p.scrollTop=0}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rb-area]');if(!b)return;rbArea=b.dataset.rbArea;document.getElementById('rbPageBody').innerHTML=rbCaseHtml();const n=document.querySelector(`[data-rb-area="${rbArea}"]`);if(n)n.focus({preventScroll:true})});
 function rbDetail(id){const r=RB_BY[id],a=S.rb.aw[id],p=rbProgress(id),s=a?rbStars(a.n):null;
   document.getElementById('rbBody').innerHTML=`<div class="rbbig">${rbSvg(id,220,a?a.n:0,!a)}</div><h2>${esc(r.name)}</h2><p class="tag">${esc(r.area)} ribbon${r.rep?' · can be earned again':''}</p><p>${esc(r.rule)}</p>
   ${a?`<p><b>Earned ${esc(rbDate(a.d))}</b>${a.n>1?`<br>Earned ${a.n} times: ${[['gold',s.gold],['silver',s.silver],['bronze',s.bronze]].filter(x=>x[1]).map(([k,c])=>c+' '+k+' star'+(c>1?'s':'')).join(' and ')}`:''}</p>`:''}
@@ -3508,7 +3525,7 @@ function rbShow(){const R=S.rb;if(!R||!R.q.length)return;try{if(typeof active===
   let h;if(ids.length===1){const id=ids[0],r=RB_BY[id],a=R.aw[id];
     h=`<div class="rbbig rbrise">${rbSvg(id,220,a.n)}</div><div class="rbc"><p class="rbkick">Ribbon earned</p><h2>${esc(r.name)}</h2><p><b>Earned ${esc(rbDate(a.d))}</b></p><p>${esc(r.rule)}</p>${a.n>1?`<p class="tag">Star added: earned ${a.n} times</p>`:''}</div>`}
   else h=`<p class="rbkick">Ribbons earned</p><h2>You've earned ${ids.length} ribbons</h2><div class="rbrack rbrise">${ids.map(id=>rbSvg(id,64,R.aw[id].n)).join('')}</div><div class="rblist">${ids.map(id=>`<div class="rbrow">${rbSvg(id,56,R.aw[id].n)}<span><b>${esc(RB_BY[id].name)}</b><small>${esc(RB_BY[id].rule)}</small></span></div>`).join('')}</div>`;
-  document.getElementById('rbBody').innerHTML=h+`<div class="row"><button class="btn" data-a="rbcase">See medal case</button><button class="btn ghost" data-a="sheetclose">Close</button></div>`;
+  document.getElementById('rbBody').innerHTML=h+`<div class="row"><button class="btn" data-a="rbcase">See all ribbons</button><button class="btn ghost" data-a="sheetclose">Close</button></div>`;
   R.seen=[...new Set([...R.seen,...ids])];R.q=[];save();sh.hidden=false}
 
 /* ---- squad ---- */

@@ -50,7 +50,7 @@ with sync_playwright() as p:
             h = pg.evaluate("document.querySelector('main h2').textContent"); sub = pg.evaluate(f"SUBLAB['{t}']")
             check(f'{t}: switch label matches title ({sub} / {h})', h.lower().endswith(sub.lower()) or h.lower() == sub.lower())
         pg.evaluate("S.tab='unit';render()"); pg.wait_for_timeout(200)
-        check('Squad sits above the medal case', pg.evaluate("document.querySelector('main [data-a=sqopen]').getBoundingClientRect().top < document.querySelector('#rbcase').getBoundingClientRect().top"))
+        check('Squad sits above the ribbons', pg.evaluate("document.querySelector('main [data-a=sqopen]').getBoundingClientRect().top < document.querySelector('.rbgo').getBoundingClientRect().top"))
         check('no visible Rehab wording left', 'Rehab' not in pg.evaluate("(()=>{let s='';['today','pt','unit','train'].forEach(t=>{S.tab=t;render();s+=document.body.innerText});return s})()"))
     except Exception as e:
         check('ran: ' + str(e).splitlines()[0], False)
