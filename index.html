@@ -1404,8 +1404,8 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
  .tabsin{grid-template-columns:1fr;grid-template-rows:repeat(5,84px);max-width:none}.tabs .tab{min-height:84px}.tabind{top:0;width:100%;height:84px;transform:translateY(calc(var(--ti,0) * 100%))}.tabind::before{top:14px;height:34px}
  main,.topin,.fx-tele{max-width:1040px}#totop{bottom:24px}
  body:is([data-tab=today],[data-tab=train],[data-tab=sleep],[data-tab=nut],[data-tab=mind],[data-tab=spirit],[data-tab=unit]) #view{column-count:2;column-gap:28px}
- #view>*{break-inside:avoid}#view>#wkout{break-inside:auto}#wkout>.sec{break-inside:avoid}#view>:is(.subwrap,h2,.jump,.weekbar,.strip,.launch,.privacy){column-span:all}#view>h2+p{column-span:all}
- body:is([data-tab=coach],[data-tab=fm],[data-tab=creator]) main{max-width:760px}
+ #view>*{break-inside:avoid}#view>#wkout{break-inside:auto}#wkout>.sec{break-inside:avoid}#view>:is(.subwrap,h2,.jump,.rdseg,.rdtools,.rdhelp,.weekbar,.strip,.launch,.privacy){column-span:all}#view>h2+p{column-span:all}
+ body:is([data-tab=coach],[data-tab=fm],[data-tab=creator]) main{max-width:760px}#view.rd1>.grp{column-span:all;max-width:760px}.rdseg{max-width:560px}#view.rd1>.rdhelp{max-width:760px}#view>.rdseg~.grp{margin-top:0;margin-bottom:16px}#view>.rdhelp{margin-top:0}
 }
 /* ---- Library, Test, Recovery, Ruck & Run ---- */
 .libtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.libtiles button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;align-content:end;min-height:118px;padding:12px;overflow:hidden;border:1px solid var(--eline);border-radius:16px;background:#0b140f;transition:transform .16s,border-color .2s}
@@ -1419,6 +1419,9 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 .aftring{display:flex;align-items:center;gap:16px;margin:14px 0}.aftring>div{position:relative;flex:none;width:130px;height:130px}.aftring svg{display:block;width:100%;height:100%}.aftring circle{fill:none;stroke:rgba(255,255,255,.1);stroke-width:11}.aftring .v{stroke:var(--gold);stroke-linecap:round}.aftring path{stroke:#fff;stroke-width:3;stroke-linecap:round}.aftring>div b{position:absolute;inset:0;display:grid;place-items:center;font:700 38px/1 var(--hud)}.aftring p{margin:0;line-height:1.5}.aftring small{color:var(--muted);font-size:13px}
 .aftp{min-width:92px}.aftbar{display:block;position:relative;height:6px;margin-top:5px;border-radius:3px;background:rgba(255,255,255,.1)}.aftbar i{display:block;height:100%;border-radius:3px;background:var(--gold)}.aftbar.low i{background:#e07a55}.aftbar::after{content:"";position:absolute;left:60%;top:-2px;width:2px;height:10px;background:#fff}
 .ptseg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.ptseg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(9,16,12,.7);font:700 15px var(--body)}.ptseg i{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--gold);border-radius:50%;font:700 13px/1 var(--hud);font-style:normal;color:var(--gold)}.ptseg [aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,#2a6345,#173626)}.ptseg [aria-pressed=true] i{background:var(--gold);color:#14160f}
+.rdseg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:4px;margin:12px 0 16px;padding:4px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(9,16,12,.75)}.rdseg button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;min-height:46px;padding:0 2px;border-radius:12px;font:700 15px var(--body);color:var(--muted);text-align:center}.rdseg [aria-pressed=true]{background:var(--gold);color:#0b130e}.rdseg button:focus-visible,.rdhelp:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rdtools[hidden],.rdhelp[hidden]{display:none}.rdhelp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:14px 16px;border:1px solid rgba(232,191,85,.4);border-radius:16px;background:rgba(9,16,12,.75);break-inside:avoid}.rdhelp .ico{flex:none;width:24px;height:24px;color:var(--gold)}.rdhelp span{flex:1;min-width:0}.rdhelp b{display:block;font:700 16px/1.3 var(--body)}.rdhelp small{display:block;margin-top:2px;font:400 14px/1.4 var(--body);color:var(--muted)}
+@media (max-width:359px){.rdseg button{font-size:13px}}
 .ptp{display:none}.ptp.on{display:block}.ptp .grp:first-child,.ptp #ptPlanH{margin-top:0}.ptcard{padding:16px;border:1px solid var(--eline);border-radius:18px;background:linear-gradient(180deg,rgba(18,36,26,.75),rgba(8,14,10,.75))}.ptcard>h3:first-child{margin-top:0}
 .rktop{display:flex;align-items:center;gap:10px;margin:6px 0}.rkseg{flex:1;display:grid;grid-template-columns:1fr 1fr;margin:0}.rkseg button{min-height:46px;font-size:16px}.rkmap .gmap{height:clamp(210px,29vh,300px)}.rkgo .stepr{flex-direction:row;align-items:center;gap:14px;font-size:15px}.rkgo .stepr div{flex:none;width:176px}.rkgo{display:grid;gap:12px}.rkgo .btn{justify-content:center;margin:0}.rkstart{min-height:58px;font-size:17px}.rkside .gstats b{font-size:22px}.rkside .stepr input{-moz-appearance:textfield}.rkside .stepr input::-webkit-inner-spin-button{display:none}
 @media (min-width:640px){.libtiles{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.libtiles button{min-height:140px}.libtiles .liball{grid-column:1/-1;min-height:72px}.librows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:28px}}
@@ -1509,7 +1512,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c61',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c62',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -2036,8 +2039,19 @@ function placeSeg(){const nav=document.querySelector('#view .subnav');if(!nav)re
   ind.style.transform=`translateX(${x}px)`;ind.style.width=w+'px';segPrev={g,t:S.tab,x,w};
   if(!moved){void ind.offsetWidth;ind.style.transition=''}
   if(on.offsetLeft+on.offsetWidth>nav.clientWidth||on.offsetLeft<nav.scrollLeft)nav.scrollLeft=Math.max(0,on.offsetLeft-24)}
+/* Readiness pages: a few short steps instead of one long scroll. Every card stays in the page, so nothing typed is lost. */
+const RD={
+ sleep:{lab:'Sleep',seg:[['tonight','Tonight'],['log','Log'],['trends','Trends']],map:{'Go to bed at':'tonight','Wind-down breathing':'tonight',"Tonight's checklist":'tonight','Log a night':'log','Sleep chart':'trends',"This week's rhythm":'trends','Weekly averages':'trends','How to improve':'trends'}},
+ nut:{lab:'Fuel',seg:[['today','Today'],['log','Log'],['ideas','Ideas'],['targets','Targets']],map:{'Your plate today':'today','Plate check':'today','Water today':'today','Meal log':'log','Meal ideas':'ideas','Food recommendations':'ideas','Daily protein range':'targets','Calorie and macro targets':'targets','This week':'targets','How to improve':'targets'}},
+ mind:{lab:'Mind',seg:[['check','Check-in'],['tools','Tools'],['journal','Journal'],['support','Support']],map:{'How are you today?':'check','Three good things from today':'check','Mood and sleep, last 14 days':'check','Reset with breathing':'tools','Ground yourself in 60 seconds':'tools','AFT mental prep':'tools','When a thought is stuck':'tools','My mind journal':'journal','Talk to someone':'support'},
+  tools:[['Reset with breathing','br','Breathing','Two minutes'],['Ground yourself in 60 seconds','gr','Grounding','60 seconds'],['AFT mental prep','prep','AFT prep','Before each event'],['When a thought is stuck','th','Stuck thought','Four questions']]},
+ spirit:{lab:'Spirit',seg:[['values','Values'],['journal','Journal'],['huddle','Huddle'],['support','Support']],map:{'My purpose':'values','My top three values':'values','This week':'values','Live a value this week':'values','My spiritual journal':'journal','Leader huddle':'huddle','Support':'support'}}};
+const RD_IC={br:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/>',gr:'<path d="M12 3v11M7 10l5 5 5-5M4 20h16"/>',prep:'<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',th:'<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.2v.1"/>'};
+/* where a link from another page should land */
+const RD_IN={sleep:'log',nut:'log',mind:'check',spirit:'values'};
+let rdSel={sleep:'tonight',nut:'today',mind:'check',spirit:'values'},rdTool='br';
 /* Long pages: a row of section links under the title */
-const JUMP=['nut','sleep','mind','spirit','fm'];
+const JUMP=['fm'];
 function jumpLinks(v){if(!JUMP.includes(S.tab))return;const hs=[...v.querySelectorAll('h3')].filter(h=>h.offsetParent!==null&&!h.closest('.sheet,details,.subwrap')&&h.textContent.trim());
   if(hs.length<4)return;hs.forEach((h,i)=>{h.id=h.id||'sec-'+S.tab+'-'+i});
   const nav=document.createElement('nav');nav.className='jump';nav.setAttribute('aria-label','On this page');
@@ -2075,6 +2089,7 @@ function groupView(v){if(!GROUPED.includes(S.tab))return;const kids=[...v.childr
 function afterRender(){const v=document.getElementById('view');if(S.cft&&S.cft.run&&S.cft.run.on&&document.getElementById('cftClock'))cftStartTick();groupView(v);document.body.dataset.tab=S.tab;hashSync();try{if(S.rb)rbShow()}catch(e){}
   FX.cup=-1;
   if(S.tab==='pt'){const h=document.getElementById('bstage');if(h)B3.mount(h)}
+  if(!RD[S.tab])v.classList.remove('rd1');
   if(FX.view){v.style.setProperty('--dx',(FX.dir||0)*22+'px');v.style.setProperty('--dy',FX.dir?'0px':'10px');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');FX.view=false}
   if(FX.wk){v.querySelectorAll('.strip').forEach(el=>el.classList.add(FX.wk>0?'slide-next':'slide-prev'));FX.wk=0}
   if(FX.ink){const c=v.querySelector(`.dcell[data-k="${FX.ink[0]}"][data-v="${FX.ink[1]}"]`);if(c)c.classList.add('ink-new');FX.ink=null}}
@@ -2946,7 +2961,7 @@ function render(){
   window.vzAnim=!!FX.view;
   v.innerHTML=subnavHtml()+(t==='today'?viewToday():t==='train'?viewTrain():t==='pt'?viewPT():t==='lib'?viewLib():viewOther(t));
   const fxv=!!FX.view;
-  afterRender();placeSeg();jumpLinks(v);if(t==='assess')tsApply();setHdr();
+  afterRender();placeSeg();jumpLinks(v);if(t==='assess')tsApply();rdApply();setHdr();
   try{fxRender(fxv)}catch(e){}
   try{fvCheck()}catch(e){}
   try{useHit('tab:'+S.tab)}catch(e){}
@@ -3127,11 +3142,11 @@ document.addEventListener('click',ev=>{
   else if(a==='rxm'){const i=+v;if(i!==rxM)rxGo(i,i>rxM?1:-1)}
   else if(a==='rsttick'&&/^[mw]$/.test(v)){const r=rstS();r[v]=!r[v];save();const y=scrollY;render();scrollTo(0,y);if(navigator.vibrate&&r[v])try{navigator.vibrate(12)}catch(e){}}
   else if(a==='fvopen'){fvShow()}
-  else if(a==='fvgo'){if(S.tab!==v)FX.view=true;S.tab=v;render();window.scrollTo(0,0)}
+  else if(a==='fvgo'){if(RD_IN[v])rdSel[v]=v==='nut'?'today':RD_IN[v];if(S.tab!==v)FX.view=true;S.tab=v;render();window.scrollTo(0,0)}
   else if(a==='closefv'){document.getElementById('fvSheet').hidden=true}
   else if(a==='tdlist'){tdListOpen=!tdListOpen;try{localStorage.setItem('h2f.tdlist',tdListOpen?'1':'0')}catch(e){}const p=document.getElementById('tdlist');p.classList.toggle('open',tdListOpen);b.setAttribute('aria-expanded',tdListOpen);b.lastChild.nodeValue=' '+(tdListOpen?'Hide':'Show')}
-  else if(a==='tdprep'){if(S.tab!=='mind')FX.view=true;S.tab='mind';render();const el=document.getElementById('aftprep');if(el)el.scrollIntoView({block:'start',behavior:RM()?'auto':'smooth'})}
-  else if(a==='tdgo'){const wd=(new Date().getDay()+6)%7;if(v==='train'&&S.week!==0)wkGo(0);if(v==='train'&&wd<5)S.day=wd;const setup=v==='train'&&b.classList.contains('step');if(setup)trEdit=true;if(S.tab!==v)FX.view=true;S.tab=v;render();const w=!setup&&v==='train'&&wd<5&&document.getElementById('wkout');if(w){const y=w.getBoundingClientRect().top+window.scrollY-(document.querySelector('header.top')?.offsetHeight||0)-72;window.scrollTo(0,Math.max(0,y))}else window.scrollTo(0,0)}
+  else if(a==='tdprep'){rdSel.mind='tools';rdTool='prep';if(S.tab!=='mind')FX.view=true;S.tab='mind';render();const el=document.getElementById('aftprep');if(el)el.scrollIntoView({block:'start',behavior:RM()?'auto':'smooth'})}
+  else if(a==='tdgo'){if(RD_IN[v])rdSel[v]=RD_IN[v];const wd=(new Date().getDay()+6)%7;if(v==='train'&&S.week!==0)wkGo(0);if(v==='train'&&wd<5)S.day=wd;const setup=v==='train'&&b.classList.contains('step');if(setup)trEdit=true;if(S.tab!==v)FX.view=true;S.tab=v;render();const w=!setup&&v==='train'&&wd<5&&document.getElementById('wkout');if(w){const y=w.getBoundingClientRect().top+window.scrollY-(document.querySelector('header.top')?.offsetHeight||0)-72;window.scrollTo(0,Math.max(0,y))}else window.scrollTo(0,0)}
   else if(a==='tdtimer'){const wd=(new Date().getDay()+6)%7;if(S.week!==0)wkGo(0);if(wd<5)S.day=wd;if(S.tab!=='train')FX.view=true;S.tab='train';render();openTimer()}
   else if(a==='day'){const was=k==='train'?S.day:S.ptDay;if(k==='train')S.day=+v;else S.ptDay=+v;if(was!==+v)FX.ink=[k,v];render()}
   else if(a==='wk'){wkGo(S.week+(+v));FX.wk=+v;render()}
@@ -3200,7 +3215,7 @@ document.addEventListener('change',ev=>{if(ev.target&&ev.target.dataset&&ev.targ
 const today=()=>dk(new Date());
 const dayOfYear=()=>{const n=new Date();return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(n.getFullYear(),0,0))/864e5)};
 S.hyd=S.hyd||{date:'',n:0};if(S.hyd.date!==today())S.hyd={date:today(),n:0};
-S.nut=Object.assign({wt:'',unit:'lb',ht:'',hu:'cm',age:'',sex:'',act:'1.55',goal:'m',meals:[],wlog:{}},S.nut||{});
+S.nut=Object.assign({wt:'',unit:'lb',ht:'',hu:'in',age:'',sex:'',act:'1.55',goal:'m',meals:[],wlog:{}},S.nut||{});
 S.body=bcpClean(S.body);
 var asArm='',runMode='pace',rmLift='bench';
 const LIFTS={bench:'Bench press',bsq:'Back squat',dl:'Deadlift'};
@@ -4124,14 +4139,14 @@ function fdGap(){const tg=nuTargets();if(!tg)return '';const d=nuDay||today(),t=
   const picks=FOODS.filter(f=>f[7]==='p').sort((a,b)=>b[4]/b[3]-a[4]/a[3]).slice(0,3);
   return `<div class="note"><b>Still to go for ${esc(jrLabel(d))}:</b> about ${Math.max(0,gp)} g protein and ${Math.max(0,gk)} kcal.${gp>10?' Lean protein options: '+picks.map(f=>esc(f[1].split(',')[0])+' ('+f[4]+' g)').join(', ')+'.':''}${gk>400?' Add a carb side such as rice, potatoes or oats.':''}</div>`}
 function fdHtml(){
-  const t=S.types[S.day],ft=FTYPE[t]||FTYPE.upper;
-  const chips=[['today','For '+DN[S.day]],['p','Protein'],['c','Carbs'],['v','Fruit and veg'],['f','Fats'],['time','Timing']];
+  const t=fuDay().t,ft=FTYPE[t]||FTYPE.upper;
+  const chips=[['today','For today'],['p','Protein'],['c','Carbs'],['v','Fruit and veg'],['f','Fats'],['time','Timing']];
   let body;
   if(fdCat==='today')body=`<p>${esc(ft.t)}</p>${ft.ids.map(fdById).filter(Boolean).map(fdRow).join('')}${fdGap()}`;
   else if(fdCat==='time')body=`<ul class="tips"><li><b>2 to 3 hours before PT:</b> a normal meal with carbs and some protein, such as oats with milk and a banana.</li><li><b>30 to 60 minutes before:</b> something small and easy, such as a banana or toast. Skip heavy fat and fiber.</li><li><b>Long or hot sessions:</b> drink water throughout. Over an hour, add a sports drink or a carb snack.</li><li><b>Within 2 hours after:</b> 20 to 40 g of protein with carbs, such as chicken and rice or chocolate milk.</li><li><b>Before bed:</b> a protein snack such as Greek yogurt or cottage cheese helps overnight recovery.</li></ul>`;
   else body=FOODS.filter(f=>f[7]===fdCat).map(fdRow).join('');
   return `<h3 style="margin-top:24px">Food recommendations</h3>
-  <p class="tag">Tap Add to put a food in your meal log for the day and meal chosen above. Values are approximate, so check package labels.</p>
+  <p class="tag">Tap Add to put a food in your meal log for the day and meal picked under Log. Values are approximate, so check package labels.</p>
   <div class="chips" role="group" aria-label="Food group">${chips.map(([k,n])=>`<button class="chip" aria-pressed="${fdCat===k}" data-a="fdcat" data-v="${k}">${esc(n)}</button>`).join('')}</div>
   <div class="fdlist">${body}</div>`}
 
@@ -4174,7 +4189,7 @@ function miHtml(){const meal=miMeal||miDefault(),L=MIDEAS[meal],tg=nuTargets(),n
     <ul class="miing">${b.items.map(({f,q})=>`<li><span>${esc(f[1].replace(/,.*$/,''))}</span><em>${esc(miAmt(f[2],q))}</em></li>`).join('')}</ul>
     <div class="mif"><small>C ${b.c} g · F ${b.f} g</small><button class="btn ghost small" data-a="milog" data-v="${(miPage+j)%n}" >${miAdded===key?'Logged ✓':'Log this'}<span class="vh">: ${esc(b.name)} as ${meal}</span></button></div></div>`};
   return `<h3 style="margin-top:24px" id="miTop">Meal ideas</h3>
-  <p class="tag">${tg?`Sized for about ${Math.round(tg.kcal*MSPLIT[meal]/10)*10} kcal, your ${meal.toLowerCase()} share of ${tg.kcal} a day.`:'Set your targets above and these resize to fit you.'} Values are approximate.</p>
+  <p class="tag">${tg?`Sized for about ${Math.round(tg.kcal*MSPLIT[meal]/10)*10} kcal, your ${meal.toLowerCase()} share of ${tg.kcal} a day.`:'Set your targets under Targets and these resize to fit you.'} Values are approximate.</p>
   <div class="chips" role="group" aria-label="Meal">${Object.keys(MIDEAS).map(m=>`<button class="chip" aria-pressed="${m===meal}" data-a="mimeal" data-v="${m}">${m}</button>`).join('')}</div>
   <div class="milist">${shown.map(card).join('')}</div>
   <div class="row"><button class="btn ghost" data-a="mimore">More ${meal.toLowerCase()} ideas</button></div>`}
@@ -4193,12 +4208,12 @@ function nuTargets(){
   const kg=n.unit==='kg'?w:w*0.4536,cm=n.hu==='in'?h*2.54:h;
   if(cm<100||cm>250||a<14||a>90||kg<30||kg>250)return null;
   const bmr=10*kg+6.25*cm-5*a+(n.sex==='m'?5:-161),tdee=bmr*(parseFloat(n.act)||1.55);
-  const adj={aerobic:1.1,anaerobic:1.1,upper:1.05,lower:1.05,stretch:1}[S.types[S.day]]||1,g={l:0.85,g:1.1}[n.goal]||1;
+  const adj={aerobic:1.1,anaerobic:1.1,upper:1.05,lower:1.05,stretch:1}[fuDay().t]||1,g={l:0.85,g:1.1}[n.goal]||1;
   const kcal=Math.round(tdee*adj*g/10)*10,p=Math.round(kg*1.7),f=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-f*9)/4));
   return {kcal,p,f,c,bmr:Math.round(bmr)}}
 function targetsHtml(){const t=nuTargets();
   if(!t)return 'Enter weight, height, age and sex to see targets. Check that the values are realistic.';
-  return `<b>${t.kcal} kcal</b> a day · Protein ${t.p} g · Carbs ${t.c} g · Fat ${t.f} g<br><small>Adjusted for ${esc(DN[S.day])} (${esc(DTYPES[S.types[S.day]])}). Resting needs about ${t.bmr} kcal. This is an estimate, so adjust to how you feel and perform.</small>`}
+  return `<b>${t.kcal} kcal</b> a day · Protein ${t.p} g · Carbs ${t.c} g · Fat ${t.f} g<br><small>Adjusted for today (${fuDay().w?'weekend':esc(DTYPES[fuDay().t])}). Resting needs about ${t.bmr} kcal. This is an estimate, so adjust to how you feel and perform.</small>`}
 function updTg(){const e=document.getElementById('tgtRes');if(e)e.innerHTML=targetsHtml()}
 function nuBar(lab,v,t,unit){const pct=t>0?Math.min(100,v/t*100):0;
   return `<div style="margin:6px 0"><div class="tag" style="display:flex;justify-content:space-between"><span>${lab}</span><span>${v}${t>0?' / '+t:''} ${unit}</span></div><div style="height:8px;background:var(--line);border-radius:4px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${t>0&&v>t*1.15?'var(--warn)':'var(--accent)'}"></div></div></div>`}
@@ -4217,7 +4232,7 @@ function nuLogHtml(){
   <div class="row"><button class="btn" data-a="nuadd">Add to log</button>${S.nut.meals.length?`<button class="btn ghost" data-a="print" data-k="nu">Print food log</button>`:''}</div>
   <h3 style="margin-top:16px">Totals for ${esc(jrLabel(d))}</h3>
   ${nuBar('Calories',t.k,tg?tg.kcal:0,'kcal')}${nuBar('Protein',t.p,tg?tg.p:0,'g')}${nuBar('Carbs',t.c,tg?tg.c:0,'g')}${nuBar('Fat',t.f,tg?tg.f:0,'g')}
-  ${tg?'':'<p class="tag">Fill in the targets above to see how you compare.</p>'}
+  ${tg?'':'<p class="tag">Fill in your numbers under Targets to see how you compare.</p>'}
   ${ms.length?ms.map(e=>`<details class="cmx"><summary><b>${esc(e.m)}</b><small>${esc(e.t||'(no description)')} · ${e.k} kcal</small></summary><div style="margin:6px 0 10px">Protein ${e.p} g · Carbs ${e.c} g · Fat ${e.f} g</div><div class="row" style="margin:0"><button class="btn ghost" data-a="nudel" data-v="${e.id}">${nuArm===e.id?'Tap again to delete':'Delete'}</button></div></details>`).join(''):'<p class="tag">Nothing logged for this day yet.</p>'}`}
 /* Charts for Sleep, Fuel and Mind. One series per chart in one green; a target is a labelled band or line, never a colour change.
    Every chart has a hover/tap tooltip and a table view. Palette validated with the dataviz checks in light and dark. */
@@ -4278,7 +4293,7 @@ function nuWeekHtml(){
   const mx=a=>Math.max(...a,1)*1.15;
   return `<h3 style="margin-top:24px">This week</h3>
   <div class="tag">Days logged: <b>${lg.length}/7</b> · average ${lg.length?Math.round(ak)+' kcal, '+Math.round(ap)+' g protein':'no data yet'}</div>
-  ${lg.length?nuChart(days.map(x=>[x.k,x.t.k]),mx([tg?tg.kcal:0,...days.map(x=>x.t.k)]),tg?tg.kcal:0,'Calories (kcal)','kcal')+nuChart(days.map(x=>[x.k,x.t.p]),mx([kg*1.4,...days.map(x=>x.t.p)]),kg?Math.round(kg*1.4):0,'Protein (g)','g','Range starts'):'<div class="empty">Log a meal above and your calorie and protein charts for the week appear here.</div>'}
+  ${lg.length?nuChart(days.map(x=>[x.k,x.t.k]),mx([tg?tg.kcal:0,...days.map(x=>x.t.k)]),tg?tg.kcal:0,'Calories (kcal)','kcal')+nuChart(days.map(x=>[x.k,x.t.p]),mx([kg*1.4,...days.map(x=>x.t.p)]),kg?Math.round(kg*1.4):0,'Protein (g)','g','Range starts'):'<div class="empty">Log a meal under Log and your calorie and protein charts for the week appear here.</div>'}
   ${days.some(x=>x.w>0)?nuChart(days.map(x=>[x.k,x.w]),mx([8,...days.map(x=>x.w)]),8,'Water (cups)','cups','Goal'):''}
   <h3 style="margin-top:16px">How to improve</h3>${nuTips(days).map(x=>`<p style="margin:6px 0">• ${esc(x)}</p>`).join('')}`}
 
@@ -4309,10 +4324,14 @@ function heatHtml(){const H=S.heat||{c:0,w:0},h=HEAT[H.c-1],wk=HEAT_WORK[H.w]||H
   <div class="res" id="heatRes" aria-live="polite" style="margin-top:8px">${h?`<span class="tag">Category ${H.c}, ${h.flag} flag (WBGT ${h.wbgt})</span><br>`:''}${res}</div>
   <ul class="tips"><li>Never more than 1½ quarts an hour or 12 quarts a day. Too much water is dangerous too.</li><li>MOPP 4: add 10°F to the WBGT for easy work, 20°F for moderate and heavy. Body armor: add 5°F.</li><li>Eat your meals: they replace the salt you sweat out.</li><li>Headache, nausea, dizziness, cramps or clumsiness: stop, get to shade and tell your leader or medic. Confusion is an emergency.</li><li>Your unit's posted guidance and your leaders' instructions come first.</li></ul>
   <p class="tag">Source: <a href="https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43608-TB_MED_507-001-WEB-2.pdf" target="_blank" rel="noopener">TB MED 507, Heat Stress Control and Heat Casualty Management (12 April 2022)</a>, Table 1.</p></details>`}
+/* Fuel is always about today, whatever day is open under Train. Weekends have no planned session, so they count as easy days. */
+function fuDay(){const wd=(new Date().getDay()+6)%7,W=wkData(0);if(wd>4)return {n:'Today',t:'stretch',w:true};const t=((W&&W.types)||S.types)[wd];return {n:DN[wd],t:DTYPES[t]?t:'stretch',w:false}}
 function viewNut(){
-  const t=S.types[S.day],f=FUEL[t],n=S.hyd.n,goal=8;
+  const D=fuDay(),t=D.t,f=FUEL[t],n=S.hyd.n,goal=8;
   return `<h2>Fuel</h2>
-  <p>${DN[S.day]} is <b>${DTYPES[t]}</b>, so build your plate for a <b>${f.plate.toLowerCase()} training day</b>. Change the day under Train.</p>
+  <p>Eat for the training you're doing today.</p>
+  <h3>Your plate today</h3>
+  <p>${D.w?`It's the weekend, so this is an <b>easy day</b> plate. Training hard today? Eat more carbs.`:`Today is <b>${DTYPES[t]}</b>, so build your plate for ${f.plate.toLowerCase()==='easy'?'an':'a'} <b>${f.plate.toLowerCase()} training day</b>.`}</p>
   ${vzStack(f.p)}
   <ul class="tips">${f.tips.map(x=>`<li>${x}</li>`).join('')}</ul>
   ${g4gHtml()}
@@ -4335,7 +4354,7 @@ function viewNut(){
   <label class="wide">Activity level<select class="nin" data-f="nutf" data-t="act">${NACT.map(a=>`<option value="${a[0]}"${S.nut.act===a[0]?' selected':''}>${a[1]}</option>`).join('')}</select></label>
   <label class="wide">Goal<select class="nin" data-f="nutf" data-t="goal"><option value="m"${S.nut.goal==='m'?' selected':''}>Maintain weight</option><option value="l"${S.nut.goal==='l'?' selected':''}>Lose weight (about 15% less)</option><option value="g"${S.nut.goal==='g'?' selected':''}>Gain muscle (about 10% more)</option></select></label></div>
   <div class="res" id="tgtRes">${targetsHtml()}</div>
-  <div id="miWrap">${miHtml()}</div>
+  <section id="miWrap">${miHtml()}</section>
   ${nuLogHtml()}
   ${fdHtml()}
   ${nuWeekHtml()}
@@ -4390,19 +4409,15 @@ function slTips(){
   const rl=pairs.filter(x=>x[1].r),good=rl.filter(x=>x[0]>=7),bad=rl.filter(x=>x[0]<7);
   if(good.length>=2&&bad.length>=2){const ag=good.reduce((s,x)=>s+x[1].r,0)/good.length,ab=bad.reduce((s,x)=>s+x[1].r,0)/bad.length;if(ag-ab>=0.5)t.push('You feel more rested on 7 h or more nights ('+slFmt(ag)+' vs '+slFmt(ab)+' out of 5). Aim for 7 h as your floor.')}
   const short=vals.filter(v=>v<6).length;if(short>=2)t.push(short+' short nights this week (under 6 h). Plan a recovery night and avoid caffeine after midday.');
-  t.push('Keep the room dark, cool and quiet, put screens away 30 to 60 minutes before bed, and use the wind-down breathing above.');
+  t.push('Keep the room dark, cool and quiet, put screens away 30 to 60 minutes before bed, and use the wind-down breathing under Tonight.');
   return t}
 function sleepChartHtml(){
   const n=slRange,days=[];for(let i=n-1;i>=0;i--){const k=slKey(i);days.push([k,S.sleep.log[k]])}
   const MAX=12,w=slAvg(7),m=slAvg(30);
   const sel=slDay||today(),cur=S.sleep.log[sel],dr=slGet(sel);
   const weeks=[0,1,2,3].map(i=>{let s=0,c=0;for(let j=0;j<7;j++){const v=S.sleep.log[slKey(i*7+j)];if(typeof v==='number'){s+=v;c++}}return [i,c,c?s/c:0]});
-  return `<h3 style="margin-top:24px">Sleep chart</h3>
-  <p class="tag">Log each night's sleep, how rested you feel and your habits. The shaded band is the 7 to 9 hour target. Tap a bar to edit that night.</p>
-  <div class="chips" role="group" aria-label="Chart range"><button class="chip" aria-pressed="${n===7}" data-a="slrange" data-v="7">Last 7 days</button><button class="chip" aria-pressed="${n===30}" data-a="slrange" data-v="30">Last 30 days</button></div>
-  ${vzBars({aria:'Hours slept, last '+n+' days',colA:'Night of',colB:'Hours',unit:'h',max:12,ticks:[0,3,6,9,12],band:[7,9,'7–9 h target'],fmt:slFmt,tap:'sldsel',sel:slDay||today(),h:150,
-    rows:days.map(([k,v])=>{const ok=typeof v==='number';return {k,lab:vzDay(k).toLocaleDateString(undefined,n===7?{weekday:'short'}:{day:'numeric'}),full:vzLong(k),v:ok?v:0,tip:`${vzLong(k)}: ${ok?slFmt(v)+' h'+(v<7?', under target':v>9?', over 9 h':', on target'):'not logged'}`}})})}
-  <div class="tag" style="margin-top:8px">7-day average: <b>${w.n?slFmt(w.avg)+' h':'no data'}</b> · 30-day average: <b>${m.n?slFmt(m.avg)+' h':'no data'}</b> · nights logged this week: ${w.n}/7${(()=>{const sh=days.filter(([k,v])=>typeof v==='number'&&v<7).length;return sh?` · under 7 h: ${sh} night${sh===1?'':'s'}`:''})()}</div>
+  return `<h3 style="margin-top:24px">Log a night</h3>
+  <p class="tag">Your hours, how rested you feel and your habits.${w.n?` This week: <b>${slFmt(w.avg)} h</b> average over ${w.n} night${w.n===1?'':'s'}.`:''}</p>
   <div class="form" style="margin-top:10px"><label class="wide">Night of<input type="date" id="sl_d" data-f="sldate" max="${today()}" value="${esc(sel)}"></label>
   <label>Went to bed<input type="time" id="sl_b" data-f="slbw" value="${esc((S.sleep.meta[sel]||{}).b||'')}"></label>
   <label>Woke up<input type="time" id="sl_w" data-f="slbw" value="${esc((S.sleep.meta[sel]||{}).w||'')}"></label>
@@ -4413,6 +4428,12 @@ function sleepChartHtml(){
   <div class="chips" role="group" aria-label="Habits" style="margin-top:8px"><button class="chip" aria-pressed="${dr.c}" data-a="slc">Caffeine within 6 h of bed</button><button class="chip" aria-pressed="${dr.s}" data-a="sls">Screens within 1 h of bed</button></div>
   <div class="note warn" id="slErr" hidden></div>
   <div class="row" style="margin-top:8px"><button class="btn" data-a="slsave">Save night</button>${typeof cur==='number'?`<button class="btn ghost" data-a="sldel">${slArm===sel?'Tap again to delete':'Delete this night'}</button>`:''}${Object.keys(S.sleep.log).length?`<button class="btn ghost" data-a="print" data-k="sl">Print sleep report</button>`:''}</div>
+  <h3 style="margin-top:24px">Sleep chart</h3>
+  <p class="tag">The shaded band is the 7 to 9 hour target. Tap a bar to edit that night.</p>
+  <div class="chips" role="group" aria-label="Chart range"><button class="chip" aria-pressed="${n===7}" data-a="slrange" data-v="7">Last 7 days</button><button class="chip" aria-pressed="${n===30}" data-a="slrange" data-v="30">Last 30 days</button></div>
+  ${vzBars({aria:'Hours slept, last '+n+' days',colA:'Night of',colB:'Hours',unit:'h',max:12,ticks:[0,3,6,9,12],band:[7,9,'7–9 h target'],fmt:slFmt,tap:'sldsel',sel:slDay||today(),h:150,
+    rows:days.map(([k,v])=>{const ok=typeof v==='number';return {k,lab:vzDay(k).toLocaleDateString(undefined,n===7?{weekday:'short'}:{day:'numeric'}),full:vzLong(k),v:ok?v:0,tip:`${vzLong(k)}: ${ok?slFmt(v)+' h'+(v<7?', under target':v>9?', over 9 h':', on target'):'not logged'}`}})})}
+  <div class="tag" style="margin-top:8px">7-day average: <b>${w.n?slFmt(w.avg)+' h':'no data'}</b> · 30-day average: <b>${m.n?slFmt(m.avg)+' h':'no data'}</b> · nights logged this week: ${w.n}/7${(()=>{const sh=days.filter(([k,v])=>typeof v==='number'&&v<7).length;return sh?` · under 7 h: ${sh} night${sh===1?'':'s'}`:''})()}</div>
   ${slRhythmHtml()}
   <h3 style="margin-top:16px">Weekly averages</h3>
   <div class="tag">${weeks.map(([i,c,a])=>(i===0?'This week':i+' week'+(i>1?'s':'')+' ago')+': '+(c?slFmt(a)+' h ('+c+' night'+(c>1?'s':'')+')':'no data')).join('<br>')}</div>
@@ -4422,9 +4443,11 @@ function sleepChartHtml(){
 function viewSleep(){
   const c=S.sleep.checks.v;
   return `<h2>Sleep</h2>
-  <p>Aim for 7 to 9 hours a night. Set your wake-up time and the app counts back in 90-minute sleep cycles, allowing about 15 minutes to fall asleep.</p>
+  <p>Aim for 7 to 9 hours a night.</p>
+  <h3>Go to bed at</h3>
+  <p class="tag">Counts back from your wake-up time in 90-minute sleep cycles, with about 15 minutes to fall asleep.</p>
   <div class="form"><label class="wide">Wake-up time<input type="time" id="wake" data-f="wake" value="${esc(S.sleep.wake)}"></label></div>
-  <h3>Go to bed at</h3><div class="times" id="times">${timesHtml()}</div>
+  <div class="times" id="times">${timesHtml()}</div>
   <h3 style="margin-top:20px">Wind-down breathing</h3>${breathHtml()}
   <h3 style="margin-top:12px">Tonight's checklist</h3>
   <div class="checks">${SLEEPTIPS.map((t,i)=>`<label><input type="checkbox" data-f="sck" data-i="${i}"${c[i]?' checked':''}><span>${t}</span></label>`).join('')}</div>
@@ -5505,6 +5528,20 @@ function tsApply(){const v=document.getElementById('view');let nav=v.querySelect
   v.querySelectorAll(':scope>.grp').forEach(g=>{g.hidden=g.dataset.ts!==tsSel});const u=v.querySelector('[data-tsu]');if(u)u.hidden=!['prog','rm','pc'].includes(tsSel);if(typeof eFocusSoon==='function')eFocusSoon()}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ts-go]');if(!b)return;tsSel=b.dataset.tsGo;tsApply();const n=document.querySelector('.tstiles [aria-pressed=true]');if(n)n.focus({preventScroll:true});
   const g=document.querySelector('#view>.grp:not([hidden])'),top=(document.querySelector('.subwrap')||{getBoundingClientRect:()=>({bottom:120})}).getBoundingClientRect().bottom;if(g&&g.getBoundingClientRect().top>innerHeight*.62)scrollTo({top:scrollY+g.getBoundingClientRect().top-top-12,behavior:RM()?'auto':'smooth'})});
+function rdApply(){const R=RD[S.tab];if(!R)return;const v=document.getElementById('view');let nav=v.querySelector('.rdseg');
+  if(!nav){nav=document.createElement('div');nav.className='rdseg';nav.setAttribute('role','group');nav.setAttribute('aria-label',R.lab+' sections');const p=v.querySelector('h2+p');(p||v.querySelector('h2')).after(nav);
+    let k=R.seg[0][0],low=S.tab==='mind'&&(S.mind.log[today()]||{mood:-1}).mood;low=typeof low==='number'&&low>=0&&low<=1;
+    v.querySelectorAll(':scope>.grp').forEach(g=>{const h=g.querySelector('h3'),t=h?h.textContent.trim():'';k=R.map[t]||(/^Totals for/.test(t)?'log':k);g.dataset.rd=k;if(low&&t==='Talk to someone')g.dataset.rd2='check';const o=(R.tools||[]).find(x=>x[0]===t);if(o)g.dataset.rdt=o[1]});
+    if(R.tools){const d=document.createElement('div');d.className='tstiles rdtools';d.setAttribute('role','group');d.setAttribute('aria-label','Mind tools');nav.after(d)}
+    if(S.tab==='mind'||S.tab==='spirit'){const b=document.createElement('button');b.type='button';b.className='rdhelp';b.dataset.rdGo='support';b.innerHTML=ico('heart')+'<span><b>Need to talk to someone?</b><small>Free and confidential, 24 hours a day. In the US, call 988, then press 1. Overseas numbers are here too.</small></span>'+ico('chev');const gs=v.querySelectorAll(':scope>.grp');gs[gs.length-1].after(b)}}
+  const cur=rdSel[S.tab];nav.innerHTML=R.seg.map(([k,n])=>`<button type="button" data-rd-go="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');nav.style.setProperty('--n',R.seg.length);
+  const td=v.querySelector('.rdtools');if(td){td.hidden=cur!=='tools';td.innerHTML=R.tools.map(([,k,n,d])=>`<button type="button" data-rd-tool="${k}" aria-pressed="${k===rdTool}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RD_IC[k]}</svg><b>${n}</b><small>${d}</small></button>`).join('')}
+  const orb=document.getElementById('orb');v.querySelectorAll(':scope>.grp').forEach(g=>{g.hidden=!((g.dataset.rd===cur||g.dataset.rd2===cur)&&(!g.dataset.rdt||g.dataset.rdt===rdTool))});
+  v.classList.toggle('rd1',v.querySelectorAll(':scope>.grp:not([hidden])').length===1);
+  if(orb&&brT&&orb.closest('.grp[hidden]'))toggleBreath();
+  const hb=v.querySelector('.rdhelp');if(hb)hb.hidden=cur==='support'||!!v.querySelector('.grp[data-rd2]:not([hidden])');if(typeof eFocusSoon==='function')eFocusSoon()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rd-go],[data-rd-tool]');if(!b||!RD[S.tab])return;const go=b.dataset.rdGo;if(go)rdSel[S.tab]=go;else rdTool=b.dataset.rdTool;rdApply();
+  const n=document.querySelector(go?`.rdseg [data-rd-go="${go}"]`:'.rdtools [aria-pressed=true]');if(n)n.focus({preventScroll:true});if(go)scrollTo(0,0)});
 function viewAssess(){
   const A=S.assess;
   return `<h2>Test</h2><p>Pick a tool. Your entries stay put when you switch.</p>
@@ -6129,7 +6166,7 @@ document.addEventListener('click',ev=>{
   if(a==='slr'){const d=slDay||today(),dr=slGet(d);dr.r=dr.r===+v?0:+v;const hv=document.getElementById('sl_h').value;render();document.getElementById('sl_h').value=hv;return}
   if(a==='slc'||a==='sls'){const d=slDay||today(),dr=slGet(d);const k=a==='slc'?'c':'s';dr[k]=!dr[k];const hv=document.getElementById('sl_h').value;render();document.getElementById('sl_h').value=hv;return}
   if(a==='slrange'){slRange=+v===30?30:7;render();return}
-  if(a==='sldsel'){slDay=v;slArm='';slDraft=null;render();return}
+  if(a==='sldsel'){slDay=v;slArm='';slDraft=null;rdSel.sleep='log';render();scrollTo(0,0);return}
   if(a==='slsave'){const d=(document.getElementById('sl_d').value||today()),hv=parseFloat(document.getElementById('sl_h').value),er=document.getElementById('slErr');
     if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>today()){er.textContent='Pick a date that is not in the future.';er.hidden=false;return}
     if(!(hv>=0&&hv<=24)){er.textContent='Enter hours, or your bed and wake times.';er.hidden=false;return}

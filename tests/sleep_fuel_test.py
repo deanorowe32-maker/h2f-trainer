@@ -14,7 +14,7 @@ with sync_playwright() as p:
     E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true)")
     pg.add_style_tag(content='#rbSheet{display:none!important}')  # ribbon pop-ups are covered by their own tests
     # --- Sleep
-    E("S.tab='sleep';render()"); pg.wait_for_timeout(200)
+    E("rdSel.sleep='log';S.tab='sleep';render()"); pg.wait_for_timeout(200)
     pg.fill('#sl_b', '22:45'); pg.fill('#sl_w', '06:15'); pg.dispatch_event('#sl_w', 'input')
     check('bed/wake fills hours across midnight', pg.input_value('#sl_h') == '7.5')
     pg.click('[data-a=slsave]'); pg.wait_for_timeout(200)

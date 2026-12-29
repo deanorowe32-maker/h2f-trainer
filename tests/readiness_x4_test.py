@@ -15,7 +15,7 @@ with sync_playwright() as p:
     E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true)")
     pg.add_style_tag(content='#rbSheet{display:none!important}')  # ribbon pop-ups are covered by their own tests
     # --- Sleep
-    E("S.tab='sleep';render()"); pg.wait_for_timeout(200)
+    E("rdSel.sleep='log';S.tab='sleep';render()"); pg.wait_for_timeout(200)
     pg.fill('#sl_b', '22:45'); pg.fill('#sl_w', '06:15'); pg.dispatch_event('#sl_w', 'input')
     check('bed/wake fills hours across midnight', pg.input_value('#sl_h') == '7.5')
     pg.click('[data-a=slsave]'); pg.wait_for_timeout(200)
@@ -42,14 +42,14 @@ with sync_playwright() as p:
     pg.click('[data-a=heatcat][data-v="3"]'); pg.wait_for_timeout(150)
     check('heat guide stays open and works after picking a flag', E("document.getElementById('heatGuide').open") and 'Category 3' in E("document.getElementById('heatGuide').textContent"))
     # --- Mind
-    E("S.aft.date=dk(new Date(Date.now()+5*864e5));S.tab='mind';render()"); pg.wait_for_timeout(200)
+    E("S.aft.date=dk(new Date(Date.now()+5*864e5));rdSel.mind='tools';rdTool='prep';S.tab='mind';render()"); pg.wait_for_timeout(200)
     check('AFT mental prep card with countdown', '5 days to your AFT' in E("document.getElementById('view').textContent") and E("document.querySelectorAll('.prep li').length") == 4)
     pg.fill('#mindCue', 'Drive'); pg.wait_for_timeout(100)
     check('cue word saved', E("S.mind.cue") == 'Drive')
-    E("S.tab='today';render()"); pg.wait_for_timeout(200)
+    E("rdSel.mind='check';rdTool='br';S.tab='today';render()"); pg.wait_for_timeout(200)
     check('countdown in final week offers Mental prep', E("!!document.querySelector('#aftcd [data-a=tdprep]')"))
     pg.click('#aftcd [data-a=tdprep]'); pg.wait_for_timeout(500)
-    check('Mental prep opens Mind with the cue word', E("S.tab") == 'mind' and '"Drive"' in E("document.querySelector('.prep').textContent"))
+    check('Mental prep opens Mind with the cue word', E("S.tab") == 'mind' and '"Drive"' in pg.inner_text('.prep') and pg.locator('.prep').is_visible())
     # --- Spirit
     E("S.tab='spirit';render()"); pg.wait_for_timeout(200)
     check('no weekly check-in until values are picked', not E("!!document.querySelector('[data-a=vwk]')"))

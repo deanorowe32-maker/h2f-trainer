@@ -23,7 +23,7 @@ with sync_playwright() as p:
         check('check-ins still counted', E("rbCount('an').n") == before == 3)
         pg.reload(); pg.wait_for_timeout(900)
         check('no duplicates on reopen', E("jrEntries('spirit').length") == 3)
-        E("S.tab='spirit';render()"); pg.wait_for_timeout(200)
+        E("rdSel.spirit='journal';S.tab='spirit';render()"); pg.wait_for_timeout(200)
         check('separate reflection box gone', pg.locator('#jrn').count() == 0 and "Today's reflection" not in E("document.getElementById('view').innerText"))
         check('today prompt shown with button', pg.locator('#view [data-a=jrprompt][data-t=spirit]').count() >= 1 and E("document.getElementById('view').innerText.includes(PROMPTS[dayOfYear()%PROMPTS.length])"))
         E("document.querySelector('#view [data-a=jrprompt][data-t=spirit]').click()"); pg.wait_for_timeout(150)

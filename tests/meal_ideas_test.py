@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
     E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     pg.add_style_tag(content='#rbSheet{display:none!important}')
-    E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);S.tab='nut';miMeal='';render()"); pg.wait_for_timeout(300)
+    E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);rdSel.nut='ideas';S.tab='nut';miMeal='';render()"); pg.wait_for_timeout(300)
     check('meal ideas card on Fuel', E("!!document.getElementById('miTop')"))
     check('asks for targets when none are set', 'Set your targets' in E("document.getElementById('miWrap').textContent"))
     check('every ingredient exists in the food list', E("Object.values(MIDEAS).flat().every(i=>i[2].every(([id])=>!!fdById(id)))"))
