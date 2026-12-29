@@ -55,6 +55,7 @@ with sync_playwright() as p:
             d.evaluate("t=>{S.tab=t;render()}", t); d.wait_for_timeout(250); check(f'{t} fits {w} wide', d.evaluate("document.documentElement.scrollWidth<=innerWidth"))
         small = d.evaluate("(()=>{const o=[];['ruck','lib','assess','pt'].forEach(t=>{S.tab=t;render();document.querySelectorAll('.tstiles b,.ptseg button,.libtiles b').forEach(e=>{if(e.offsetWidth&&e.scrollWidth>e.clientWidth+1)o.push(e.textContent)})});return o})()")
         check(f'no cut-off labels at {w} {small[:3]}', not small)
+    d.evaluate("tsSel='aft';S.tab='assess';render()"); d.wait_for_timeout(200); check('Test on a computer: score sits beside the entries', d.evaluate("document.querySelector('#aftRes').getBoundingClientRect().left>=document.querySelector('[data-f=aftf][data-t=mdl]').getBoundingClientRect().right"))
     d.evaluate("S.tab='pt';render()"); d.wait_for_timeout(200); check('Recovery on a computer: all three together', d.evaluate("[...document.querySelectorAll('[data-ptp]')].every(x=>x.offsetHeight>100)"))
     check('no page errors', not errs)
     if errs: print(errs[:3])
