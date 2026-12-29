@@ -44,6 +44,7 @@ with sync_playwright() as p:
         check('recap counts workout days and the streak week', '3 workout days, a streak week' in t)
         check('recap lists the new personal best', '1 new personal best' in t and '185 lb' in t)
         check('recap sleep averages last week only', '6.5 h sleep' in t and 'over 2 nights' in t)
+        pg.add_style_tag(content='#rbSheet{display:none!important}')  # the ribbon pop-up has its own tests
         pg.click('#recap [data-a=pgopen]'); pg.wait_for_timeout(200)
         check('recap opens Progress', not E("document.getElementById('pgrSheet').hidden"))
         E("document.querySelector('#pgrSheet [data-a=sheetclose]').click()"); pg.wait_for_timeout(200)
