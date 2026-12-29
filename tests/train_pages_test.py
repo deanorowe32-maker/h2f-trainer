@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); errs = []
     def new(w, h):
         ctx = b.new_context(viewport={'width': w, 'height': h}, service_workers='block'); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
-        pg.add_init_script("sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.goto('http://localhost:8765/'); pg.wait_for_timeout(700)
+        pg.add_init_script("sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1');localStorage.setItem('h2f.fold','{\"more\":true,\"wk\":true,\"hist\":true,\"remw\":true,\"remm\":true}')"); pg.goto('http://localhost:8765/'); pg.wait_for_timeout(700)
         pg.evaluate("S.tab='train';S.types[0]='lower';S.day=0;render()"); pg.wait_for_timeout(300); return pg
     pg = new(390, 844); E = pg.evaluate
     top = lambda: E("(r=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!e.closest('.sheet.page')})()")

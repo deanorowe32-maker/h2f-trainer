@@ -11,7 +11,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, permissions=['clipboard-read', 'clipboard-write']); pg = ctx.new_page()
         pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1');localStorage.setItem('h2f.fold','{\"more\":true,\"wk\":true,\"hist\":true,\"remw\":true,\"remm\":true}')"); pg.reload(); pg.wait_for_timeout(900)
         return pg
     try:
         A = phone(); E = A.evaluate
@@ -60,6 +60,7 @@ with sync_playwright() as p:
         check('T2 row shown', 'Bench Press' in t and 'RPE 8' in t and '60s' in t)
         check('T2 no block wording', 'block' not in E("(prArm='',prBody(),document.getElementById('prBody').textContent.toLowerCase())"))
         check('T2 deload chip', 'Deload' in A.locator('#prBody [data-a=prwk][data-v="3"]').text_content())
+        E("S.prog.gx=true;prBody()")
         E("document.querySelector('#prBody [data-a=prgrp][data-v=B]').click()"); A.wait_for_timeout(100)
         check('T2 pick group', E("S.grp.g") == 'B')
         E("prTab='group';prBody()"); A.fill('#prBody [data-f=prw0][data-k=bp]', '250'); A.wait_for_timeout(100)
@@ -88,7 +89,7 @@ with sync_playwright() as p:
         E("document.querySelector('#prBody [data-a=pradd][data-sec=M]').click()"); A.wait_for_timeout(150)
         E("document.querySelector('#pickList [data-a=pick][data-v=bench]').click()"); A.wait_for_timeout(150)
         check('T3 row added', E("S.prog.w[0].d[1].r.length") == 1 and E("S.prog.w[0].d[1].r[0].id") == 'bench' and E("document.getElementById('pickSheet').hidden"))
-        E("document.querySelectorAll('#prBody .prx details').forEach(x=>x.open=true)")
+        E("S.prog.gx=true;prBody()"); E("document.querySelectorAll('#prBody .prx details').forEach(x=>x.open=true)")
         for k, v in [('rx', '3 x 12-15'), ('rs', '60s'), ('rpe', '8'), ('pct', '50'), ('gA', '185–150 lb')]:
             A.fill(f'#prBody [data-f=prr][data-i="0"][data-k={k}]', v)
         A.wait_for_timeout(50)
@@ -125,6 +126,7 @@ with sync_playwright() as p:
         check('T4 cut code rejected', 'cut off' in Bp.locator('#prErr').text_content() and F("S.prog") is None)
         Bp.fill('#prIn', 'H2FPT1:{}'); F("document.querySelector('#prBody [data-a=prload]').click()"); Bp.wait_for_timeout(100)
         check('T4 wrong code rejected', 'not a program code' in Bp.locator('#prErr').text_content() and F("S.prog") is None)
+        Bp.wait_for_timeout(200); check('T4 wrong code opens where it belongs', Bp.locator('#sqSheet').is_visible()); F("document.getElementById('sqSheet').hidden=true;prOpen();prMode='paste';prBody()")
         Bp.fill('#prIn', 'Paste this in H2F Trainer: Train, Integrator program, Paste a program.\n' + code); F("document.querySelector('#prBody [data-a=prload]').click()"); Bp.wait_for_timeout(150)
         check('T4 loaded', F("S.prog&&S.prog.w[0].d[1].r[0].id") == 'bench' and F("S.prog.fr") == 'SGT Rowe')
         check('T4 custom came along', F("!!EX.c_sandbag&&S.custom.some(c=>c.id==='c_sandbag')"))
@@ -230,7 +232,7 @@ with sync_playwright() as p:
         check('GT blank has 4 tests', U("prBlank('x',mkey(0)).t.map(t=>t.k).join()") == 'sh,bp,dl,rk')
         check('GT old code gets defaults', U("(()=>{const o=prBlank('x',mkey(0));delete o.t;return prClean(o).t.length})()") == 4)
         U("S.prog=prBlank('x',mkey(0));prOpen()"); T.wait_for_timeout(100)
-        U("prTab='set';prBody()"); U("document.querySelector('#prBody details.prtests').open=true;document.querySelector('#prBody [data-a=prtadd]').click()"); T.wait_for_timeout(100)
+        U("S.prog.gx=true;prTab='set';prBody()"); U("document.querySelector('#prBody details.prtests').open=true;document.querySelector('#prBody [data-a=prtadd]').click()"); T.wait_for_timeout(100)
         check('GT add test', U("S.prog.t.length") == 5)
         T.fill('#prBody [data-f=prt][data-i="4"][data-k=n]', 'Pull-ups')
         T.select_option('#prBody [data-f=prt][data-i="4"][data-k=kind]', 'nh')

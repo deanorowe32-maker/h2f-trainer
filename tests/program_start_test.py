@@ -10,7 +10,7 @@ with sync_playwright() as p:
     def new(at=None, w=390, h=844, url=''):
         ctx = b.new_context(viewport={'width': w, 'height': h}, service_workers='block'); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
         if at: pg.clock.install(time=at)
-        pg.add_init_script("sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.goto('http://localhost:8765/' + url); pg.wait_for_timeout(700); pg.add_style_tag(content='#rbSheet{display:none!important}'); return pg
+        pg.add_init_script("sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1');localStorage.setItem('h2f.fold','{\"more\":true,\"wk\":true,\"hist\":true,\"remw\":true,\"remm\":true}')"); pg.goto('http://localhost:8765/' + url); pg.wait_for_timeout(700); pg.add_style_tag(content='#rbSheet{display:none!important}'); return pg
     # opening or refreshing on any page (Train and Test used to fail)
     for t in 'today coach train ruck pt assess lib fm nut sleep mind spirit unit creator'.split():
         q = new(url='#' + t); ok = q.evaluate("S.tab") == t and 'hit an error' not in q.inner_text('body')
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     q.clock.set_fixed_time("2027-03-20T09:00:00"); F("prOpen()"); check('after week 8 it says finished', 'Finished Fri, Feb 26' in q.inner_text('#prBody'))
     # every section, every size
     for w, h in ((390, 844), (320, 640), (1366, 820)):
-        z = new(w=w, h=h); z.evaluate("S.prog=prBlank('A program with a fairly long name for a phone',mkey(0));S.prog.w[0].d[0].r.push({p:'M',id:'bench',rx:'3x5',rs:''});prOpen()"); z.wait_for_timeout(300)
+        z = new(w=w, h=h); z.evaluate("S.prog=prBlank('A program with a fairly long name for a phone',mkey(0));S.prog.gx=true;S.prog.w[0].d[0].r.push({p:'M',id:'bench',rx:'3x5',rs:''});prOpen()"); z.wait_for_timeout(300)
         for k in ('plan', 'group', 'send', 'set'):
             z.click(f'.prseg [data-v={k}]'); z.wait_for_timeout(100); check(f'{w} {k}: shows alone and fits', z.evaluate("[[...document.querySelectorAll('[data-prp]')].filter(x=>x.offsetHeight).length,(p=>p.scrollWidth<=p.clientWidth+1)(document.querySelector('#pgSheet .panel')),[...document.querySelectorAll('.prseg button')].every(e=>e.scrollWidth<=e.clientWidth+1)].join()") == '1,true,true')
         z.click('[data-a=prwhen]'); z.wait_for_timeout(150); check(f'{w} start: fits', z.evaluate("(p=>p.scrollWidth<=p.clientWidth+1)(document.querySelector('#pgSheet .panel'))"))

@@ -12,7 +12,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = ctx.new_page()
         errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.add_init_script(MON)
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
-        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(1000)
+        pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1');localStorage.setItem('h2f.fold','{\"more\":true,\"wk\":true,\"hist\":true,\"remw\":true,\"remm\":true}')"); pg.reload(); pg.wait_for_timeout(1000)
         E = pg.evaluate
         setup = "(done,lite)=>{S.week=0;S.plan[0]=[{id:'bsq',rx:'4x5',w:'135',done},{id:'hrpu',rx:'3x10',w:'20',done:true}];S.plan[1]=[{id:'bsq',rx:'4x5',w:''},{id:'hrpu',rx:'3x10',w:''}];if(lite)S.plan[1][0].rx0='4x5';S.tab='train';S.day=1;save();render()}"
         E(f"({setup})(true,false)"); pg.wait_for_timeout(150)
@@ -31,9 +31,9 @@ with sync_playwright() as p:
         E("S.assess.unit='lb';save()")
         # deload tip: 3 workout days in each of the last 4 weeks, none this week
         E("(()=>{S.hist=[];for(let w=1;w<=4;w++)for(let d=0;d<3;d++){const m=monday(-w);m.setDate(m.getDate()+d);m.setHours(10);S.hist.push({id:'h'+w+d,ts:m.getTime(),day:'Mon',type:'x',ms:6e5,d:1,n:1})}save();S.tab='today';render()})()"); pg.wait_for_timeout(100)
-        check('deload tip after four strong weeks', 'Four strong weeks in a row' in E("document.getElementById('coach').textContent"))
+        check('deload tip after four strong weeks', 'Four strong weeks in a row' in E("[...document.querySelectorAll('.coach')].map(x=>x.textContent).join(' ')"))
         E("(()=>{S.hist=S.hist.filter(x=>x.ts>=monday(-3).getTime());save();render()})()"); pg.wait_for_timeout(100)
-        check('no deload tip after three', 'Four strong weeks' not in E("document.getElementById('coach').textContent"))
+        check('no deload tip after three', 'Four strong weeks' not in E("[...document.querySelectorAll('.coach')].map(x=>x.textContent).join(' ')"))
         check('no page errors', not errs)
     except Exception as e:
         check('ran: ' + str(e).splitlines()[0], False)

@@ -10,7 +10,7 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
-    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
+    pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1');localStorage.setItem('h2f.fold','{\"more\":true,\"wk\":true,\"hist\":true,\"remw\":true,\"remm\":true}')"); pg.reload(); pg.wait_for_timeout(900)
     E = pg.evaluate
     try:
         # pick a weekday that is upper; make it today's weekday when it's a weekday
@@ -103,7 +103,7 @@ with sync_playwright() as p:
         # standalone Circuit in the Train tools menu, between Stations and Print week plan
         E("S.tab='train';render()"); pg.wait_for_timeout(100)
         order = E("[...document.querySelectorAll('#view .launch button,#view .wktools button')].map(b=>b.dataset.a).join(',')")
-        check('launch tiles, then this week', order == 'cibuild,stopen,propen,remopen,genweek,sqopen,print')
+        check('launch tiles, then this week', order == 'cibuild,stopen,propen,remopen,genweek,shhub,print')
         E("document.querySelector('#view [data-a=cibuild]').click()"); pg.wait_for_timeout(150)
         check('builder opens', not E("document.getElementById('ciSheet').hidden") and 'Add exercise' in pg.locator('#ciBody').text_content())
         check('start hidden when empty', pg.locator('#ciBody [data-a=ciopen]').count() == 0)
