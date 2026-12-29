@@ -6581,7 +6581,9 @@ phInit();
 if(location.hash==='#about'||welNew()&&!/^#(ex|gt)=/.test(location.hash))welShow(true);
 addEventListener('hashchange',()=>{if(location.hash==='#about')aboutOpen()});
 
-/* First render. Keep this last: a page opened directly (#train, #assess) needs everything above to exist already. */
+/* First render. Keep this last: a page opened directly (#train, #assess) needs everything above to exist already.
+   Start-up saves are not the Soldier's changes, so the "anything to back up?" comparison starts here. */
+lastBk=null;
 try{render()}catch(e){if(S.tab==='today')throw e;const bad=S.tab;try{errReport('open '+bad+': '+((e&&e.message)||e))}catch(x){}S.tab='today';render();const v=document.getElementById('view');if(v)v.insertAdjacentHTML('afterbegin',`<div class="note warn" role="alert" style="margin-bottom:12px"><b>The ${esc(bad)} screen hit an error, so the app opened Today instead.</b> Your data is safe. Please send this to the app's developer: <code style="word-break:break-word">${esc((e&&e.message)||String(e))}</code></div>`)}BOOTED=true;
 </script>
 
