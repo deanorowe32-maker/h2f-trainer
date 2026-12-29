@@ -3474,7 +3474,8 @@ function rbCheck(){if(!S.rb)S.rb=rbClean(null);const R=S.rb,tk=typeof today==='f
     if(n>prev){R.aw[r.id]={d:tk,n};const o=out.find(x=>x.id===r.id);if(o)o.n=n;else out.push({id:r.id,n,prev});if(!R.q.includes(r.id))R.q.push(r.id);R.seen=R.seen.filter(x=>x!==r.id)}});
   return out}
 var rbT=0;
-function rbSoon(){clearTimeout(rbT);rbT=setTimeout(()=>{try{if(rbCheck().length){save();if(typeof rbShow==='function')rbShow()}}catch(e){}},400)}
+/* the check also keeps its own notes (counting since, current phases); those are not the Soldier's changes, so they never mark the data as changed */
+function rbSoon(){clearTimeout(rbT);rbT=setTimeout(()=>{try{const same=lastBk!==null&&makeBackup()===lastBk;if(rbCheck().length){save();if(typeof rbShow==='function')rbShow()}else if(same)lastBk=makeBackup()}catch(e){}},400)}
 
 /* ---- drawing ---- */
 var rbUid=0;
@@ -6581,9 +6582,7 @@ phInit();
 if(location.hash==='#about'||welNew()&&!/^#(ex|gt)=/.test(location.hash))welShow(true);
 addEventListener('hashchange',()=>{if(location.hash==='#about')aboutOpen()});
 
-/* First render. Keep this last: a page opened directly (#train, #assess) needs everything above to exist already.
-   Start-up saves are not the Soldier's changes, so the "anything to back up?" comparison starts here. */
-lastBk=null;
+/* First render. Keep this last: a page opened directly (#train, #assess) needs everything above to exist already. */
 try{render()}catch(e){if(S.tab==='today')throw e;const bad=S.tab;try{errReport('open '+bad+': '+((e&&e.message)||e))}catch(x){}S.tab='today';render();const v=document.getElementById('view');if(v)v.insertAdjacentHTML('afterbegin',`<div class="note warn" role="alert" style="margin-bottom:12px"><b>The ${esc(bad)} screen hit an error, so the app opened Today instead.</b> Your data is safe. Please send this to the app's developer: <code style="word-break:break-word">${esc((e&&e.message)||String(e))}</code></div>`)}BOOTED=true;
 </script>
 

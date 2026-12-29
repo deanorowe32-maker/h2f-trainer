@@ -15,6 +15,9 @@ with sync_playwright() as p:
     for t in 'today coach train ruck pt assess lib fm nut sleep mind spirit unit creator'.split():
         q = new(url='#' + t); ok = q.evaluate("S.tab") == t and 'hit an error' not in q.inner_text('body')
         q.reload(); q.wait_for_timeout(500); check(f'opens straight on {t}, and after a refresh', ok and q.evaluate("S.tab") == t and 'hit an error' not in q.inner_text('body')); q.context.close()
+    # opening, closing and reopening is not a change; logging something is
+    q = new(); q.wait_for_timeout(600); q.reload(); q.wait_for_timeout(1200); q.reload(); q.wait_for_timeout(600); check('opening the app never counts as new data', q.evaluate("S.savedAt") == 0)
+    q.evaluate("S.sleep.log[today()]=7;save()"); a1 = q.evaluate("S.savedAt"); q.wait_for_timeout(600); q.reload(); q.wait_for_timeout(1200); q.reload(); q.wait_for_timeout(600); check('logging does, and reopening leaves that time alone', a1 > 0 and q.evaluate("S.savedAt") == a1 and q.evaluate("S.sleep.log[today()]") == 7)
     # build: start, week 1, copy, use. Wednesday 30 Dec 2026
     pg = new(at="2026-12-30T09:00:00"); E = pg.evaluate; own = E("JSON.stringify(S.plan)")
     E("S.tab='train';render()"); pg.click('.launch [data-a=propen]'); pg.click('.prpick [data-a=prnew]'); pg.wait_for_timeout(200)
