@@ -83,11 +83,12 @@ with sync_playwright() as p:
         check('T3 name saved', E("S.prog.n") == 'RTP Weeks 1-8')
         E("prTab='plan';prWk=0;prBody();document.querySelector('#prBody [data-a=prday][data-v=\"1\"]').click()"); A.wait_for_timeout(100)
         check('T3 editor open', A.locator('#prBody [data-f=prf][data-k=wur]').count() == 1)
-        A.fill('#prBody [data-f=prf][data-k=wur]', '5 min cyclical'); A.wait_for_timeout(50)
+        E("document.querySelector('#prBody .prnote[data-n=w]').open=true"); A.fill('#prBody [data-f=prf][data-k=wur]', '5 min cyclical'); A.wait_for_timeout(50)
         check('T3 warm-up saved', E("S.prog.w[0].d[1].wu.r") == '5 min cyclical')
         E("document.querySelector('#prBody [data-a=pradd][data-sec=M]').click()"); A.wait_for_timeout(150)
         E("document.querySelector('#pickList [data-a=pick][data-v=bench]').click()"); A.wait_for_timeout(150)
         check('T3 row added', E("S.prog.w[0].d[1].r.length") == 1 and E("S.prog.w[0].d[1].r[0].id") == 'bench' and E("document.getElementById('pickSheet').hidden"))
+        E("document.querySelectorAll('#prBody .prx details').forEach(x=>x.open=true)")
         for k, v in [('rx', '3 x 12-15'), ('rs', '60s'), ('rpe', '8'), ('pct', '50'), ('gA', '185–150 lb')]:
             A.fill(f'#prBody [data-f=prr][data-i="0"][data-k={k}]', v)
         A.wait_for_timeout(50)
