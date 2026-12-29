@@ -45,7 +45,7 @@ with sync_playwright() as p:
     E("ST.on=false;ST.started=false;pgClose()"); pg.wait_for_timeout(200)
     # program: eight weeks
     pg.click('.launch [data-a=propen]'); pg.wait_for_timeout(250); check('no program yet: Soldier or leader', E("[...document.querySelectorAll('.prpick small')].map(x=>x.textContent).join()") == 'Soldiers,Leaders and integrators')
-    pg.click('.prpick [data-a=prnew]'); pg.wait_for_timeout(250)
+    pg.click('.prpick [data-a=prnew]'); pg.wait_for_timeout(250); pg.click(f'#prBody [data-a=prstart][data-v="{E("mkey(0)")}"]'); pg.click('#prBody [data-a=prstartok]'); pg.wait_for_timeout(250)
     check('8-week line, 5 days, this week marked', E("document.querySelectorAll('.prtl button').length===8&&document.querySelectorAll('.prd').length===5&&document.querySelectorAll('.prtl .now').length===1"))
     pg.click('.prtl [data-v="3"]'); pg.click('#prBody [data-a=prdl]'); pg.wait_for_timeout(150); check('deload shows on the line', 'Deload' in pg.inner_text('.prtl [data-v="3"]'))
     E("pgClose()"); pg.wait_for_timeout(200)

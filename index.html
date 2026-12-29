@@ -1394,13 +1394,16 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 .prpick{display:grid;gap:12px;margin:0 0 16px}.prpick button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;padding:18px;border:1px solid var(--eline);border-radius:18px;background:linear-gradient(120deg,rgba(36,85,58,.45),rgba(8,14,10,.7))}.prpick button:active{transform:scale(.985)}.prpick small{font:600 12px/1 var(--hud);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}.prpick b{font:700 20px/1.25 var(--body)}.prpick span{color:#b9cbbf;font-size:15px;line-height:1.45}
 .prtl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}.prtl button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;min-height:70px;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(8,14,10,.7)}.prtl b{display:block;font:700 18px/1 var(--hud)}.prtl small{display:block;margin-top:5px;font-size:12px;color:var(--muted)}.prtl em{display:block;margin-top:3px;font:600 12px/1 var(--body);font-style:normal;color:#8fd6a6}.prtl .past{border-color:rgba(143,214,166,.35)}.prtl .now{border-color:var(--gold)}.prtl .now em{color:var(--gold)}.prtl [aria-pressed=true]{background:linear-gradient(180deg,#2a6345,#1a3f2c);box-shadow:0 0 0 2px var(--gold)}
 .prhd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.prhd h3{margin:0}.prdays{display:grid;gap:10px;margin:0 0 16px}.prd{border:1px solid var(--eline);border-radius:16px;background:rgba(10,18,13,.8);padding:0 14px}.prd.now{border-color:var(--gold)}.prd summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;cursor:pointer;list-style:none}.prd summary::-webkit-details-marker{display:none}.prd summary b{font:700 18px/1.1 var(--hud);text-transform:uppercase}.prd summary small{display:block;color:var(--muted);font-size:14px}.prd summary em{font-style:normal;font-size:14px;color:var(--gold)}.prd[open]{padding-bottom:14px}.prd[open] summary{border-bottom:1px solid var(--eline)}.prd>.btn{margin-top:10px}
-.prtools{display:grid;gap:0 14px}
+.prstat{display:grid;gap:12px;margin-top:14px}.prstat>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}.prstat>div+div{padding-top:12px;border-top:1px solid var(--eline)}.prstat b{font:700 18px/1.3 var(--body);color:var(--gold)}.prstat span{flex:1 1 180px;font-size:15px;line-height:1.45;color:#b9cbbf}.prstat .btn{margin:0}.prseg{max-width:560px}[data-prp][hidden]{display:none}
+.prst{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 14px}.prst button{all:unset;box-sizing:border-box;cursor:pointer;min-height:64px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(8,14,10,.7)}.prst b{display:block;font:700 16px/1.25 var(--body)}.prst small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}.prst [aria-pressed=true]{border-color:var(--gold);background:linear-gradient(160deg,#1f5a3c,#0f2e1f)}.prst [aria-pressed=true] small{color:#d5e3da}.prst button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.prsum{margin-top:14px;padding:14px;border-radius:14px;background:rgba(232,191,85,.09);border:1px solid rgba(232,191,85,.35)}.prsum b{display:block;font:700 17px/1.3 var(--body)}.prsum span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:#c9d2cb}
+.prsteps ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}.prsteps li{display:grid;grid-template-columns:30px 1fr;gap:12px;counter-increment:prs}.prsteps i{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--gold);border-radius:50%;font:700 15px/1 var(--body);color:var(--gold)}.prsteps li:not(.ok) i::before{content:counter(prs)}.prsteps .ok i{background:var(--gold);color:#0b130e}.prsteps li b{display:block;font:700 16px/1.3 var(--body)}.prsteps small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--muted)}.prsteps .row{margin:8px 0 0}
 .remclimb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;min-height:132px}.remclimb button{all:unset;cursor:pointer;display:grid;gap:6px;justify-items:center;align-content:end;min-height:132px}.remclimb i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#2f7a4f,#1a3f2c)}.remclimb .lt i{background:repeating-linear-gradient(135deg,#24553a 0 5px,#142a1e 5px 10px)}.remclimb .past i{opacity:.55}.remclimb [aria-pressed=true] i{background:linear-gradient(180deg,var(--gold),#a77d22);opacity:1;box-shadow:0 0 16px rgba(232,191,85,.4)}.remclimb b{font:600 13px/1 var(--hud);color:var(--muted)}.remclimb [aria-pressed=true] b,.remclimb .now b{color:var(--gold)}
 .remwkh{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.remdh{margin:14px 0 6px;font:700 15px var(--body)}
 .remgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:8px 0 16px}.remc{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:14px;border:1px solid var(--eline);border-radius:16px;background:linear-gradient(120deg,rgba(36,85,58,.32),rgba(8,14,10,.7) 60%)}.remt{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:600 13px/1 var(--hud);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.remc .nm{all:unset;cursor:pointer;min-height:44px;font:700 17px/1.25 var(--body)}.remc .nm:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.remc .nm small{display:block;margin-top:3px;font:400 14px/1.3 var(--body);color:var(--muted)}.remc .remdet{grid-column:1/-1}.remc.op{grid-column:1/-1}
 @media (prefers-reduced-motion:no-preference){@keyframes lpflow{to{stroke-dashoffset:-120}}.loop.run .lpf{animation:lpflow 5s linear infinite;stroke:var(--gold)}@keyframes lpin{from{opacity:0;transform:scale(.4)}}.pgcols .lpn{transform-box:fill-box;transform-origin:center;animation:lpin .35s calc(var(--i)*45ms) cubic-bezier(.2,.8,.2,1) backwards}}
 @media (min-width:640px){.prpick{grid-template-columns:1fr 1fr}.prtl{grid-template-columns:repeat(8,minmax(0,1fr))}.steprs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
-@media (min-width:860px){.pgcols{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start}.pgstick{position:sticky;top:84px}.prtools{grid-template-columns:1fr 1fr;align-items:start}.prdays{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}.pgwrap{padding-inline:28px}.pgwrap>h2{font-size:40px}}
+@media (min-width:860px){.pgcols{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start}.pgstick{position:sticky;top:84px}.prdays{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}.pgwrap{padding-inline:28px}.pgwrap>h2{font-size:40px}}
 /* ---- Computers: menu down the side, content in two columns ---- */
 @media (min-width:1000px){
  body{padding-left:104px;padding-bottom:40px}.sheet.page{left:104px}
@@ -1517,7 +1520,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c63',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c64',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -2698,7 +2701,9 @@ function grpClean(o){o=o&&typeof o==='object'?o:{};const w0={},src=o.w0&&typeof 
 function grpSuggest(w0,tests){w0=w0||{};const n={A:0,B:0,C:0};(tests||prTests()).forEach(t=>{const g=prGrade(t,w0[t.k]);if(g)n[g]++});
   const top=Math.max(n.A,n.B,n.C);return top?['C','B','A'].find(k=>n[k]===top):''}
 function prWeekOf(k){if(!S.prog||typeof k!=='string')return -1;const d=Math.round((new Date(k+'T12:00:00')-new Date(S.prog.s+'T12:00:00'))/864e5);if(!(d>=0))return -1;const w=Math.floor(d/7);return w<8?w:-1}
-function prDayAt(k){const w=prWeekOf(k);if(w<0)return null;const wd=(new Date(k+'T12:00:00').getDay()+6)%7;if(wd>4)return null;const d=S.prog.w[w].d[wd];return d.off?null:d}
+function prDayAt(k){const w=prWeekOf(k);if(w<0)return null;const wd=(new Date(k+'T12:00:00').getDay()+6)%7;if(wd>4)return null;const d=S.prog.w[w].d[wd];return prHas(d)?d:null}
+/* a day counts as a session once it has something in it, so a half-built program never hides your own workout */
+function prHas(d){return !d.off&&!!(d.r.length||d.wu.r||d.wu.a||d.wu.p||d.cd)}
 function prLoad(r){if(r.pct){const w=pctW(r.id,r.pct);if(w!==null)return `${r.pct}% → ${w} ${au()}`}const g=S.grp&&S.grp.g;return g&&r.g&&r.g[g]?`${g} group: ${r.g[g]}`:''}
 function isPrW(w,i,off){return !!(w&&w.fmt&&w.fmt[i]==='p'&&prDayAt(prDate(off,i)))}
 function isStW(w,i){return w&&(w.types[i]==='upper'||w.types[i]==='lower')&&w.fmt&&w.fmt[i]==='s'}
@@ -5075,7 +5080,6 @@ var hashReady=false;
 function hashSync(){try{if(!TABS.some(t=>t[0]===S.tab)||/^#((ex|gt)=|about$)/.test(location.hash)||pgOpen())return;const want='#'+S.tab;if(location.hash===want){hashReady=true;return}
   if(!hashReady){location.replace(want);hashReady=true}else location.hash=want}catch(e){}}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==S.tab){document.querySelectorAll('.sheet:not([hidden])').forEach(x=>x.hidden=true);FX.view=true;S.tab=h;render();scrollTo(0,0)}});
-try{render()}catch(e){if(S.tab==='today')throw e;const bad=S.tab;S.tab='today';render();const v=document.getElementById('view');if(v)v.insertAdjacentHTML('afterbegin',`<div class="note warn" role="alert" style="margin-bottom:12px"><b>The ${esc(bad)} screen hit an error, so the app opened Today instead.</b> Your data is safe. Please send this to the app's developer: <code style="word-break:break-word">${esc((e&&e.message)||String(e))}</code></div>`)}BOOTED=true;
 setTimeout(()=>{lsPush(false);const o=lsGet();if(o.lead&&Date.now()-o.cache.at>864e5)lsRefresh(true)},1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lsPush(false)});
 
 /* Creator codes: each private code unlocks one special (hidden) ribbon. Only the SHA-256 of each code
@@ -5803,7 +5807,30 @@ function prTestsHtml(){const T=S.prog.t,X='<svg viewBox="0 0 24 24" width="18" h
     <label>A cutoff${t.rm?', lb':''}<input type="text" data-f="prt" data-i="${i}" data-k="a" value="${esc(prCut(t,t.a))}" inputmode="${t.tm?'text':'decimal'}" placeholder="${t.tm?'mm:ss':''}"></label><label>B cutoff${t.rm?', lb':''}<input type="text" data-f="prt" data-i="${i}" data-k="b" value="${esc(prCut(t,t.b))}" inputmode="${t.tm?'text':'decimal'}" placeholder="${t.tm?'mm:ss':''}"></label></div></div>`).join('')}
   ${T.length<12?'<div class="row"><button class="btn ghost small" data-a="prtadd">+ Add test</button></div>':''}</details>`}
 function prSugHtml(sg){return sg?`<p class="tag">Suggested: ${sg} group${S.grp.g!==sg?` <button class="btn ghost small" data-a="prgrp" data-v="${sg}">Use ${sg}</button>`:''}</p>`:''}
+/* Programs run Monday to Friday, so any date you pick becomes the Monday of that week (a weekend becomes the next Monday) */
+let prTab='plan',prLead='';
+function prMon(k){const d=new Date(k+'T12:00:00'),w=(d.getDay()+6)%7;d.setDate(d.getDate()+(w>4?7-w:-w));return dk(d)}
+function prLong(k){return new Date(k+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+function prEnd(k){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+53);return dk(d)}
+/* put the program's days on your plan again after a change */
+function prSync(){if(!S.prog||!S.progLoaded)return;prUnmark();prMark();save();render()}
+function prSetStart(k){if(!/^\d{4}-\d\d-\d\d$/.test(k)||isNaN(new Date(k+'T12:00:00')))return;S.prog.s=prMon(k);prWk=Math.max(0,prWeekOf(today()));prOD={};save();prSync()}
+function prWhen(){const P=S.prog,w=prWeekOf(today());if(w>=0)return `Week ${w+1} of 8 is this week`;const n=Math.round((new Date(P.s+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);return n>0?`Starts ${prLong(P.s)}, in ${plN(n,'day')}`:`Finished ${prLong(prEnd(P.s))}`}
+function prSumHtml(){const P=S.prog,w=prWeekOf(today());return `<b>Week 1 starts ${esc(prLong(P.s))}</b><span>Week 8 ends ${esc(prLong(prEnd(P.s)))}. ${w>=0?`This week is Week ${w+1}.`:P.s>today()?'Your own plan runs until then.':'That is already over. Pick a later date to run it again.'}</span>`}
+function prStartHtml(){const P=S.prog,mine=!P.fr,L=[[mkey(0),'This week'],[mkey(1),'Next week'],[mkey(2),'In 2 weeks']];if(prLead&&!L.some(x=>x[0]===prLead))L.unshift([prLead,"Your leader's date"]);else if(prLead)L.forEach(x=>{if(x[0]===prLead)x[1]+=", your leader's date"});
+  return `<h2>${mine&&!P.n?'Set up your program':'When do you start?'}</h2><p class="pglead">8 weeks, Monday to Friday. You can change the date any time.</p>
+  <section class="pgcard">${mine?`<div class="form" style="margin:0 0 14px"><label class="wide">Program name<input type="text" data-f="prf" data-k="n" value="${esc(P.n)}" maxlength="60" placeholder="For example, Spring PT"></label></div>`:''}
+  <h3>Start date</h3><div class="prst" role="group" aria-label="Start week">${L.map(([k,n])=>`<button type="button" data-a="prstart" data-v="${k}" aria-pressed="${k===P.s}"><b>${esc(n)}</b><small>${esc(prLong(k))}</small></button>`).join('')}</div>
+  <div class="form"><label class="wide">Or pick any date<input type="date" id="prDate" data-f="prsd" value="${esc(P.s)}"></label></div><div class="prsum" id="prSum" role="status">${prSumHtml()}</div></section>
+  <div class="row"><button class="btn" data-a="prstartok">${mine&&!P.w.some(w=>w.d.some(prHas))?'Next: add workouts':'Done'}</button></div>`}
+/* what is left to do, for someone building a program */
+function prStepsHtml(){const P=S.prog;if(P.fr)return '';const f=w=>w.d.filter(prHas).length,one=f(P.w[0]),rest=P.w.slice(1).filter(w=>f(w)>0).length;if(P.n&&one&&rest===7)return '';
+  const st=(ok,t,d,b)=>`<li class="${ok?'ok':''}"><i aria-hidden="true">${ok?'✓':''}</i><span><b>${t}</b><small>${d}</small>${ok||!b?'':`<span class="row">${b}</span>`}</span></li>`;
+  return `<section class="pgcard prsteps"><h3>Build it in 3 steps</h3><ol>${st(!!P.n,'Name it and pick a start date',P.n?esc(P.n)+', '+esc(prLong(P.s)):'Starts '+esc(prLong(P.s)),'<button class="btn small" data-a="prwhen">Set up</button>')}
+  ${st(one>0,'Fill in Week 1',one?plN(one,'day')+' ready':'Add exercises to a day below, or start from the week you train now.','<button class="btn small" data-a="prmine">Use my current week</button>')}
+  ${st(rest===7,'Fill in Weeks 2 to 8',one?`${rest} of 7 weeks ready. Copy Week 1 across, then adjust each week.`:'Comes after Week 1.',one?`<button class="btn small" data-a="prfill" data-v="0">${prArm==='fill'?'Tap again to replace those weeks':'Copy Week 1 to all weeks'}</button>`:'')}</ol></section>`}
 function prBody(){const b=document.getElementById('prBody');if(!b)return;const P=S.prog;
+  if(prMode==='start'&&P){b.innerHTML=prStartHtml();return}
   if(prMode==='paste'){b.innerHTML=`<h2>Paste a program</h2><p class="tag">Paste the whole message your leader sent. Your own plan is not changed.${P?' This replaces the program you have now.':''}</p>
     <textarea id="prIn" placeholder="Paste the program code" aria-label="Program code" style="min-height:110px;font:12px var(--mono)"></textarea><div class="note warn" id="prErr" hidden></div>
     <div class="row"><button class="btn" data-a="prload">Load program</button><button class="btn ghost" data-a="prback">Back</button></div>`;return}
@@ -5811,23 +5838,25 @@ function prBody(){const b=document.getElementById('prBody');if(!b)return;const P
     b.innerHTML=`<h2>Push to platoon</h2><p class="tag">Send this message to your Soldiers in your group chat or by email. They paste it under Train, Integrator program. Everyone sees their own weights from their max or group.</p>
     <textarea id="prOut" readonly aria-label="Program message" style="min-height:110px;font:12px var(--mono)">${esc(msg)}</textarea>
     <div class="row"><button class="btn" data-a="prcopycode">Copy message</button>${navigator.share?'<button class="btn ghost" data-a="prshare">Share</button>':''}<button class="btn ghost" data-a="prback">Back</button></div>`;return}
-  if(!P){b.innerHTML=`<h2>Integrator program</h2><p class="pglead">8 weeks of training a leader builds and sends to the platoon. It sits next to your own plan and never changes it.</p>
-    <div class="prpick"><button type="button" data-a="prpaste"><small>Soldiers</small><b>Paste a program from your leader</b><span>Your leader sends you one message. Paste it here and your 8 weeks appear.</span></button><button type="button" data-a="prnew"><small>Leaders and integrators</small><b>Build a program</b><span>Plan 8 weeks, Monday to Friday, then push it to your platoon.</span></button></div>
+  if(!P){b.innerHTML=`<h2>Integrator program</h2><p class="pglead">8 weeks of training, Monday to Friday. You choose when it starts. It never changes your own plan.</p>
+    <div class="prpick"><button type="button" data-a="prpaste"><small>Soldiers</small><b>Paste a program from your leader</b><span>Paste the message your leader sent, then pick your start date.</span></button><button type="button" data-a="prnew"><small>Leaders and integrators</small><b>Build a program</b><span>Pick a start date, fill in Week 1 and copy it across. Use it yourself or send it to your platoon.</span></button></div>
     ${S.progPrev?'<div class="row"><button class="btn ghost" data-a="prundo">Undo remove</button></div>':''}<section class="pgcard">${prGrpHtml()}</section>`;return}
   const cw=prWeekOf(today()),W=P.w[prWk];
   if(prEd!==null){b.innerHTML=prEdHtml(W.d[prEd]);return}
   const tdw=(new Date().getDay()+6)%7,wide=innerWidth>=1000,dop=i=>prOD[i]!==undefined?prOD[i]:wide||i===(prWk===cw&&tdw<5?tdw:0);
-  b.innerHTML=`<h2>${esc(P.n||'Integrator program')}</h2><p class="pglead">${P.fr?'From '+esc(P.fr)+' · ':''}${cw>=0?`This week is Week ${cw+1} of 8`:`Week 1 starts ${esc(fmt(new Date(P.s+'T12:00:00')))}`}</p>
-  <div class="prtl" role="group" aria-label="Week">${P.w.map((w,i)=>{const dt=new Date(P.s+'T12:00:00');dt.setDate(dt.getDate()+7*i);return `<button type="button" class="${i===cw?'now ':''}${cw>i?'past ':''}${w.dl?'dl':''}" aria-pressed="${i===prWk}" data-a="prwk" data-v="${i}"><b>W${i+1}</b><small>${esc(fmt(dt))}</small>${w.dl?'<em>Deload</em>':i===cw?'<em>Now</em>':''}</button>`}).join('')}</div>
-  <div class="prhd"><h3>Week ${prWk+1} of 8${W.dl?' · Deload':''}</h3>${prDayAt(today())?`<button class="btn" data-a="prtoday">Start today's session</button>`:''}</div>
-  <div class="prdays">${W.d.map((d,i)=>{const none=d.off||!d.r.length&&!d.wu.r&&!d.cd;return `<details class="prd${prWk===cw&&i===tdw?' now':''}"${dop(i)?' open':''} ontoggle="prOD[${i}]=this.open"><summary><span><b>${DN[i]}</b><small>${esc(DTYPES[d.f])}</small></span><em>${none?'Rest':plN(d.r.length,'exercise')}</em></summary>${none?'<div class="empty">No session.</div>':prDayHtml(d)}<button class="btn ghost small" data-a="prday" data-v="${i}">Edit</button></details>`}).join('')}</div>
-  <div class="prtools"><section class="pgcard"><h3>Adjust this week</h3><p class="tag">Change every % of max at once.</p><div class="chips" role="group" aria-label="Change every % this week">${[-3,1,2,3,5].map(n=>`<button class="chip" data-a="prbump" data-v="${n}">${n>0?'+':'−'}${Math.abs(n)}%</button>`).join('')}</div><div class="row">${prWk?'<button class="btn ghost small" data-a="prcopy">Copy last week</button>':''}<button class="btn ghost small" data-a="prdl">${W.dl?'Unmark deload':'Mark deload'}</button></div></section>
-  <section class="pgcard"><h3>Send it out</h3><div class="row"><button class="btn" data-a="prpush">Push to platoon</button><button class="btn ghost" data-a="print" data-k="pr">Print all 8 weeks</button><button class="btn ghost" data-a="prpaste">Paste a program</button></div></section>
-  <section class="pgcard">${prGrpHtml()}</section>
-  <section class="pgcard"><h3>Setup</h3><details class="howto"${P.n?"":" open"}><summary>Weeks settings</summary><div class="form"><label class="wide">Program name<input type="text" data-f="prf" data-k="n" value="${esc(P.n)}" maxlength="60" placeholder="RTP Weeks 1–8"></label>
-  <label class="wide">Week 1 starts<select data-f="prf" data-k="s">${Array.from({length:13},(_,i)=>mkey(i-4)).concat(P.s).filter((k,i,a)=>a.indexOf(k)===i).sort().map(k=>`<option value="${k}"${k===P.s?' selected':''}>Week of ${esc(fmt(new Date(k+'T12:00:00')))}</option>`).join('')}</select></label></div>
-  <div class="row"><button class="btn ghost small" data-a="prnew">${prArm==='new'?'Tap again to start over':'Start a new program'}</button></div></details>
-  ${prTestsHtml()}<div class="row">${S.progPrev!==undefined?'<button class="btn ghost" data-a="prundo">Undo last load</button>':''}<button class="btn ghost" data-a="prdel">${prArm==='del'?'Tap again to remove':'Remove program'}</button></div></section></div>`}
+  const any=P.w.some(w=>w.d.some(prHas)),has=W.d.some(prHas),T=[['plan','Plan'],['group','My group'],['send','Send'],['set','Settings']],pane=k=>`<div data-prp="${k}"${prTab===k?'':' hidden'}>`;
+  b.innerHTML=`<h2>${esc(P.n||'Integrator program')}</h2>${P.fr?`<p class="pglead">From ${esc(P.fr)}</p>`:''}
+  <section class="pgcard prstat"><div><b>${esc(prWhen())}</b><button class="btn ghost small" data-a="prwhen">Change start</button></div>${any?`<div><span>${S.progLoaded?'On your plan: program days show on Today and Train.':'Not on your plan yet. Turn it on to train with it yourself.'}</span><button class="btn ${S.progLoaded?'ghost ':''}small" data-a="pruse" aria-pressed="${!!S.progLoaded}">${S.progLoaded?'Take off my plan':'Use it myself'}</button></div>`:''}</section>
+  <div class="rdseg prseg" role="group" aria-label="Program sections" style="--n:4">${T.map(([k,n])=>`<button type="button" data-a="prtab" data-v="${k}" aria-pressed="${prTab===k}">${n}</button>`).join('')}</div>
+  ${pane('plan')}${prStepsHtml()}<div class="prtl" role="group" aria-label="Week">${P.w.map((w,i)=>{const dt=new Date(P.s+'T12:00:00');dt.setDate(dt.getDate()+7*i);return `<button type="button" class="${i===cw?'now ':''}${cw>i?'past ':''}${w.dl?'dl':''}" aria-pressed="${i===prWk}" data-a="prwk" data-v="${i}"><b>W${i+1}</b><small>${esc(fmt(dt))}</small>${w.dl?'<em>Deload</em>':i===cw?'<em>Now</em>':''}</button>`}).join('')}</div>
+  <div class="prhd"><h3>Week ${prWk+1} of 8${W.dl?' · Deload':''}</h3>${prDayAt(today())&&S.progLoaded?`<button class="btn" data-a="prtoday">Start today's session</button>`:''}</div>
+  <div class="prdays">${W.d.map((d,i)=>{const none=!prHas(d);return `<details class="prd${prWk===cw&&i===tdw?' now':''}"${dop(i)?' open':''} ontoggle="prOD[${i}]=this.open"><summary><span><b>${DN[i]}</b><small>${esc(DTYPES[d.f])}</small></span><em>${d.off?'Rest':none?'Empty':plN(d.r.length,'exercise')}</em></summary>${none?`<div class="empty">${d.off?'No session this day.':'Nothing here yet.'}</div>`:prDayHtml(d)}<button class="btn ${none&&!d.off&&!P.fr?'':'ghost '}small" data-a="prday" data-v="${i}">${none&&!d.off?'Add exercises':'Edit'}</button></details>`}).join('')}</div>
+  <section class="pgcard"${has||prWk?'':' hidden'}><h3>Adjust Week ${prWk+1}</h3><p class="tag">Change every % of max at once.</p><div class="chips" role="group" aria-label="Change every % this week">${[-3,1,2,3,5].map(n=>`<button class="chip" data-a="prbump" data-v="${n}">${n>0?'+':'−'}${Math.abs(n)}%</button>`).join('')}</div><div class="row">${prWk?`<button class="btn ghost small" data-a="prcopy">Copy Week ${prWk} here</button>`:''}${has&&prWk<7?`<button class="btn ghost small" data-a="prfill" data-v="${prWk}">${prArm==='fill'?'Tap again to replace those weeks':'Copy to all later weeks'}</button>`:''}<button class="btn ghost small" data-a="prdl">${W.dl?'Unmark deload':'Mark deload'}</button></div></section></div>
+  ${pane('group')}<section class="pgcard">${prGrpHtml()}</section></div>
+  ${pane('send')}<section class="pgcard"><h3>Send it to your platoon</h3><p class="tag">They get one message to paste. Each Soldier can keep your start date or pick their own.</p><div class="row"><button class="btn" data-a="prpush">Push to platoon</button></div></section><section class="pgcard"><h3>On paper</h3><div class="row"><button class="btn ghost" data-a="print" data-k="pr">Print all 8 weeks</button></div></section></div>
+  ${pane('set')}<section class="pgcard"><h3>Name and start</h3><div class="form"><label class="wide">Program name<input type="text" data-f="prf" data-k="n" value="${esc(P.n)}" maxlength="60" placeholder="For example, Spring PT"></label></div><div class="row"><button class="btn ghost small" data-a="prwhen">Change start date</button></div></section>
+  <section class="pgcard">${prTestsHtml()}</section>
+  <section class="pgcard"><h3>Switch programs</h3><div class="row"><button class="btn ghost" data-a="prpaste">Paste a program</button><button class="btn ghost" data-a="prnew">${prArm==='new'?'Tap again to start over':'Build a new one'}</button></div><div class="row">${S.progPrev!==undefined?'<button class="btn ghost" data-a="prundo">Undo last load</button>':''}<button class="btn ghost" data-a="prdel">${prArm==='del'?'Tap again to remove':'Remove program'}</button></div></section></div>`}
 function prEdHtml(d){const inp=(k,lab,v,n)=>`<label class="wide">${lab}<input type="text" data-f="prf" data-k="${k}" value="${esc(v)}" maxlength="${n}"></label>`,X='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const rf=(i,k,lab,v,n,im)=>`<label>${lab}<input type="text" data-f="prr" data-i="${i}" data-k="${k}" value="${esc(v===undefined?'':v)}" maxlength="${n}"${im?` inputmode="${im}"`:''}></label>`;
   return `<h2>${DN[prEd]} · Week ${prWk+1}</h2>
@@ -5845,7 +5874,10 @@ function prCardHtml(off,i){const k=prDate(off,i),w=prWeekOf(k),d=prDayAt(k);
 function prPrintDay(d,all){const wu=d.wu||{},L=[['Raise',wu.r],['Activate/Mobilize',wu.a],['Potentiate',wu.p]].filter(x=>x[1]);
   return PR_ORD.map(k=>{const rs=d.r.filter(r=>r.p===k&&EX[r.id]),pre=k==='W'?L.map(x=>`<div class="pr-mline"><b>${x[0]}:</b> ${esc(x[1])}</div>`).join(''):k==='D'&&d.cd?`<div class="pr-mline">${esc(d.cd)}</div>`:'';return rs.length||pre?`<h3>${prHead(k)}</h3>`+pre+rs.map(r=>{const ld=all?['A','B','C'].filter(g=>r.g&&r.g[g]).map(g=>g+': '+r.g[g]).concat(r.pct?[r.pct+'%']:[]).join(' · '):prLoad(r);
     return `<div class="pr-row"><span class="pr-box"></span><span class="pr-nm">${esc(EX[r.id].name)}<small>${esc([r.rx,r.rs?'rest '+r.rs:'',r.rpe?'RPE '+r.rpe:''].filter(Boolean).join(' · '))}</small></span><span class="pr-rx">${esc(ld)}</span></div>`}).join(''):''}).join('')}
-function prOpen(){prOD={};prWk=Math.max(0,prWeekOf(today()));prEd=null;prArm='';prBody();document.getElementById('pgSheet').hidden=false}
+function P0(P){return P.w[0].d.some(prHas)}
+/* the date box is left alone while a phone's date wheel is open; only the summary and the week buttons update */
+document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||t.dataset.f!=='prsd'||!S.prog||!t.value)return;prSetStart(t.value);document.getElementById('prSum').innerHTML=prSumHtml();document.querySelectorAll('#prBody [data-a=prstart]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.prog.s))});
+function prOpen(){prOD={};prTab='plan';if(prMode==='start')prMode='';prWk=Math.max(0,prWeekOf(today()));prEd=null;prArm='';prBody();document.getElementById('pgSheet').hidden=false}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,sh=document.getElementById('pgSheet');
   if(a==='propen')prOpen();
   else if(a==='pgclose')sh.hidden=true;
@@ -5854,17 +5886,24 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   else if(a==='prtoday'){sh.hidden=true;S.tab='today';render()}
   else if(a==='prpaste'){prMode='paste';prBody()}
   else if(a==='prback'){prMode='';prBody()}
-  else if(a==='prload'){const el=document.getElementById('prIn'),er=document.getElementById('prErr');try{const r=prParse(el.value);prApply(r.prog,r.cu);prMode='';prWk=Math.max(0,prWeekOf(today()));prEd=null;prBody()}catch(e){er.textContent=e.message;er.hidden=false}}
+  else if(a==='prload'){const el=document.getElementById('prIn'),er=document.getElementById('prErr');try{const r=prParse(el.value);prLead=r.prog.s;prApply(r.prog,r.cu);prMode='start';prTab='plan';prWk=Math.max(0,prWeekOf(today()));prEd=null;prBody()}catch(e){er.textContent=e.message;er.hidden=false}}
   else if(a==='prundo'){if(S.progPrev===undefined)return;S.prog=S.progPrev;delete S.progPrev;if(S.prog)prMark();save();render();prWk=0;prEd=null;prBody()}
-  else if(a==='prnew'){if(S.prog&&prArm!=='new'){prArm='new';prBody();return}prArm='';S.prog=prBlank('',mkey(0));S.progLoaded=false;prWk=0;prEd=null;save();prBody()}
+  else if(a==='prnew'){if(S.prog&&prArm!=='new'){prArm='new';prBody();return}prArm='';S.prog=prBlank('',mkey(((new Date().getDay()+6)%7)>1?1:0));prUnmark();S.progLoaded=false;prWk=0;prEd=null;prLead='';prMode='start';prTab='plan';save();render();prBody()}
   else if(!S.prog)return;
-  else if(a==='prday'){prEd=v===''||v===undefined?null:+v;prBody()}
+  else if(a==='prtab'){prTab=v;prArm='';prBody();const n=document.querySelector(`.prseg [data-v="${v}"]`);if(n)n.focus({preventScroll:true})}
+  else if(a==='prwhen'){prMode='start';prBody();sh.querySelector('.panel').scrollTop=0}
+  else if(a==='prstart'){prSetStart(v);prBody();const n=document.querySelector(`#prBody [data-a=prstart][data-v="${v}"]`);if(n)n.focus({preventScroll:true})}
+  else if(a==='prstartok'){prMode='';prTab='plan';prBody();sh.querySelector('.panel').scrollTop=0}
+  else if(a==='pruse'){if(S.progLoaded){prUnmark();S.progLoaded=false;save();render()}else{S.progLoaded=true;prSync()}prBody()}
+  else if(a==='prmine'){const W=wkData(0);if(!W||P0(S.prog))return;W.plan.forEach((d,i)=>{const x=S.prog.w[0].d[i];if(DTYPES[W.types[i]])x.f=W.types[i];x.r=d.filter(it=>EX[it.id]).slice(0,15).map(it=>({p:{W:'W',C:'D'}[it.s||EX[it.id].sec]||'M',id:it.id,rx:String(it.rx||'').slice(0,30),rs:''}))});prWk=0;save();prSync();prBody()}
+  else if(a==='prfill'){const n=+v,W=S.prog.w[n];if(!W)return;if(S.prog.w.some((w,i)=>i>n&&w.d.some(prHas))&&prArm!=='fill'){prArm='fill';prBody();return}prArm='';S.prog.w.forEach((w,i)=>{if(i>n)w.d=JSON.parse(JSON.stringify(W.d))});save();prSync();prBody()}
+  else if(a==='prday'){prEd=v===''||v===undefined?null:+v;if(prEd===null)prSync();prBody()}
   else if(a==='pradd'){prPart=PR_PART[b.dataset.sec]?b.dataset.sec:'M';pickKind='prog';pickQ='';pickC='';
     document.getElementById('pickBody').innerHTML=`<h2>Add to ${PR_PART[prPart]}</h2><input type="search" id="pickQ" data-f="pickq" placeholder="Search exercises" aria-label="Search exercises"><div class="chips cats" id="pickChips" role="group" aria-label="Filter by category">${chipsHtml('','pickcat')}</div><div id="pickList">${pickList()}</div><div class="row"><button class="btn ghost" data-a="closepick">Cancel</button></div>`;
     document.getElementById('pickSheet').hidden=false}
   else if(a==='prrm'||a==='prup'){const d=prEdDay(),i=+b.dataset.i;if(!d||!d.r[i])return;if(a==='prrm')d.r.splice(i,1);else if(i>0){const x=d.r[i];d.r[i]=d.r[i-1];d.r[i-1]=x}save();prBody()}
   else if(a==='proff'){const d=prEdDay();if(d){d.off=!d.off;save();prBody()}}
-  else if(a==='prcopy'){if(prWk>0){S.prog.w[prWk].d=JSON.parse(JSON.stringify(S.prog.w[prWk-1].d));save();prBody()}}
+  else if(a==='prcopy'){if(prWk>0){S.prog.w[prWk].d=JSON.parse(JSON.stringify(S.prog.w[prWk-1].d));save();prSync();prBody()}}
   else if(a==='prbump'){const n=parseInt(v,10);if(!n)return;S.prog.w[prWk].d.forEach(d=>d.r.forEach(r=>{if(r.pct)r.pct=Math.max(1,Math.min(120,Math.round((r.pct+n)*10)/10))}));save();prBody()}
   else if(a==='prpush'){prMode='push';prBody()}
   else if(a==='prcopycode'){const el=document.getElementById('prOut');try{navigator.clipboard.writeText(el.value).then(()=>{b.textContent='Copied ✓'},()=>{el.select();document.execCommand('copy');b.textContent='Copied ✓'})}catch(e){el.select();document.execCommand('copy')}}
@@ -5875,7 +5914,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   else if(a==='prdl'){S.prog.w[prWk].dl=!S.prog.w[prWk].dl;save();prBody()}
 });
 document.addEventListener('input',ev=>{const t=ev.target,f=t.dataset&&t.dataset.f;if((f!=='prf'&&f!=='prr')||!S.prog)return;const k=t.dataset.k,cut=(x,n)=>x.replace(/[\u0000-\u001f]/g,' ').slice(0,n);
-  if(f==='prf'){if(k==='n'){S.prog.n=cut(t.value,60);save();return}if(k==='s'){if(/^\d{4}-\d\d-\d\d$/.test(t.value)){S.prog.s=t.value;save();prBody()}return}
+  if(f==='prf'){if(k==='n'){S.prog.n=cut(t.value,60);save();return}
     const d=prEdDay();if(!d)return;if(k==='f'){if(DTYPES[t.value])d.f=t.value}else if(k==='cd')d.cd=cut(t.value,200);else if({wur:1,wua:1,wup:1}[k])d.wu[k[2]]=cut(t.value,200);save();return}
   const d=prEdDay(),r=d&&d.r[+t.dataset.i];if(!r)return;const v=t.value.trim();
   if(k==='rx')r.rx=cut(t.value,30);else if(k==='rs')r.rs=cut(t.value,12);
@@ -6541,6 +6580,9 @@ phInit();
 /* a shared exercise or goal test opens on its own; the welcome waits for the next visit */
 if(location.hash==='#about'||welNew()&&!/^#(ex|gt)=/.test(location.hash))welShow(true);
 addEventListener('hashchange',()=>{if(location.hash==='#about')aboutOpen()});
+
+/* First render. Keep this last: a page opened directly (#train, #assess) needs everything above to exist already. */
+try{render()}catch(e){if(S.tab==='today')throw e;const bad=S.tab;try{errReport('open '+bad+': '+((e&&e.message)||e))}catch(x){}S.tab='today';render();const v=document.getElementById('view');if(v)v.insertAdjacentHTML('afterbegin',`<div class="note warn" role="alert" style="margin-bottom:12px"><b>The ${esc(bad)} screen hit an error, so the app opened Today instead.</b> Your data is safe. Please send this to the app's developer: <code style="word-break:break-word">${esc((e&&e.message)||String(e))}</code></div>`)}BOOTED=true;
 </script>
 
 <script>
