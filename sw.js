@@ -1,10 +1,12 @@
 /* H2F Trainer offline cache. The version in V must end with APP_V in index.html; tools/gate.mjs checks it. */
-const V='h2f-e1ec7r1c59',SHELL=["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/apple-touch-icon.png", "/fonts/manrope-latin.woff2", "/fonts/chakra-petch-600.woff2", "/ph/body-m-front.webp?v=4", "/ph/body-m-back.webp?v=4", "/ph/body-f-front.webp?v=4", "/ph/body-f-back.webp?v=4"];
+const V='h2f-e1ec7r1c60',SHELL=["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/apple-touch-icon.png", "/fonts/manrope-latin.woff2", "/fonts/chakra-petch-600.woff2", "/ph/body-m-front.webp?v=4", "/ph/body-m-back.webp?v=4", "/ph/body-f-front.webp?v=4", "/ph/body-f-back.webp?v=4"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
+  /* Tour video: straight to the network so phones can stream it in ranges */
+  if(u.origin===location.origin&&u.pathname.startsWith('/video/'))return;
   /* The page itself: fresh when online, saved copy when not */
   /* Weak signal: wait at most 3 s for the network, then open the saved copy; the fresh page still saves for next time */
   if(r.mode==='navigate'){const net=fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put('/',c))}return res});
