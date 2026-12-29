@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(800)
     E = pg.evaluate
     try:
-        E("S.squad.members=[{n:'SPC Diaz',d:today(),v:1},{n:'PFC Lee',d:today(),v:1}];S.tab='assess';render()"); pg.wait_for_timeout(200)
+        E("S.squad.members=[{n:'SPC Diaz',d:today(),v:1},{n:'PFC Lee',d:today(),v:1}];tsSel='sg';S.tab='assess';render()"); pg.wait_for_timeout(200)
         E("document.querySelector('[data-a=sgnew]').click()"); pg.wait_for_timeout(200)
         check('roster names prefilled', E("S.sg.cur.rows.map(r=>r.n)") == ['SPC Diaz', 'PFC Lee'])
         check('grader prefilled', E("typeof S.sg.cur.by==='string'"))

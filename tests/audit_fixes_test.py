@@ -42,7 +42,7 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={'width': 390, 'height': 844}); fresh(pg)
         pg.evaluate("S.tab='pt';render()"); pg.wait_for_timeout(200)
         txt = pg.evaluate("document.querySelector('main').innerText")
-        check('recovery screen title', pg.evaluate("document.querySelector('main h2').textContent") == 'Recovery Training Plan')
+        check('recovery screen title', pg.evaluate("document.querySelector('main h2').textContent") == 'Recovery')
         check('no PT-plan wording on the recovery screen', 'PT plan' not in txt and 'Injury PT' not in txt)
         check('tab bar says Recovery', 'Recovery' in pg.evaluate("document.querySelector('nav.tabs').innerText") and 'Rehab' not in pg.evaluate("document.querySelector('nav.tabs').innerText"))
         for t, lab in [('assess', 'Test'), ('nut', 'Fuel'), ('creator', None)]:

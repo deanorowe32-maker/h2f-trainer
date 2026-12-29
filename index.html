@@ -1402,7 +1402,29 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
  main,.topin,.fx-tele{max-width:1040px}#totop{bottom:24px}
  body:is([data-tab=today],[data-tab=train],[data-tab=sleep],[data-tab=nut],[data-tab=mind],[data-tab=spirit],[data-tab=unit]) #view{column-count:2;column-gap:28px}
  #view>*{break-inside:avoid}#view>#wkout{break-inside:auto}#wkout>.sec{break-inside:avoid}#view>:is(.subwrap,h2,.jump,.weekbar,.strip,.launch,.privacy){column-span:all}#view>h2+p{column-span:all}
- body:is([data-tab=coach],[data-tab=ruck],[data-tab=pt],[data-tab=lib],[data-tab=assess],[data-tab=fm],[data-tab=creator]) main{max-width:760px}
+ body:is([data-tab=coach],[data-tab=fm],[data-tab=creator]) main{max-width:760px}
+}
+/* ---- Library, Test, Recovery, Ruck & Run ---- */
+.libtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.libtiles button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;align-content:end;min-height:118px;padding:12px;overflow:hidden;border:1px solid var(--eline);border-radius:16px;background:#0b140f;transition:transform .16s,border-color .2s}
+.libtiles button:active{transform:scale(.975)}.libtiles button:hover{border-color:var(--gold)}.libtiles button:focus-visible,.tstiles button:focus-visible,.ptseg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.libtiles .exth{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;border:0;object-fit:cover;filter:saturate(.7) brightness(.8)}.libtiles button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,6,.05) 20%,rgba(5,9,6,.92) 82%)}.libtiles b,.libtiles small{position:relative;z-index:1}.libtiles b{font:700 18px/1.15 var(--hud);text-transform:uppercase;letter-spacing:.03em}.libtiles small{margin-top:3px;font:500 14px/1.3 var(--body);color:#cfd9d2}
+.libtiles .liball{background:linear-gradient(120deg,rgba(36,85,58,.6),#0b140f)}.libtiles .liball::after{display:none}
+.exth{flex:none;box-sizing:border-box;width:72px;height:52px;margin-right:12px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#13231a}span.exth{display:grid;place-items:center;color:#5f7a6a}.libn{margin:10px 0 2px;color:var(--muted);font-size:14px}
+.librows .item{display:flex;align-items:center}.librows .nm{display:flex;align-items:center;flex:1;min-width:0}.librows .nm>span:last-child{flex:1;min-width:0}
+.tstiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px}.tstiles button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;align-content:start;gap:4px;min-height:104px;padding:11px 3px 9px;text-align:center;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,16,12,.7);transition:border-color .2s,transform .16s}.tstiles button:active{transform:scale(.97)}
+.tstiles .ico{width:23px;height:23px;color:var(--sage-text)}.tstiles b{display:grid;align-items:center;min-height:2.3em;font:700 13px/1.15 var(--body)}.tstiles small{font:500 12px/1.2 var(--body);color:var(--muted)}.tstiles [aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,#2a6345,#173626)}.tstiles [aria-pressed=true] .ico{color:var(--gold)}.tstiles [aria-pressed=true] small{color:#d8e2db}
+.aftring{display:flex;align-items:center;gap:16px;margin:14px 0}.aftring>div{position:relative;flex:none;width:130px;height:130px}.aftring svg{display:block;width:100%;height:100%}.aftring circle{fill:none;stroke:rgba(255,255,255,.1);stroke-width:11}.aftring .v{stroke:var(--gold);stroke-linecap:round}.aftring path{stroke:#fff;stroke-width:3;stroke-linecap:round}.aftring>div b{position:absolute;inset:0;display:grid;place-items:center;font:700 38px/1 var(--hud)}.aftring p{margin:0;line-height:1.5}.aftring small{color:var(--muted);font-size:13px}
+.aftp{min-width:92px}.aftbar{display:block;position:relative;height:6px;margin-top:5px;border-radius:3px;background:rgba(255,255,255,.1)}.aftbar i{display:block;height:100%;border-radius:3px;background:var(--gold)}.aftbar.low i{background:#e07a55}.aftbar::after{content:"";position:absolute;left:60%;top:-2px;width:2px;height:10px;background:#fff}
+.ptseg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.ptseg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(9,16,12,.7);font:700 15px var(--body)}.ptseg i{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--gold);border-radius:50%;font:700 13px/1 var(--hud);font-style:normal;color:var(--gold)}.ptseg [aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,#2a6345,#173626)}.ptseg [aria-pressed=true] i{background:var(--gold);color:#14160f}
+.ptp{display:none}.ptp.on{display:block}.ptp .grp:first-child,.ptp #ptPlanH{margin-top:0}.ptcard{padding:16px;border:1px solid var(--eline);border-radius:18px;background:linear-gradient(180deg,rgba(18,36,26,.75),rgba(8,14,10,.75))}.ptcard>h3:first-child{margin-top:0}
+.rktop{display:flex;align-items:center;gap:10px;margin:6px 0}.rkseg{flex:1;display:grid;grid-template-columns:1fr 1fr;margin:0}.rkseg button{min-height:46px;font-size:16px}.rkmap .gmap{height:clamp(210px,29vh,300px)}.rkgo .stepr{flex-direction:row;align-items:center;gap:14px;font-size:15px}.rkgo .stepr div{flex:none;width:176px}.rkgo{display:grid;gap:12px}.rkgo .btn{justify-content:center;margin:0}.rkstart{min-height:58px;font-size:17px}.rkside .gstats b{font-size:22px}.rkside .stepr input{-moz-appearance:textfield}.rkside .stepr input::-webkit-inner-spin-button{display:none}
+@media (min-width:640px){.libtiles{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.libtiles button{min-height:140px}.libtiles .liball{grid-column:1/-1;min-height:72px}.librows{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:28px}}
+@media (min-width:1000px){
+ .tstiles{grid-template-columns:repeat(8,minmax(0,1fr))}#libQ{max-width:520px}
+ .ptseg{display:none}.ptcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.ptp{display:block}.ptp[data-ptp=find]{position:sticky;top:96px}.ptside{display:flex;flex-direction:column;gap:16px}.ptside .ptp[data-ptp=week]{order:0}
+ .rkgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:24px;align-items:start}.rkmap .gmap{height:min(62vh,600px)}.rkside{padding-top:6px}.gmap.tall{height:min(64vh,640px)}
+ .grp[data-ts=aft]:has(#aftRes):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px;align-items:start}.grp[data-ts=aft]:has(#aftRes)>:not(.erun){grid-column:1}.grp[data-ts=aft]:has(#aftRes)>:is(h3,h3+.tag){grid-column:1/-1}.grp[data-ts=aft]>#aftRes{grid-column:2;grid-row:3/span 4}.grp[data-ts=aft]:has(#aftRes)>.note{grid-column:1/-1}
+ .grp[data-ts=cft]:not([hidden]){max-width:760px}
 }
 /* boot sequence, once per visit */
 .fx-boot{position:fixed;inset:0;z-index:150;pointer-events:none;display:grid;place-items:center;background:#050705;animation:fxBootOut .45s 1.15s ease forwards}
@@ -1481,7 +1503,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c58',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c59',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -2009,7 +2031,7 @@ function placeSeg(){const nav=document.querySelector('#view .subnav');if(!nav)re
   if(!moved){void ind.offsetWidth;ind.style.transition=''}
   if(on.offsetLeft+on.offsetWidth>nav.clientWidth||on.offsetLeft<nav.scrollLeft)nav.scrollLeft=Math.max(0,on.offsetLeft-24)}
 /* Long pages: a row of section links under the title */
-const JUMP=['assess','nut','sleep','mind','spirit','pt','fm'];
+const JUMP=['nut','sleep','mind','spirit','fm'];
 function jumpLinks(v){if(!JUMP.includes(S.tab))return;const hs=[...v.querySelectorAll('h3')].filter(h=>h.offsetParent!==null&&!h.closest('.sheet,details,.subwrap')&&h.textContent.trim());
   if(hs.length<4)return;hs.forEach((h,i)=>{h.id=h.id||'sec-'+S.tab+'-'+i});
   const nav=document.createElement('nav');nav.className='jump';nav.setAttribute('aria-label','On this page');
@@ -2678,7 +2700,7 @@ function focusDays(f){const d=[];S.types.forEach((t,i)=>{if(f.days.includes(t))d
 function focusHtml(){const f=focusPick();if(!f||!f.ids.every(i=>EX[i]))return '';S.focus=S.focus||{};if(S.focus[mkey(S.week)+f.key])return '';
   const days=focusDays(f);if(!days.length)return '';const done=days.every(d=>f.ids.every(id=>S.plan[d].some(x=>x.id===id)));if(done)return '';
   return `<div class="focus"><b>${esc(f.head)}</b><p>${esc(f.txt)}</p><p class="tag">Goes on ${days.map(d=>DN[d]).join(', ')}.</p><div class="row"><button class="btn" data-a="focusadd">Add to this week</button><button class="btn ghost" data-a="focushide">Not now</button></div></div>`}
-const TRI={ca:'<path d="M3 12h4l2.5-6 4 12 2.5-6h5"/>',mi:'<path d="M12 3l8.5 4.5L12 12 3.5 7.5z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',st:'<rect x="3.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M10 7.2h4M17.2 10.5v3M14 16.8h-4"/>',ci:'<path d="M19.8 9A8.3 8.3 0 1 0 20.3 12"/><path d="M20.5 4.5V9H16"/><circle cx="12" cy="12" r="2.2"/>',pr:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/>',re:'<path d="M4 20V15M9 20v-8M14 20V8M19 20V4"/>',rb:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',sh:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',pt:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/>'};
+const TRI={fl:'<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',ba:'<path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/>',pc:'<path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',rn:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4-5M4 18h2M18 18h2M12 8v2"/>',ad:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',dn:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',ca:'<path d="M3 12h4l2.5-6 4 12 2.5-6h5"/>',mi:'<path d="M12 3l8.5 4.5L12 12 3.5 7.5z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',st:'<rect x="3.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M10 7.2h4M17.2 10.5v3M14 16.8h-4"/>',ci:'<path d="M19.8 9A8.3 8.3 0 1 0 20.3 12"/><path d="M20.5 4.5V9H16"/><circle cx="12" cy="12" r="2.2"/>',pr:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/>',re:'<path d="M4 20V15M9 20v-8M14 20V8M19 20V4"/>',rb:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',sh:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',pt:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/>'};
 const tri=k=>`<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TRI[k]}</svg>`;
 /* four ways to train, each with its own page */
 function trStat(k){if(k==='cibuild')return CI.started&&!CI.done&&CI.ctx!=='rem'?'Running':S.circuit&&S.circuit.ids&&S.circuit.ids.length?plN(S.circuit.ids.length,'exercise'):'Build one';
@@ -2738,13 +2760,22 @@ function injForm(j,q,n){
     <label class="wide">Pain right now: <span id="painVal${s}">${q.pain}/10</span><input type="range" id="ptPain${s}" data-f="pain" data-j="${j}" min="0" max="10" value="${q.pain}"></label>`;
   if(n<2)return f;
   return `<div class="inj wide"><div class="injh"><h3>Injury ${j+1}</h3><button class="btn ghost" data-a="injrm" data-v="${j}" aria-label="Remove injury ${j+1}">Remove</button></div><div class="form">${f}</div></div>`}
+/* phones show one step at a time; computers show the finder on the left and the plan on the right */
+let ptView='';
+/* the app starts with an example plan; it counts as theirs once they built one or did a day of it */
+function ptMine(){return !!(S.rb.tally.ptb||Object.keys(S.rb.tally.pt||{}).length)}
+function ptV(){return ptView||(ptMine()?'week':'find')}
+function ptGo(k,top){ptView=k;document.querySelectorAll('[data-pt-go]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ptGo===k)));document.querySelectorAll('[data-ptp]').forEach(p=>p.classList.toggle('on',p.dataset.ptp===k));if(k==='find')B3.look();if(top)scrollTo(0,0)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pt-go]');if(b)ptGo(b.dataset.ptGo,true)});
 function viewPT(){
   const p=S.pt.p,inj=ptInj(p),n=inj.length;
   const hot=inj.filter(j=>+j.pain>=7);
   const flag=hot.length?`<div class="note warn"><b>${n>1?hot.map(j=>esc(injLab(j))+' pain at '+j.pain+'/10').join(', ').replace(/^./,c=>c.toUpperCase()):'Pain at '+p.pain+'/10'}.</b> See a medical provider or physical therapist before starting this plan.</div>`:'';
   const stale=S.pt.sig&&S.pt.sig!==ptSig(p)?`<div class="note warn"><b>Injuries changed.</b> Tap Generate recovery plan to rebuild the week for ${esc(inj.map(injLab).join(' + '))}.</div>`:'';
-  return `<h2>Recovery Training Plan</h2>
-  ${bodyHtml()}
+  return `<h2>Recovery</h2><p>Find exercises for what hurts, build a recovery week, then work through it.</p>
+  <div class="ptseg" role="group" aria-label="Recovery steps">${[['find','Find'],['build','Build'],['week','My week']].map(([k,n],i)=>`<button type="button" data-pt-go="${k}" aria-pressed="${ptV()===k}"><i aria-hidden="true">${i+1}</i>${n}</button>`).join('')}</div>
+  <div class="ptcols"><div class="ptp${ptV()==='find'?' on':''}" data-ptp="find">${bodyHtml()}</div>
+  <div class="ptside"><div class="ptp ptcard${ptV()==='build'?' on':''}" data-ptp="build">
   <h3 id="ptPlanH">Build a recovery plan</h3>
   <p>Build a Monday to Friday recovery week for one injury, or add up to three and get one combined plan.</p>
   <div class="form">
@@ -2759,21 +2790,27 @@ function viewPT(){
   ${stale}
   <div class="row"><button class="btn" data-a="ptgen">Generate recovery plan</button></div>
   <div class="note">Stop and see a provider for numbness, night pain, visible swelling, or if you cannot bear weight. This plan supports, and does not replace, care from your PT.</div>
-  <h3 style="margin-top:18px">${p.name?esc(p.name)+' · ':''}${esc(ptTitle(p))}</h3>
+  </div><div class="ptp ptcard${ptV()==='week'?' on':''}" data-ptp="week">${ptMine()?'':`<div class="note">This is an example week. Mark what hurts, then build your own to replace it.</div>`}
+  <h3>${p.name?esc(p.name)+' · ':''}${esc(ptTitle(p))}</h3>
   ${weekBar()}${strip('pt')}
   <div style="margin-top:12px">${listFor('pt')}</div>
-  <div class="row"><button class="btn" data-a="ptdone" aria-pressed="${!!S.rb.tally.pt[today()]}">${S.rb.tally.pt[today()]?'PT done today ✓':'Done today\u2019s PT'}</button><button class="btn ghost" data-a="add" data-k="pt">Add exercise</button><button class="btn ghost" data-a="print" data-k="pt">Print recovery plan</button></div>`}
+  <div class="row"><button class="btn" data-a="ptdone" aria-pressed="${!!S.rb.tally.pt[today()]}">${S.rb.tally.pt[today()]?'PT done today ✓':'Done today\u2019s PT'}</button><button class="btn ghost" data-a="add" data-k="pt">Add exercise</button><button class="btn ghost" data-a="print" data-k="pt">Print recovery plan</button></div></div></div></div>`}
 
+/* the start photo of an exercise, or null */
+function exTh(id){return BPH[id]?'ph/'+id+'-a.jpg'+(PHV[id]?'?v='+PHV[id]:''):null}
+function exThHtml(id){const u=exTh(id);return u?`<img class="exth" src="${u}" width="360" height="240" loading="lazy" decoding="async" alt="">`:`<span class="exth" aria-hidden="true">${ico('train')}</span>`}
 function libList(q,cat){
-  const rows=Object.values(EX).filter(e=>(!cat||(cat==='mine'?e.custom:e.cat===cat))&&(!q||(e.name+' '+e.eq+' '+CATS[e.cat]).toLowerCase().includes(q.toLowerCase())));
-  return rows.length?rows.map(e=>`<div class="item"><button class="nm" data-a="info" data-v="${e.id}">${esc(e.name)}<small>${CATS[e.cat]} · ${esc(e.eq)}${e.custom?' · Yours':''}</small></button>${e.custom?`<button class="btn ghost xsrow" data-a="cmshare" data-v="${e.id}" aria-label="Share ${esc(e.name)}">Share</button>`:''}</div>`).join(''):(cat==='mine'&&!q?'<div class="empty">Exercises you make with Add your exercise show up here, each with a Share button to send it to another Soldier.</div>':'<div class="empty">No exercises match.</div>')}
+  if(!q&&!cat){const L=Object.values(EX),n=k=>L.filter(e=>e.cat===k).length;
+    return `<div class="libtiles">${Object.entries(CATS).map(([k,t])=>{const e=L.find(x=>x.cat===k&&BPH[x.id]);return `<button type="button" data-a="libcat" data-v="${k}">${e?exThHtml(e.id):''}<b>${t}</b><small>${plN(n(k),'exercise')}</small></button>`}).join('')}<button type="button" class="liball" data-a="libcat" data-v="all"><b>Everything</b><small>All ${L.length} exercises in one list</small></button></div>`}
+  const rows=Object.values(EX).filter(e=>(!cat||cat==='all'||(cat==='mine'?e.custom:e.cat===cat))&&(!q||(e.name+' '+e.eq+' '+CATS[e.cat]).toLowerCase().includes(q.toLowerCase())));
+  return rows.length?`<p class="libn">${plN(rows.length,'exercise')}</p><div class="librows">${rows.map(e=>`<div class="item"><button class="nm" data-a="info" data-v="${e.id}">${exThHtml(e.id)}<span>${esc(e.name)}<small>${CATS[e.cat]} · ${eqTxt(e.id)}${e.custom?' · Yours':''}</small></span></button>${e.custom?`<button class="btn ghost xsrow" data-a="cmshare" data-v="${e.id}" aria-label="Share ${esc(e.name)}">Share</button>`:''}</div>`).join('')}</div>`:(cat==='mine'&&!q?'<div class="empty">Exercises you make with Add your exercise show up here, each with a Share button to send it to another Soldier.</div>':'<div class="empty">No exercises match.</div>')}
 let libQ='',libC='';
 function viewLib(){
-  return `<h2>Exercise Library</h2><p>Tap any exercise for steps and coaching cues, or add your own.</p>
-  <div class="row" style="margin:6px 0"><button class="btn" data-a="newex" data-k="lib">Add your exercise</button></div><div class="row" style="margin:6px 0"><button class="btn ghost" data-a="xspick">Share an exercise</button><button class="btn ghost" data-a="cmopen">Add a shared exercise</button></div>
+  return `<h2>Exercise Library</h2><p>Pick a type or search, then tap an exercise for steps and coaching cues.</p>
   <input type="search" id="libQ" data-f="libq" placeholder="Search exercises or equipment" value="${esc(libQ)}" aria-label="Search exercises">
   <div class="chips cats" id="libChips" role="group" aria-label="Filter by category">${chipsHtml(libC,'libcat')}</div>
-  <div class="list" id="libList">${libList(libQ,libC)}</div>`}
+  <div id="libList">${libList(libQ,libC)}</div>
+  <div class="wktools" role="group" aria-label="Your own exercises"><button type="button" data-a="newex" data-k="lib">${tri('ad')}Add your exercise</button><button type="button" data-a="xspick">${tri('sh')}Share an exercise</button><button type="button" data-a="cmopen">${tri('dn')}Add a shared exercise</button></div>`}
 
 /* ---------- Body finder: tap where it hurts (up to three), get the exercises ---------- */
 let bodyS=[],bodyT=0,bodyMsg='';
@@ -2835,7 +2872,7 @@ function bodyUse(){
   const prev=ptInj(S.pt.p),p=S.pt.p;
   const list=bodyS.map(x=>{const old=prev.find(j=>j.area===x.a),t=sideTxt(x);
     return {area:x.a,side:BCENTER[x.a]?'Not applicable':t==='both'?'Both':t||(old?old.side:p.side||'Right'),phase:old?old.phase:p.phase,pain:old?old.pain:p.pain}});
-  Object.assign(p,list[0]);p.more=list.slice(1);save();render();
+  Object.assign(p,list[0]);p.more=list.slice(1);save();ptView='build';render();
   const h=document.getElementById('ptPlanH');if(h){h.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});document.querySelectorAll('#view .form label').forEach((l,i)=>{if(/Injury area/.test(l.textContent))l.classList.add('flash')})}}
 
 /* ---------- The body map: front and back photos with tappable joints ---------- */
@@ -2893,7 +2930,7 @@ const B3={view:'front',prev:null,busy:false,
  theme(){},go(){}
 };
 function chipSync(id,sel,act){const el=document.getElementById(id);if(!el)return;const x=el.scrollLeft;el.innerHTML=chipsHtml(sel,act);el.scrollLeft=x;const on=el.querySelector('[aria-pressed="true"]');if(on){const L=on.offsetLeft-el.offsetLeft,W=el.clientWidth;const t=Math.max(0,L-(W-on.offsetWidth)/2);el.scrollTo({left:t,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
-function chipsHtml(sel,act){return `<button class="chip" aria-pressed="${sel===''}" data-a="${act}" data-v="">All</button>`+(act==='libcat'?`<button class="chip" aria-pressed="${sel==='mine'}" data-a="libcat" data-v="mine">My exercises</button>`:'')+Object.entries(CATS).map(([k,n])=>`<button class="chip" aria-pressed="${sel===k}" data-a="${act}" data-v="${k}">${n}</button>`).join('')}
+function chipsHtml(sel,act){return `<button class="chip" aria-pressed="${sel===''}" data-a="${act}" data-v="">${act==='libcat'?'Types':'All'}</button>`+(act==='libcat'?`<button class="chip" aria-pressed="${sel==='all'}" data-a="libcat" data-v="all">All</button><button class="chip" aria-pressed="${sel==='mine'}" data-a="libcat" data-v="mine">My exercises</button>`:'')+Object.entries(CATS).map(([k,n])=>`<button class="chip" aria-pressed="${sel===k}" data-a="${act}" data-v="${k}">${n}</button>`).join('')}
 
 function render(){
   stopBreath();
@@ -2903,7 +2940,7 @@ function render(){
   window.vzAnim=!!FX.view;
   v.innerHTML=subnavHtml()+(t==='today'?viewToday():t==='train'?viewTrain():t==='pt'?viewPT():t==='lib'?viewLib():viewOther(t));
   const fxv=!!FX.view;
-  afterRender();placeSeg();jumpLinks(v);setHdr();
+  afterRender();placeSeg();jumpLinks(v);if(t==='assess')tsApply();setHdr();
   try{fxRender(fxv)}catch(e){}
   try{fvCheck()}catch(e){}
   try{useHit('tab:'+S.tab)}catch(e){}
@@ -3063,7 +3100,7 @@ document.addEventListener('click',ev=>{
   if(a==='ptdone'){const T=S.rb.tally,k=today();if(T.pt[k])delete T.pt[k];else T.pt[k]=1;save();render();return}
   if(a==='tab'){if(S.tab!==v)FX.view=true;S.tab=v;render();window.scrollTo(0,0)}
   else if(a==='tdday'){if(S.week!==0)wkGo(0);S.day=+v;S.tab='train';FX.view=true;render();window.scrollTo(0,0)}
-  else if(a==='pctset'){pcId=EX[v]?v:'bsq';S.tab='assess';render();setTimeout(()=>{const e=document.getElementById('pcEx');if(e)e.scrollIntoView({block:'center'});const m=document.getElementById('pcMax');if(m)m.focus()},50)}
+  else if(a==='pctset'){pcId=EX[v]?v:'bsq';tsSel='pc';S.tab='assess';render();setTimeout(()=>{const e=document.getElementById('pcEx');if(e)e.scrollIntoView({block:'center'});const m=document.getElementById('pcMax');if(m)m.focus()},50)}
   else if(a==='tddone'){const wd=(new Date().getDay()+6)%7,W=wkData(0);if(wd<5&&W&&!doneOn(today()).length){const n=(W.plan[wd]||[]).filter(it=>EX[it.id]).length;S.hist=S.hist||[];S.hist.unshift({id:'h'+Date.now().toString(36),ts:Date.now(),day:DN[wd],type:isPrW(W,wd,0)?'Program · '+DTYPES[prDayAt(today()).f]:DTYPES[W.types[wd]]+(isStW(W,wd)?' stations':isCiW(W,wd)?' circuit':''),ms:0,d:n,n,man:1});S.hist=S.hist.slice(0,200);render()}}
   else if(a==='readylite'){const wd=(new Date().getDay()+6)%7;if(S.rb){S.rb.tally.lt=S.rb.tally.lt||{};S.rb.tally.lt[today()]=1}readyItems(wd).forEach(it=>{if(typeof it.rx!=='string'||typeof it.rx0==='string')return;const r=it.rx.replace(/^(\d+)(\s*[×x])/,(m,a,b)=>(+a>1?+a-1:+a)+b);if(r!==it.rx){it.rx0=it.rx;it.rx=r}});save();render()}
   else if(a==='readyfull'){const wd=(new Date().getDay()+6)%7;readyItems(wd).forEach(it=>{if(typeof it.rx0==='string'){it.rx=it.rx0;delete it.rx0}});save();render()}
@@ -3076,7 +3113,7 @@ document.addEventListener('click',ev=>{
   else if(/^ch(fold|open|quick|add|undo|mditem|mdlvl)$/.test(a)){chAct(a,v)}
   else if(a==='gtshare'||a==='gtcopy'||a==='gtadopt'){gtShareAct(a)}
   else if(a==='cftgo'||a==='cftnext'||a==='cftundo'||a==='cftstop'){cftAct(a)}
-  else if(a==='cftpractice'){FX.view=true;S.tab='assess';render();const c=document.getElementById('cft');if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-((document.querySelector('header.top')?.offsetHeight||0)+(document.querySelector('.subwrap')?.offsetHeight||0)+8))}}
+  else if(a==='cftpractice'){FX.view=true;tsSel='cft';S.tab='assess';render();const c=document.getElementById('cft');if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-((document.querySelector('header.top')?.offsetHeight||0)+(document.querySelector('.subwrap')?.offsetHeight||0)+8))}}
   else if(a==='uselw'){const it=S.plan[S.day][+b.dataset.i];if(it){it.w=b.dataset.v;save();render()}}
   else if(a==='tdundo'){const k=today();S.hist=(S.hist||[]).filter(x=>!(x.man&&dayKeyTs(x.ts)===k));render()}
   else if(a==='tdtick'){tdTick(b)}
@@ -3099,7 +3136,7 @@ document.addEventListener('click',ev=>{
   else if(a==='fmtre'){S.dst[S.day]=dayStFrom(S.day);render()}
   else if(a==='genweek'){S.plan=S.types.map(genDay);S.dst=[null,null,null,null,null];S.ptFrom=null;S.ptPrev=null;render()}
   else if(a==='hudnext'){hudOff++;render()}
-  else if(a==='ptgen'){S.rb.tally.ptb=1;S.pt.plan=S.pt.focus.map(f=>genPT(S.pt.p,f));S.pt.sig=ptSig(S.pt.p);render()}
+  else if(a==='ptgen'){S.rb.tally.ptb=1;S.pt.plan=S.pt.focus.map(f=>genPT(S.pt.p,f));S.pt.sig=ptSig(S.pt.p);ptView='week';render();if(innerWidth<1000)scrollTo(0,0);else{const w=document.querySelector('[data-ptp=week]');if(w)w.scrollIntoView({block:'center'})}}
   else if(a==='injadd'){const p=S.pt.p;if(!Array.isArray(p.more))p.more=[];if(!S.pt.sig)S.pt.sig=ptSig(p);if(p.more.length<2){const used=ptInj(p).map(j=>j.area);p.more.push({area:Object.keys(AREAS).find(x=>!used.includes(x))||'knee',side:'Right',phase:+p.phase||0,pain:3})}render()}
   else if(a==='injrm'){const p=S.pt.p,m=Array.isArray(p.more)?p.more:[];if(m.length){if(!S.pt.sig)S.pt.sig=ptSig(p);if(+v===0){const q=m.shift();p.area=q.area;p.side=q.side;p.phase=q.phase;p.pain=q.pain}else m.splice(+v-1,1);p.more=m}render()}
   else if(a==='rm'){(k==='train'?S.plan[S.day]:S.pt.plan[S.ptDay]).splice(+v,1);render()}
@@ -3132,7 +3169,7 @@ document.addEventListener('click',ev=>{
   else if(a==='bsex')figSet('sex',v);
   else if(a==='bspot')bodyPick(v,b.dataset.s);
   else if(a==='buse')bodyUse();
-  else if(a==='libcat'){libC=v;chipSync('libChips',libC,'libcat');document.getElementById('libList').innerHTML=libList(libQ,libC)}
+  else if(a==='libcat'){libC=v;chipSync('libChips',libC,'libcat');document.getElementById('libList').innerHTML=libList(libQ,libC);if(b.closest('.libtiles')){scrollTo(0,0);const c=document.querySelector('#libChips [aria-pressed=true]');if(c){c.parentElement.scrollLeft=c.offsetLeft-24;c.focus({preventScroll:true})}}}
   else if(a==='pickcat'){pickC=v;chipSync('pickChips',pickC,'pickcat');document.getElementById('pickList').innerHTML=pickList()}
 });
 document.addEventListener('input',ev=>{
@@ -3669,9 +3706,10 @@ function aftResHtml(){
   if(!s)return '<div class="empty">Enter your age'+(A.std==='c'?'':' and sex')+' to score your events.</div>';
   if(s.p.every(x=>x===null))return '<div class="empty">Enter at least one event result. Scoring for ages '+AFT_AGES[s.g]+', '+(A.std==='c'?'combat standard':(s.fem?'female':'male')+', general standard')+'.</div>';
   const rows=AFT_EV.map(([k,n],i)=>{const v=s.r[i],pt=s.p[i],need=aftNeed(k,s.g,s.fem,60);
-    return `<tr><td>${n}</td><td>${v===null?'–':aftShow(k,v)}</td><td><b>${pt===null?'–':pt}</b>${pt!==null&&pt<60?`<br><small>60 needs ${aftShow(k,need)}</small>`:''}</td></tr>`}).join('');
+    return `<tr><td>${n}</td><td>${v===null?'–':aftShow(k,v)}</td><td class="aftp"><b>${pt===null?'–':pt}</b><i class="aftbar${pt!==null&&pt<60?' low':''}" aria-hidden="true"><i style="width:${pt||0}%"></i></i>${pt!==null&&pt<60?`<br><small>60 needs ${aftShow(k,need)}</small>`:''}</td></tr>`}).join('');
   const verdict=!s.all?`<span class="tag">Enter all five events for a pass or fail result.</span>`:s.pass?`<b style="color:var(--accent)">PASS</b> <span class="tag">${s.t} of ${s.min} needed, every event at 60 or more</span>`:`<b style="color:var(--warn)">FAIL</b> <span class="tag">${s.t<s.min?`${s.min-s.t} points short of ${s.min}`:''}${s.t<s.min&&s.p.some(x=>x<60)?' and ':''}${s.p.some(x=>x<60)?'an event is under 60':''}</span>`;
-  return `<div class="res"><b style="font:700 34px var(--display)">${s.t}</b> <span class="tag">of 500 points${s.all?'':' so far'}</span><br>${verdict}</div>
+  const C=2*Math.PI*52,ma=(s.min/500*360-90)*Math.PI/180;
+  return `<div class="aftring"><div><svg viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="52"/><circle class="v" cx="65" cy="65" r="52" transform="rotate(-90 65 65)" stroke-dasharray="${(s.t/500*C).toFixed(1)} ${C.toFixed(1)}"/><path d="M${(65+43*Math.cos(ma)).toFixed(1)} ${(65+43*Math.sin(ma)).toFixed(1)}L${(65+61*Math.cos(ma)).toFixed(1)} ${(65+61*Math.sin(ma)).toFixed(1)}"/></svg><b>${s.t}</b></div><p><span class="tag">of 500 points${s.all?'':' so far'}</span><br>${verdict}<br><small>The white mark on the ring is ${s.min}, the total you need.</small></p></div>
   <table class="ptable"><thead><tr><th>Event</th><th>Result</th><th>Points</th></tr></thead><tbody>${rows}</tbody></table>
   ${s.all?'<div class="row"><button class="btn ghost" data-a="aftsave">Save to AFT history</button></div>':''}${aftNeedHtml(s)}`}
 function aftHtml(){
@@ -4579,7 +4617,8 @@ let lfP=null;
 function lfLoad(){if(window.L)return Promise.resolve();if(!lfP)lfP=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='/vendor/leaflet/leaflet.css';document.head.appendChild(c);
   const s=document.createElement('script');s.src='/vendor/leaflet/leaflet.js';s.onload=ok;s.onerror=()=>{lfP=null;no(new Error('leaflet'))};document.head.appendChild(s)});return lfP}
 function gSel(){const G=gpsS();return G.routes.find(r=>r.id===G.sel)||null}
-function viewRuck(){const G=gpsS(),k=G.kind,K=k==='ruck'?'ruck':'run';
+let rkWas='';
+function viewRuck(){const G=gpsS(),k=G.kind,K=k==='ruck'?'ruck':'run';/* plan, track and finish screens open at the top, map in view */if(rkWas!==rmode){rkWas=rmode;requestAnimationFrame(()=>scrollTo(0,0))}
   if(rmode==='plan'){const L=gLen(gPath());
     return `<h2>Plan a route</h2><p class="tag">Tap the map to add points along your route. Drag a point to move it.</p>
     <div id="gMap" class="gmap tall" role="application" aria-label="Route map. Tap to add a point."></div><p class="gst warn" id="gNote" role="status" hidden></p>
@@ -4599,17 +4638,20 @@ function viewRuck(){const G=gpsS(),k=G.kind,K=k==='ruck'?'ruck':'run';
     <div class="gstats"><div><b>${gDist(m)}</b><span>Distance</span></div><div><b>${gClock(ms)}</b><span>Time</span></div><div><b>${gPace(ms,m)}</b><span>Pace /${G.u}</span></div>${k==='ruck'&&rt.lb?`<div><b>${rt.lb} lb</b><span>Ruck</span></div>`:''}</div>
     <div id="gMap" class="gmap" role="region" aria-label="Map of your track"></div>
     <div class="row"><button class="btn" data-a="gkeep">Save to log</button><button class="btn ghost" data-a="gtoss">Discard</button></div>
-    <p class="tag">Saving logs a workout day, which counts toward your streak and rank.</p>`}
+    <p class="tag">Saving logs a workout day, which counts toward your streak and Five Strong.</p>`}
   const sel=gSel(),runs=G.runs.slice(0,10);
+  const w0=chMs(chWeekStart(today())),wr=G.runs.filter(r=>r.ts>=w0),wm=wr.reduce((x,r)=>x+r.m,0),wt=wr.reduce((x,r)=>x+r.ms,0);
   return `<h2>Ruck & Run</h2>
-  <div class="chips" role="group" aria-label="Activity"><button class="chip" aria-pressed="${k==='ruck'}" data-a="gkind" data-v="ruck">Ruck</button><button class="chip" aria-pressed="${k==='run'}" data-a="gkind" data-v="run">Run</button><button class="chip" aria-pressed="false" data-a="gunit">${G.u==='mi'?'Miles':'Kilometres'}</button></div>
-  ${k==='ruck'?`<div class="form"><label>Ruck weight (lb)<input type="number" inputmode="numeric" id="gLb" data-f="glb" min="0" max="150" value="${G.lb}"></label></div>`:''}
+  <div class="rkgrid"><div class="rkmap"><div class="rktop"><div class="seg rkseg" role="group" aria-label="Activity"><button aria-pressed="${k==='ruck'}" data-a="gkind" data-v="ruck">Ruck</button><button aria-pressed="${k==='run'}" data-a="gkind" data-v="run">Run</button></div><button class="chip" aria-pressed="false" data-a="gunit" aria-label="Distance in ${G.u==='mi'?'miles':'kilometres'}. Tap to change">${G.u==='mi'?'Miles':'Kilometres'}</button></div>
   <div id="gMap" class="gmap" role="region" aria-label="Map${sel?' of '+esc(sel.n):''}"></div><p class="gst warn" id="gNote" role="status" hidden></p>
-  <p class="tag gsel">${sel?`Route: <b>${esc(sel.n)}</b>, ${gDist(gLen(sel.pts))}, about ${gEst(gLen(sel.pts))}.`:gShow?'Showing a past '+K+'.':'No route picked: you can go anywhere and the app tracks it.'}</p>
-  <div class="row"><button class="btn tdgold" data-a="gstart">Start ${K}</button><button class="btn ghost" data-a="gplan">Plan a route</button></div>
-  ${G.routes.length?`<h3 style="margin-top:20px">My routes</h3><div class="list">${G.routes.map(r=>`<div class="item"><button class="nm" data-a="guse" data-v="${r.id}" aria-pressed="${G.sel===r.id}">${esc(r.n)}<small>${gDist(gLen(r.pts))} · about ${gEst(gLen(r.pts))}${G.sel===r.id?' · Picked':''}</small></button><button class="iconbtn" data-a="gedit" data-v="${r.id}" aria-label="Edit ${esc(r.n)}">✎</button><button class="iconbtn" data-a="gdel" data-v="${r.id}" aria-label="Delete ${esc(r.n)}">×</button></div>`).join('')}</div>`:''}
-  ${runs.length?`<h3 style="margin-top:20px">History</h3><div class="list">${runs.map(r=>`<div class="item"><button class="nm" data-a="gview" data-v="${r.id}">${new Date(r.ts).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} · ${r.kind==='ruck'?'Ruck':'Run'}${r.lb?' '+r.lb+' lb':''}<small>${gDist(r.m)} · ${gClock(r.ms)} · ${gPace(r.ms,r.m)} /${G.u}</small></button></div>`).join('')}</div>`:''}
+  <p class="tag gsel">${sel?`Route: <b>${esc(sel.n)}</b>, ${gDist(gLen(sel.pts))}, about ${gEst(gLen(sel.pts))}.`:gShow?'Showing a past '+K+'.':'No route picked: you can go anywhere and the app tracks it.'}</p></div>
+  <div class="rkside"><section class="pgcard rkgo">${k==='ruck'?`<div class="stepr"><span>Ruck weight (lb)</span><div><button type="button" data-glb="-5" aria-label="Ruck weight: less">−</button><input type="number" inputmode="numeric" id="gLb" data-f="glb" min="0" max="150" value="${G.lb}" aria-label="Ruck weight in pounds"><button type="button" data-glb="5" aria-label="Ruck weight: more">+</button></div></div>`:''}
+  <button class="btn tdgold rkstart" data-a="gstart">Start ${K}</button><button class="btn ghost rkplan" data-a="gplan">Plan a route</button></section>
+  ${G.runs.length?`<section class="pgcard"><h3>This week</h3><div class="gstats"><div><b>${gDist(wm)}</b><span>Distance</span></div><div><b>${wt?gClock(wt):'0:00'}</b><span>Time</span></div><div><b>${wr.length}</b><span>Outings</span></div></div></section>`:''}
+  ${G.routes.length?`<section class="pgcard"><h3>My routes</h3><div class="list">${G.routes.map(r=>`<div class="item"><button class="nm" data-a="guse" data-v="${r.id}" aria-pressed="${G.sel===r.id}">${esc(r.n)}<small>${gDist(gLen(r.pts))} · about ${gEst(gLen(r.pts))}${G.sel===r.id?' · Picked':''}</small></button><button class="iconbtn" data-a="gedit" data-v="${r.id}" aria-label="Edit ${esc(r.n)}">✎</button><button class="iconbtn" data-a="gdel" data-v="${r.id}" aria-label="Delete ${esc(r.n)}">×</button></div>`).join('')}</div></section>`:''}
+  ${runs.length?`<section class="pgcard"><h3>History</h3><div class="list">${runs.map(r=>`<div class="item"><button class="nm" data-a="gview" data-v="${r.id}">${new Date(r.ts).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} · ${r.kind==='ruck'?'Ruck':'Run'}${r.lb?' '+r.lb+' lb':''}<small>${gDist(r.m)} · ${gClock(r.ms)} · ${gPace(r.ms,r.m)} /${G.u}</small></button></div>`).join('')}</div></section>`:''}</div></div>
   <p class="tag">Your routes and tracks stay on this phone. The map pictures load from OpenStreetMap, which sees the map area on screen. With Follow trails on, the points you tap while planning go to openrouteservice to find the paths between them. Map data © OpenStreetMap contributors; trail routing by openrouteservice.</p>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-glb]');if(!b)return;const G=gpsS(),i=document.getElementById('gLb');G.lb=Math.max(0,Math.min(150,(+G.lb||0)+ +b.dataset.glb));save();if(i)i.value=G.lb});
 function rtMs(){if(!rt)return 0;return (rt.pauseAt||Date.now())-rt.start-rt.paused}
 function gMount(){const el=document.getElementById('gMap');if(!el)return;
   lfLoad().then(()=>{if(!document.body.contains(el))return;if(gm){try{gm.remove()}catch(e){}gm=null}
@@ -4723,9 +4765,9 @@ function gAct(a,v,b){const G=gpsS();
     let r=gp.edit&&G.routes.find(x=>x.id===gp.edit);if(r){r.n=n;r.pts=path}else{r={id:'r'+Date.now().toString(36),n,pts:path};G.routes.unshift(r)}
     r.wp=gp.pts.slice(0,300);r.tr=tr;
     G.sel=r.id;gShow='';rmode='home';save();render();return true}
-  if(a==='guse'){G.sel=G.sel===v?'':v;gShow='';render();return true}
+  if(a==='guse'){G.sel=G.sel===v?'':v;gShow='';render();if(innerWidth<1000)scrollTo({top:0,behavior:RM()?'auto':'smooth'});return true}
   if(a==='gdel'){G.routes=G.routes.filter(r=>r.id!==v);if(G.sel===v)G.sel='';render();return true}
-  if(a==='gview'){gShow=gShow===v?'':v;G.sel='';render();return true}
+  if(a==='gview'){gShow=gShow===v?'':v;G.sel='';render();if(innerWidth<1000)scrollTo({top:0,behavior:RM()?'auto':'smooth'});return true}
   if(a==='gstart'){gStart();return true}
   if(a==='gpause'){if(!rt)return true;if(rt.pauseAt){rt.paused+=Date.now()-rt.pauseAt;rt.pauseAt=0;gWakeOn()}else{rt.pauseAt=Date.now();gWakeOff()}b.textContent=rt.pauseAt?'Resume':'Pause';rtSave();gTick();return true}
   if(a==='gfinish'){if(!rt)return true;if(Date.now()-gFin>3000){gFin=Date.now();b.textContent='Tap again to finish';setTimeout(()=>{if(b.isConnected)b.textContent='Finish'},3000);return true}
@@ -5332,7 +5374,7 @@ function gtMsg(t){const m=document.getElementById('gtMsg');if(m){m.textContent=t
 function gtCopy(text,done){const fb=()=>{document.getElementById('gtSharedBody').innerHTML=`<h2>Copy this text</h2><textarea class="gtcopy" readonly rows="10">${esc(text)}</textarea><div class="row"><button class="btn ghost" data-a="sheetclose">Close</button></div>`;document.getElementById('gtShared').hidden=false;const ta=document.querySelector('.gtcopy');if(ta){ta.focus();ta.select()}};
   try{navigator.clipboard.writeText(text).then(()=>gtMsg(done),fb)}catch(e){fb()}}
 function gtShareAct(a){const t=S.goal.cur;
-  if(a==='gtadopt'&&gtShared){if(S.goal.cur){S.goal.past.unshift(Object.assign(S.goal.cur,{done:S.goal.cur.done||today()}));S.goal.past=S.goal.past.slice(0,20)}S.goal.cur=Object.assign(gtShared,{id:'g'+Date.now().toString(36),done:''});gtShared=null;document.getElementById('gtShared').hidden=true;save();FX.view=true;S.tab='assess';render();const g=document.getElementById('gt');if(g)g.scrollIntoView({block:'center'});return}
+  if(a==='gtadopt'&&gtShared){if(S.goal.cur){S.goal.past.unshift(Object.assign(S.goal.cur,{done:S.goal.cur.done||today()}));S.goal.past=S.goal.past.slice(0,20)}S.goal.cur=Object.assign(gtShared,{id:'g'+Date.now().toString(36),done:''});gtShared=null;document.getElementById('gtShared').hidden=true;save();FX.view=true;tsSel='gt';S.tab='assess';render();const g=document.getElementById('gt');if(g)g.scrollIntoView({block:'center'});return}
   if(!t)return;const site=xsSite(),link=site?`${site}#gt=${gtEnc(t)}`:'',text=gtText(t)+(link?`\n\nOpen it in H2F Trainer: ${link}`:'');
   if(a==='gtshare'){if(navigator.share&&site)navigator.share({title:'Personal training goal: '+t.name,text}).catch(()=>{});else gtCopy(text,'Copied. Paste it into a message to your leader.')}
   else if(a==='gtcopy')gtCopy(gtText(t),'Copied as text.')}
@@ -5429,9 +5471,25 @@ function cftAct(a){const C=S.cft;
   else if(a==='cftundo'&&C.run&&C.run.sp.length)C.run.sp.pop();
   else if(a==='cftstop'&&C.run){if(C.run.sp.length)C.hist.unshift({ts:Date.now(),sp:C.run.sp.slice(),t:C.run.sp[C.run.sp.length-1],n:C.run.sp.length});C.hist=C.hist.slice(0,50);C.run=null;if(!active())lockScreen(false)}
   save();const y=window.scrollY;render();window.scrollTo(0,y);if(C.run&&C.run.on)cftStartTick();else cftStopTick()}
+/* Test page: eight tools behind tiles, one open at a time. All of them stay in the page, so nothing typed is lost when switching. */
+const TS=[['aft','assess','AFT score'],['cft','ca','Combat Field Test'],['sg','unit','Grade a squad'],['gt','fl','My goal test'],['prog','re','Progression'],['rm','ba','Rep max'],['pc','pc','Percentages'],['run','rn','Running pace']];
+const TS_H={'AFT score calculator':'aft','Grade a squad':'sg','Combat Field Test practice':'cft','My goal test':'gt','Progression table':'prog','Rep max calculator':'rm','Percentage calculator':'pc','Running speed calculator':'run'};
+let tsSel='aft';
+function tsStat(k){if(k==='aft'){const s=aftScore();return s&&s.all?s.t+' points':'Score yourself'}
+  if(k==='cft'){if(S.cft.run)return 'Clock running';const b=cftBest();return b?'Best '+fmtT(b.t):'7 events, one clock'}
+  if(k==='sg')return S.sg.cur?plN(S.sg.cur.rows.length,'Soldier'):'For leaders';if(k==='gt')return S.goal.cur?'In progress':'Build your own';
+  if(k==='prog')return S.assess.ev.length?plN(S.assess.ev.length,'event'):'Track results';if(k==='pc'){const n=Object.keys(S.maxes).filter(i=>EX[i]).length;return n?plN(n,'max','').replace('maxs','maxes')+' saved':'% of your max'}
+  return k==='rm'?'Estimate your 1RM':'Pace and splits'}
+function tsApply(){const v=document.getElementById('view');let nav=v.querySelector('.tstiles');
+  if(!nav){nav=document.createElement('div');nav.className='tstiles';nav.setAttribute('role','group');nav.setAttribute('aria-label','Test tools');const p=v.querySelector('h2+p');(p||v.querySelector('h2')).after(nav);
+    let k='aft';v.querySelectorAll(':scope>.grp').forEach(g=>{const h=g.querySelector('h3'),t=h&&TS_H[h.textContent.trim()];if(t)k=t;g.dataset.ts=k});const u=v.querySelector(':scope>.form');if(u)u.dataset.tsu='1'}
+  nav.innerHTML=TS.map(([k,i,n])=>`<button type="button" data-ts-go="${k}" aria-pressed="${k===tsSel}">${TRI[i]?tri(i):ico(i)}<b>${n}</b><small>${tsStat(k)}</small></button>`).join('');
+  v.querySelectorAll(':scope>.grp').forEach(g=>{g.hidden=g.dataset.ts!==tsSel});const u=v.querySelector('[data-tsu]');if(u)u.hidden=!['prog','rm','pc'].includes(tsSel);if(typeof eFocusSoon==='function')eFocusSoon()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ts-go]');if(!b)return;tsSel=b.dataset.tsGo;tsApply();const n=document.querySelector('.tstiles [aria-pressed=true]');if(n)n.focus({preventScroll:true});
+  const g=document.querySelector('#view>.grp:not([hidden])'),top=(document.querySelector('.subwrap')||{getBoundingClientRect:()=>({bottom:120})}).getBoundingClientRect().bottom;if(g&&g.getBoundingClientRect().top>innerHeight*.62)scrollTo({top:scrollY+g.getBoundingClientRect().top-top-12,behavior:RM()?'auto':'smooth'})});
 function viewAssess(){
   const A=S.assess;
-  return `<h2>Test</h2><p>Track your max efforts over time, estimate your one-rep max, and work out running pace and speed.</p>
+  return `<h2>Test</h2><p>Pick a tool. Your entries stay put when you switch.</p>
   <div class="form"><label>Units<select data-f="asunit"><option value="lb"${A.unit==='lb'?' selected':''}>Pounds (lb), feet</option><option value="kg"${A.unit==='kg'?' selected':''}>Kilograms (kg), meters</option></select></label></div>
   ${aftHtml()}
   <section class="sgsec">${sgHtml()}</section>

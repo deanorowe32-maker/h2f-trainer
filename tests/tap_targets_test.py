@@ -14,7 +14,7 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     try:
         for t in ['today', 'train', 'lib', 'pt']:
-            pg.evaluate(f"S.tab='{t}';render()"); pg.wait_for_timeout(200)
+            pg.evaluate(f"libC='all';ptView='week';S.tab='{t}';render()"); pg.wait_for_timeout(200)
             r = pg.evaluate("(()=>{const b=[...document.querySelectorAll('main [data-a=info]')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);return [b.length,Math.round(Math.min(...b.map(r=>r.height)))]})()")
             check(f'{t}: {r[0]} exercise buttons, smallest {r[1]} px', r[0] > 0 and r[1] >= 44)
         pg.evaluate("S.tab='today';render()"); pg.wait_for_timeout(200)

@@ -35,7 +35,7 @@ with sync_playwright() as p:
         check('state init', E("!!S.goal&&S.goal.cur===null&&Array.isArray(S.goal.past)"))
 
     if want(2):
-        E("S.tab='assess';render()"); pg.wait_for_timeout(300)
+        E("tsSel='gt';S.tab='assess';render()"); pg.wait_for_timeout(300)
         pg.evaluate("document.querySelector('[data-a=gtnew]').click()"); pg.wait_for_timeout(300)
         pg.fill('#gtName', 'Air Assault prep'); pg.fill('#gtWhy', 'Preparing for Air Assault selection.'); pg.fill('#gtDue', '2027-02-15')
         rows = [('Ruck 4 mi', 'time', '', '35 lb', '68:00', '60:00'), ('Trap Bar Deadlift', 'weight', '', '', '225', '275'), ('Hand-Release Push-Up', 'reps', '', '', '32', '45')]
@@ -92,7 +92,7 @@ with sync_playwright() as p:
             E(f"S.tab='{t}';render()"); pg.wait_for_timeout(200)
 
     if STAGE in ('all','fix'):
-        E("S.goal={cur:null,past:[]};S.tab='assess';render()")
+        E("S.goal={cur:null,past:[]};tsSel='gt';S.tab='assess';render()")
         # 1: removing an event keeps each remaining event's own retest values
         E("S.goal.cur={id:'f1',who:'',name:'F',why:'',due:'',appr:{by:'',d:''},ev:[{name:'Pushups',exId:null,m:'reps',unit:'',note:'',base:30,goal:50},{name:'Run',exId:null,m:'time',unit:'',note:'',base:900,goal:780},{name:'Deadlift',exId:null,m:'weight',unit:'',note:'',base:225,goal:275}],log:[{d:'2026-11-10',v:[40,850,250]}],done:''};save();render()")
         pg.evaluate("document.querySelector('[data-a=gtedit]').click()"); pg.wait_for_timeout(200)

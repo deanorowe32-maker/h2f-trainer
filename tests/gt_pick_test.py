@@ -11,7 +11,7 @@ with sync_playwright() as p:
     E = pg.evaluate
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500)
     E("localStorage.clear();sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
-    E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);S.tab='assess';gtDraft=gtToDraft(null);render()"); pg.wait_for_timeout(300)
+    E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);tsSel='gt';S.tab='assess';gtDraft=gtToDraft(null);render()"); pg.wait_for_timeout(300)
     check('each event has a Choose from library button', E("document.querySelectorAll('[data-a=gtpick]').length") == E("gtDraft.ev.length") >= 1)
     pg.fill('#gtName', 'Air Assault prep')
     pg.click('[data-a=gtpick][data-i="0"]'); pg.wait_for_timeout(300)
