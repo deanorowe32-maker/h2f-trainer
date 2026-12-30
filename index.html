@@ -1628,7 +1628,7 @@ function fmBoot(){const o=document.createElement('div');o.className='fmboot';o.s
 /* a personal best: a small ring of dots salutes and is gone */
 function fmBurst(x,y){if(fmStill())return;const cv=document.createElement('canvas');cv.dataset.fm='own';cv.setAttribute('aria-hidden','true');cv.style.cssText=`position:fixed;z-index:95;left:${x-70}px;top:${y-70}px;width:140px;height:140px`;document.body.appendChild(cv);const f=fmMake(cv),at=(R,r)=>Array.from({length:16},(_,i)=>{const a=i/16*6.2832;return [70+Math.cos(a)*R,70+Math.sin(a)*R,r,FMG]});f.put(at(8,2.6));f.go(at(58,0),{dur:760});setTimeout(()=>cv.remove(),800)}
 /* ===== The front page story =====
-   One Soldier, a squad, a company, then the commander's view. Real depth, drawn with the same light canvas as everything else:
+   One glowing dot is one Soldier. It splits into a squad, a platoon, a company, then the commander's view from above. Real depth, drawn with the same light canvas as everything else:
    no 3D library, no video. Scroll position sets one number, that number is eased, and camera, people and words all read it. */
 function fmStory(cv){const sec=cv.closest('.wst'),box=document.getElementById('welcome'),cx=cv.getContext('2d'),wide=()=>W>=860,cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ez=k=>k*k*(3-2*k),win=(u,a,b)=>ez(cl((u-a)/(b-a),0,1));
   let W=0,H=0,D=1,cur=0,goal=0,lean=0,leanT=0,raf=0,last=0,on=false,shown='';
@@ -1638,23 +1638,18 @@ function fmStory(cv){const sec=cv.closest('.wst'),box=document.getElementById('w
   const me=M.findIndex(m=>m.p===0&&m.k===0&&m.f===3);M.forEach((m,i)=>{m.sq=m.p===0&&m.k===0;m.o=rnd(i);m.a=i===me?-1:m.sq?.185+Math.abs(m.f-3)*.016:m.p===0?.385+m.k*.018+m.f*.004:.45+m.p*.022+m.k*.012+m.f*.004});
   const ord=M.map((m,i)=>i).sort((a,b)=>(M[a].sq?0:1)-(M[b].sq?0:1)||M[a].o-M[b].o);ord.splice(ord.indexOf(me),1);ord.unshift(me);ord.forEach((i,n)=>{M[i].n=n+(M[i].sq&&n>4?60:0)});
   [...M].sort((a,b)=>a.n-b.n).forEach((m,n)=>{m.n=n});
+  /* where each one splits off from: the squad from the first dot, the ranks from the squad, the other platoons from the first platoon */
+  M.forEach((m,i)=>{const s=i===me?m:m.sq?M[me]:m.p===0?M.find(o=>o.p===0&&o.k===0&&o.f===m.f):M.find(o=>o.p===0&&o.k===m.k&&o.f===m.f);m.sx=s.x;m.sz=s.z});
   /* camera: [place in the story, metres across the view, tilt, turn, look at x, look at z] */
-  const C=[[0,3.7,.13,-.5],[.15,3.9,.28,-.15],[.19,4.2,.28,.1],[.27,9.2,.3,.42],[.36,9.8,.34,.3],[.55,19.5,.5,-.42],[.65,20.5,.56,-.3],[.79,19.5,1.5708,0],[1,19.5,1.5708,0]].map(c=>[...c,c[0]<.4?M[me].x:0,c[0]<.4?.2:4.2]);
+  const C=[[0,3.7,.4,-.3],[.15,3.9,.46,-.1],[.19,4.2,.48,.1],[.27,9.2,.46,.42],[.36,9.8,.5,.3],[.55,19.5,.64,-.42],[.65,20.5,.7,-.3],[.79,19.5,1.5708,0],[1,19.5,1.5708,0]].map(c=>[...c,c[0]<.4?M[me].x:0,c[0]<.2?0:c[0]<.4?.8:4.2]);
   const cam=u=>{let i=0;while(i<C.length-2&&u>C[i+1][0])i++;const a=C[i],b=C[i+1],k=ez(cl((u-a[0])/(b[0]-a[0]),0,1));return a.map((v,j)=>v+(b[j]-v)*k)};
-  /* two small pictures, drawn once: a head and a body, in gold and in green */
-  const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));return c},ball=(a,b,c)=>mk(64,64,x=>{const g=x.createRadialGradient(24,20,2,32,32,31);g.addColorStop(0,a);g.addColorStop(.45,b);g.addColorStop(1,c);x.fillStyle=g;x.beginPath();x.arc(32,32,31,0,7);x.fill()}),
-    /* standing at attention, drawn as one shape so it stays clear when it is small */
-    body=(a,b,c)=>mk(128,300,x=>{const g=x.createLinearGradient(8,0,120,0);g.addColorStop(0,b);g.addColorStop(.3,a);g.addColorStop(.62,b);g.addColorStop(1,c);x.fillStyle=g;const part=q=>{x.beginPath();x.roundRect?x.roundRect(...q):x.rect(...q.slice(0,4));x.fill()};
-      x.beginPath();x.moveTo(52,0);x.lineTo(76,0);x.lineTo(78,12);x.quadraticCurveTo(112,16,114,44);x.lineTo(98,60);x.lineTo(94,150);x.lineTo(34,150);x.lineTo(30,60);x.lineTo(14,44);x.quadraticCurveTo(16,16,50,12);x.closePath();x.fill();
-      part([13,34,18,122,9]);part([97,34,18,122,9]);part([34,140,28,152,7]);part([66,140,28,152,7]);
-      x.fillStyle=c;x.globalAlpha=.75;x.fillRect(33,140,62,7);x.globalAlpha=.55;x.fillRect(62,150,4,142);part([30,280,33,18,6]);part([65,280,33,18,6]);x.globalAlpha=.35;x.fillRect(31,60,2.5,84);x.fillRect(95,60,2.5,84)}),
-    helm=(a,b,c)=>mk(128,128,x=>{const g=x.createRadialGradient(48,34,4,64,60,66);g.addColorStop(0,a);g.addColorStop(.5,b);g.addColorStop(1,c);x.fillStyle=b;x.beginPath();x.ellipse(64,76,34,44,0,0,7);x.fill();x.fillStyle=c;x.globalAlpha=.45;x.beginPath();x.ellipse(64,76,34,44,0,0,7);x.fill();x.globalAlpha=1;
-      x.fillStyle=g;x.beginPath();x.moveTo(10,72);x.bezierCurveTo(8,18,38,4,64,4);x.bezierCurveTo(90,4,120,18,118,72);x.quadraticCurveTo(112,82,102,76);x.quadraticCurveTo(64,62,26,76);x.quadraticCurveTo(16,82,10,72);x.closePath();x.fill()}),
-    G3=['#fff0c0','#e8bf55','#8a651a'],N3=['#7fae92','#3f6d52','#1a3225'],HG=ball(...G3),HN=ball(...N3),KG=helm(...G3),KN=helm(...N3),BG=body('#efca68','#c4962c','#5f430f'),BN=body('#4a7a5f','#2f5341','#13251b');
+  /* small pictures, drawn once: a dot in gold, a dot in green, and the light around a gold one */
+  const mk=(n,fn)=>{const c=document.createElement('canvas');c.width=c.height=n;fn(c.getContext('2d'));return c},ball=(a,b,c)=>mk(128,x=>{const g=x.createRadialGradient(48,42,4,64,64,62);g.addColorStop(0,a);g.addColorStop(.5,b);g.addColorStop(1,c);x.fillStyle=g;x.beginPath();x.arc(64,64,62,0,7);x.fill()}),
+    HG=ball('#fff3cc','#f0c75c','#a87c22'),HN=ball('#7fae92','#3f6d52','#1a3225'),GL=mk(128,x=>{const g=x.createRadialGradient(64,64,8,64,64,64);g.addColorStop(0,'rgba(246,206,104,.75)');g.addColorStop(.35,'rgba(232,191,85,.28)');g.addColorStop(1,'rgba(232,191,85,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
   function size(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
-  function draw(u){if(!W||!H)return;const w=wide(),[,span,pit,yaw,tx,tz]=cam(u),top=win(u,.65,.79),F=H*1.7,
+  function draw(u,t=0){if(!W||!H)return;const w=wide(),[,span,pit,yaw,tx,tz]=cam(u),top=win(u,.65,.79),F=H*1.7,
       room=w?W*(.56+.02*top):W*(1.25-.17*win(u,.38,.5)+.1*top),dist=span*F/Math.min(room,H*(w?1.25:1.1)),y0=yaw+lean*(1-top),sy=Math.sin(y0),cy=Math.cos(y0),sp=Math.sin(pit),cp=Math.cos(pit),ox=w?W*.69:W/2,oy=H*(w?.54:.61);
-    const at=(x,y,z)=>{const dx=x-tx,dz=z-tz,rx=dx*cy-dz*sy,rz=dx*sy+dz*cy,yy=y-.8*(1-top),d=dist+rz*cp-yy*sp,s=F/d;return [ox+rx*s,oy-(yy*cp+rz*sp)*s,s,d]};
+    const at=(x,y,z)=>{const dx=x-tx,dz=z-tz,rx=dx*cy-dz*sy,rz=dx*sy+dz*cy,yy=y-.3*(1-top),d=dist+rz*cp-yy*sp,s=F/d;return [ox+rx*s,oy-(yy*cp+rz*sp)*s,s,d]};
     cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
     /* a pool of light on the ground */
     {const q=at(tx,0,tz),R2=span*.72*q[2],k=Math.max(.2,sp);cx.save();cx.translate(q[0],q[1]);cx.scale(1,k);const g=cx.createRadialGradient(0,0,0,0,0,R2);g.addColorStop(0,'rgba(58,118,82,.55)');g.addColorStop(.45,'rgba(36,85,58,.28)');g.addColorStop(1,'rgba(13,36,24,0)');cx.fillStyle=g;cx.fillRect(-R2,-R2,R2*2,R2*2);cx.restore()}
@@ -1662,29 +1657,28 @@ function fmStory(cv){const sec=cv.closest('.wst'),box=document.getElementById('w
     cx.fillStyle='#9fbeaa';for(let gx=-15;gx<=15;gx+=1.5)for(let gz=-9;gz<=17;gz+=1.5){const q=at(gx,0,gz);if(q[3]<.6||q[0]<-4||q[0]>W+4||q[1]<0||q[1]>H)continue;const f=cl(1.15-Math.hypot(gx-tx,gz-tz)/(span*.95),0,1);if(f<=0)continue;cx.globalAlpha=.34*f;const k=cl(q[2]*.018,.7,2.4);cx.fillRect(q[0]-k/2,q[1]-k/2,k,k)}
     cx.globalAlpha=1;
     /* the first Soldier's ring, lying on the ground. It fills, then steps aside for the squad */
-    const ra=1-win(u,.17,.215);if(ra>0){const fill=win(u,.015,.13)*72;for(let j=0;j<72;j++){const g=Math.floor(j/8),a=-Math.PI/2+(g+.08+.84*((j%8)+.5)/8)/9*6.2832,lit=j<fill;for(const rr of[1.12,1.3]){const q=at(M[me].x+Math.cos(a)*rr,0.02,M[me].z-Math.sin(a)*rr*-1),k=q[2]*(lit?.036:.024);cx.globalAlpha=ra;cx.fillStyle=lit?FMG:FMD;cx.beginPath();cx.ellipse(q[0],q[1],k,k*Math.max(.35,sp),0,0,7);cx.fill()}}cx.globalAlpha=1}
+    const ra=1-win(u,.17,.215);if(ra>0){const fill=12+win(u,.01,.13)*60,run=t*.55%1*72;for(let j=0;j<72;j++){const g=Math.floor(j/8),a=-Math.PI/2+(g+.08+.84*((j%8)+.5)/8)/9*6.2832,lit=j<fill;for(const rr of[1.12,1.3]){const q=at(M[me].x+Math.cos(a)*rr,0.02,M[me].z-Math.sin(a)*rr*-1),near=t?Math.max(0,1-((run-j+72)%72)/9):0,k=q[2]*((lit?.036:.026)+near*.016);cx.globalAlpha=ra;cx.fillStyle=lit||near>.25?FMG:FMD;cx.beginPath();cx.ellipse(q[0],q[1],k,k*Math.max(.35,sp),0,0,7);cx.fill()}}cx.globalAlpha=1}
     /* weeks go by at the end: more people turn gold */
     const wk=cl((u-.82)/.15,0,1)*(R.length-1),wi=Math.floor(wk),rep=wi>=R.length-1?R[R.length-1].rep:R[wi].rep+(R[wi+1].rep-R[wi].rep)*(wk-wi);
-    const L=[];for(const m of M){const k=m.a<0?1:win(u,m.a,m.a+.075);if(k<=0)continue;const z=m.z+(1-k)*4.5,q=at(m.x,0,z);if(q[3]<.5)continue;L.push([q[3],m,k,z,cl(rep-m.n,0,1)])}
+    const L=[];for(const m of M){const k=m.a<0?1:win(u,m.a,m.a+.085);if(k<=0)continue;const x=m.sx+(m.x-m.sx)*k,z=m.sz+(m.z-m.sz)*k,q=at(x,0,z);if(q[3]<.5)continue;L.push([q[3],m,Math.min(1,k*2.5),x,z,cl(rep-m.n,0,1)])}
     L.sort((a,b)=>b[0]-a[0]);
-    for(const [,m,k,z] of L){const q=at(m.x,0,z);cx.globalAlpha=.5*k*(1-top);cx.fillStyle='#000';cx.beginPath();cx.ellipse(q[0]+q[2]*.1,q[1],q[2]*.36,q[2]*.36*Math.max(.18,sp),0,0,7);cx.fill()}
-    for(const [,m,k,z,g] of L){const f=at(m.x,0,z),n=at(m.x,1.46,z),h=at(m.x,1.6,z),s=f[2],bw=s*.62*(1-.3*top),bh=f[1]-n[1],hr=s*.19*(1+Math.sin(g*Math.PI)*.35),rd=s*.34*(1+Math.sin(g*Math.PI)*.35);
-      /* from above only the helmet shows, and the helmet is the dot */
-      const tb=win(top,.25,.8),br=hr*1.02+(rd-hr*1.02)*win(top,.45,1);
-      for(const [B,K,Q,a] of g<1?[[BN,KN,HN,1],[BG,KG,HG,g]]:[[BG,KG,HG,1]]){if(!a)continue;cx.globalAlpha=k*a;if(bh>1&&top<1)cx.drawImage(B,n[0]-bw/2,n[1],bw,bh);
-        if(tb<1)cx.drawImage(K,h[0]-hr,h[1]-hr,hr*2,hr*2);if(tb>0){cx.globalAlpha=k*a*tb;cx.drawImage(Q,h[0]-br,h[1]-br,br*2,br*2)}}}
+    /* one alone is large and close to the ground; in formation everyone is the same size */
+    const solo=1-win(u,.165,.225),pul=t?1+Math.sin(t*2.4)*.06*solo:1,R0=.26+.2*solo+.08*top,dot=(m,g)=>(m.a<0?R0:.26+.08*top)*(1+Math.sin(g*Math.PI)*.35),put=(P,x,y,r)=>cx.drawImage(P,x-r,y-r,r*2,r*2);
+    for(const [,m,k,x,z,g] of L){const q=at(x,0,z),rr=q[2]*dot(m,g);if(top<1){cx.globalAlpha=k*(1-top)*(g?.5:.4);if(g){cx.save();cx.translate(q[0],q[1]);cx.scale(1,Math.max(.25,sp));put(GL,0,0,rr*2.3);cx.restore()}else{cx.fillStyle='#000';cx.beginPath();cx.ellipse(q[0],q[1],rr,rr*Math.max(.25,sp),0,0,7);cx.fill()}}}
+    for(const [,m,k,x,z,g] of L){const v=dot(m,g),h=at(x,(v+.16*solo*(m.a<0))*(1-top),z),r=h[2]*v*pul;if(g){cx.globalAlpha=k*g*(.8-.45*top);put(GL,h[0],h[1],r*(m.a<0?2.1+.5*solo:2.1))}if(g<1){cx.globalAlpha=k;put(HN,h[0],h[1],r)}if(g){cx.globalAlpha=k*g;put(HG,h[0],h[1],r)}}
     cx.globalAlpha=1;
     sec.querySelectorAll('.wsc').forEach(e=>{const t=e.dataset.in.split(',').map(Number),o=(t[1]>t[0]?win(u,t[0],t[1]):1)*(1-win(u,t[2],t[3])),y=(o<1?(u<t[1]?1:-1)*(1-o)*18:0);if(!sec.classList.contains('still')){e.style.opacity=o.toFixed(3);e.style.transform=`translateY(calc(${w?'-50%':'0px'} + ${y.toFixed(1)}px))`}else e.style.transform=w?'translateY(-50%)':''});
     const wn=Math.round(wk),tx2=R[wn].rep+'|'+(wn+1);if(tx2!==shown){shown=tx2;document.getElementById('wstN').textContent=R[wn].rep;document.getElementById('wstW').textContent='Week '+(wn+1)}}
   const prog=()=>cl(-sec.getBoundingClientRect().top/Math.max(1,sec.offsetHeight-H),0,1);
-  function tick(t){raf=0;if(!on||!cv.isConnected)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;cur+=(goal-cur)*(1-Math.exp(-dt*9));lean+=(leanT-lean)*(1-Math.exp(-dt*6));if(Math.abs(goal-cur)<.0004)cur=goal;if(Math.abs(leanT-lean)<.001)lean=leanT;draw(cur);if(cur!==goal||lean!==leanT)raf=requestAnimationFrame(tick)}
+  function tick(t){raf=0;if(!on||!cv.isConnected)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;cur+=(goal-cur)*(1-Math.exp(-dt*9));lean+=(leanT-lean)*(1-Math.exp(-dt*6));if(Math.abs(goal-cur)<.0004)cur=goal;if(Math.abs(leanT-lean)<.001)lean=leanT;draw(cur,t/1000);if(cur!==goal||lean!==leanT||cur<.2&&!document.hidden)raf=requestAnimationFrame(tick)}
+  document.addEventListener('visibilitychange',()=>wake());
   const wake=()=>{if(!raf&&on){last=performance.now();raf=requestAnimationFrame(tick)}};
   if(RM()||LV.calm){sec.classList.add('still');size();draw(1);cv.fmR=()=>{size();draw(1)};return}
-  cv.fmR=()=>{if(on){size();goal=prog();draw(cur)}};
+  cv.fmR=()=>{if(on){size();goal=prog();draw(cur);wake()}};
   box.addEventListener('scroll',()=>{if(on){goal=prog();wake()}},{passive:true});
   if(matchMedia('(hover:hover)').matches)sec.addEventListener('pointermove',e=>{leanT=(e.clientX/W-.5)*.24;wake()});
   /* nothing is kept or drawn while the story is off screen */
-  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===on)return;on=v;if(v){size();goal=cur=prog();draw(cur)}else{cancelAnimationFrame(raf);raf=0;cv.width=cv.height=1}},{root:box}).observe(sec)}
+  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===on)return;on=v;if(v){size();goal=cur=prog();draw(cur);wake()}else{cancelAnimationFrame(raf);raf=0;cv.width=cv.height=1}},{root:box}).observe(sec)}
 const FMT={ring:c=>fmRing(c,true),unit:fmUnit,play:fmPlay,field:fmField,five:fmFive,logo:fmLogo,timer:fmTimer,breath:fmBreath,aft:fmAft,ribbon:fmRibbon,mini:fmMini,story:fmStory};
 function fmScan(){document.querySelectorAll('canvas[data-fm]').forEach(c=>{if(c.dataset.on||!FMT[c.dataset.fm]||!c.clientWidth)return;c.dataset.on='1';try{FMT[c.dataset.fm](c)}catch(e){errReport('formation: '+e.message)}})}
 (function(){let q=0;const go=()=>{q=0;fmScan();gyGo()};q=requestAnimationFrame(go);try{new MutationObserver(()=>{if(!q)q=requestAnimationFrame(go)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','class']})}catch(e){}
