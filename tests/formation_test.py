@@ -39,6 +39,10 @@ with sync_playwright() as p:
         check('flipping to Water keeps the spin and empties the wheel', E(LIT) == 0 and E("gySt('today').intro===1&&gySt('today').a1>1") and 'water' in pg.inner_text('.reactor'))
         E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true)"); pg.wait_for_timeout(200)
         a = E("[gySt('today').a1,document.querySelector('.reactor canvas').gy.q===gySt('today')]"); E("render()"); pg.wait_for_timeout(200); c = E("gySt('today').a1"); check(f'a redraw does not restart it {a} {c}', a[1] and 0 < abs(c - a[0]) < 3)
+        frozen = 0
+        for k in range(12):
+            E("render()"); pg.wait_for_timeout(37 + k * 9); a = E("gySt('today').a1"); pg.wait_for_timeout(120); frozen += E("gySt('today').a1") == a
+        check(f'twelve redraws in a row never freeze it ({frozen})', frozen == 0)
         endless = {}
         for t in TABS:
             E(f"FX.view=true;S.tab='{t}';render()"); pg.wait_for_timeout(700)

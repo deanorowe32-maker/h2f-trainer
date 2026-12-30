@@ -1535,7 +1535,7 @@ function fmMake(cv,key){if(cv.fm)return cv.fm;const cx=cv.getContext('2d');let W
 const GYS={},gyL=new Set();let gyQ=0,gyT=0,gyWake=0;
 function gySt(k){return GYS[k]||(GYS[k]={a1:0,a2:0,tm:0,boost:4,lock:0,pulse:9,intro:0,f:[],hold:-1,force:null})}
 function gyKick(k,b){const q=gySt(k);q.boost=Math.sign(b||1)*Math.max(Math.abs(q.boost),Math.abs(b));gyWakeUp()}
-function gyGo(){if(!gyQ&&!document.hidden&&gyL.size)gyQ=requestAnimationFrame(gyTick)}
+function gyGo(){if(!gyQ&&!document.hidden&&gyL.size){gyL.live=1;gyQ=requestAnimationFrame(gyTick)}}
 function gyWakeUp(){gyWake=performance.now();gyGo()}
 const gyC=v=>Math.max(0,Math.min(1,v)),gyE=k=>1-Math.pow(1-gyC(k),3);
 function gyRing(cx,k,R,ax,ay,ph,c,w,gaps,al){const n=60,A=Math.cos(ax),B=Math.sin(ax),Ca=Math.cos(ay),Sa=Math.sin(ay);let pr=null;
@@ -1561,7 +1561,7 @@ function gyStep(g,d,rest){const{q,o}=g;q.tm+=d;q.intro=Math.min(1,q.intro+d*1.15
   return mv||Math.abs(q.boost)>.35||q.intro<1||q.pulse<1||q.lock>.02&&q.lock<1}
 function gyTick(t){gyQ=0;const dt=Math.min(.05,(t-gyT)/1000||.016),top=[...document.querySelectorAll('.sheet:not([hidden])')].pop(),quiet=t-gyWake>40000;let live=0,busy=0;
   if(gyL.busy||t-gyT>30){gyT=t;gyL.forEach(g=>{if(!g.cv.isConnected){gyL.delete(g);return}if(!g.on||top&&!top.contains(g.cv)&&!g.o.top)return;const rest=quiet&&!g.o.keep,m=gyStep(g,dt,rest);gyDraw(g);if(rest&&q1(g)&&!m)return;live=1;if(m)busy=1});gyL.busy=busy;gyL.live=live}
-  if(gyL.live)gyGo()}
+  if(gyL.live&&!document.hidden)gyQ=requestAnimationFrame(gyTick)}
 const q1=g=>g.q.lock===1;
 function gyMake(cv,key,o){if(cv.gy)return cv.gy;const g=cv.gy={cv,cx:cv.getContext('2d'),o:o||{},q:gySt(key),W:0,D:1,on:true};
   g.size=()=>{g.W=cv.clientWidth;g.D=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(g.W*g.D)};g.size();
