@@ -1529,7 +1529,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c67',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c68',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -2559,7 +2559,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a=rowed]
 document.addEventListener('input',ev=>{const o=ev.target.closest&&ev.target.closest('.item.tr1');if(!o)return;const b=o.querySelector('.rxb'),it=S.plan[S.day][+b.dataset.i];setTimeout(()=>{if(it&&b.isConnected)b.innerHTML=rxbTxt(it)},0)});
 function itemRow(kind,it,i,code){const e=EX[it.id];if(!e)return '';if(kind==='train'&&it.pct){const w=pctW(it.id,+it.pct);if(w!==null)it.w=String(w)}const hw=true,tr=kind==='train';return `<div class="item${hw?' hasw':''}${tr?' tr1'+(trRow===it?' op':''):''}"><button class="nm" data-a="info" data-v="${e.id}"${kind==='train'?` data-i="${i}"`:''}>${code?`<span class="code">${code}</span>`:''}${esc(e.name)}<small>${kind==='pt'&&it.a&&aLab(it.a)?'For '+aLab(it.a)+' · ':''}${CATS[e.cat]} · ${esc(e.eq)}${e.custom?' · Yours':''}</small></button>${tr?`<button type="button" class="rxb" data-a="rowed" data-i="${i}" aria-expanded="${trRow===it}" aria-label="Edit ${esc(e.name)}">${rxbTxt(it)}</button>`:''}<input class="rx" data-f="rx" data-k="${kind}" data-i="${i}" value="${esc(it.rx)}" aria-label="Sets and reps for ${esc(e.name)}">${hw?`<label class="wtbox"><input data-f="iw" data-k="${kind}" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="Weight" value="${esc(it.w||'')}" aria-label="Weight in ${au()} for ${esc(e.name)}"><span>${au()}</span></label>`:''}${kind==='train'?`<label class="wtbox pctbox"><input data-f="ipct" data-i="${i}" type="text" inputmode="decimal" autocomplete="off" placeholder="% max" value="${esc(it.pct||'')}" aria-label="Percent of 1-rep max for ${esc(e.name)}"></label>`:''}<button class="x" data-a="rm" data-k="${kind}" data-v="${i}" aria-label="Remove ${esc(e.name)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${kind==='train'?`<div class="pcthint" id="pch${i}"${it.pct?'':' hidden'}>${pctHint(it)}</div>${it.pct?'':lastWHtml(it,i)}`:''}</div>`}
 function dayStHtml(i){const c=dayStCfg(i),run=ST.started&&!ST.done&&ST.ctx===i;
-  return `<div class="sec"><div class="sechead"><h3>Stations</h3><button class="btn ghost small" data-a="stopen" data-d="${i}">Edit</button></div>
+  return `<div class="sec"><div class="sechead"><h3>Stations</h3>${run?'':`<button class="btn ghost small" data-a="stopen" data-d="${i}">Edit</button>`}</div>
   <p class="tag">${plN(c.st.length,'station')}, ${c.mins} minutes each, ${c.st.length*c.mins} minutes total.</p>${stFlow(c)}
   <div class="stgrid">${c.st.map((arr,s)=>`<div class="stcard"><span class="stnum">${s+1}</span>${arr.filter(id=>EX[id]).map(id=>`<div class="item"><button class="nm" data-a="info" data-v="${id}">${esc(EX[id].name)}<small>${esc(CATS[EX[id].cat])} · ${esc(EX[id].eq)}</small></button></div>`).join('')||'<div class="empty">No exercises yet. Tap Edit to add some.</div>'}</div>`).join('')}</div>
   <div class="row"><button class="btn" data-a="stopen" data-d="${i}">${run?'Open stations timer':'Start stations'}</button><button class="btn ghost" data-a="fmtre">Rebuild from main workout</button></div></div>`}
@@ -5872,7 +5872,7 @@ function stBody(){
   <div class="stbar"><i id="stBar" style="width:${Math.min(100,stEl()/(stSecs()*c.st.length)*100).toFixed(1)}%"></i></div>
   ${ST.done?'<div class="note">All stations are finished. Nice work.</div>':`<section class="stcard stnow"><span class="stnum" aria-hidden="true">${s+1}</span><h3>Do these at this station</h3>${arr.length?arr.map(id=>`<div class="item"><button class="nm" data-a="info" data-v="${id}">${nm(id)}<small>${eqTxt(id)} · ${esc(rxOf(id)||'')}</small></button></div>`).join(''):'<div class="empty">No exercises chosen for this station.</div>'}</section>
   ${nx?`<div class="tag" style="margin-top:8px">Next, Station ${s+2}: ${nx.filter(id=>EX[id]).map(id=>nm(id)).join(', ')||'no exercises chosen'}</div>`:'<div class="tag" style="margin-top:8px">This is the last station.</div>'}`}
-  <div class="row pgrow">${ST.done?'':`<button class="btn" data-a="stgo">${ST.on?'Pause':'Resume'}</button><button class="btn ghost" data-a="stskip">${s<c.st.length-1?'Skip to next station':'Finish now'}</button>`}<button class="btn ghost" data-a="streset">${stArm?'Tap again to reset':'Reset'}</button><button class="btn ghost" data-a="stclose">Close</button></div>`}
+  <div class="row pgrow">${ST.done?'':`<button class="btn" data-a="stgo">${ST.on?'Pause':'Resume'}</button><button class="btn ghost" data-a="stskip">${s<c.st.length-1?'Skip to next station':'Finish now'}</button>`}<button class="btn ghost" data-a="streset">${ST.done?(typeof stDay==='string'?'Back to stations':'Edit stations'):stArm?'Tap again to stop':typeof stDay==='string'?'Stop':'Stop and edit'}</button><button class="btn ghost" data-a="stclose">Close</button></div>`}
 function stTick(){
   if(!ST.on)return;
   const N=stN(),el=stEl(),ss=stSecs(),tot=ss*N;
@@ -5886,10 +5886,11 @@ function stShuffle(){
   const pool=Object.values(EX).filter(e=>['barbell','dumbbell','kettlebell','landmine','plyo','unilateral','bodyweight','conditioning','power'].includes(e.cat)&&!HARD.includes(e.id)).map(e=>e.id);
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   const n=stN();stCfg().st=Array.from({length:n},(_,s)=>pool.slice(s*3,s*3+3))}
+function stReset(){ST.on=false;ST.started=false;ST.done=false;ST.acc=0;ST.idx=0;stArm=false;lockScreen(false)}
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,sh=document.getElementById('stSheet');
-  if(a==='stopen'){const want=b.dataset.p?'p'+b.dataset.p:b.dataset.d!==undefined&&b.dataset.d!==''?+b.dataset.d:null;stDay=(ST.started&&!ST.done&&ST.ctx!==undefined)?ST.ctx:want;stCfg();stBody();sh.hidden=false;stBtn()}
+  if(a==='stopen'){if(ST.started&&ST.done)stReset();const want=b.dataset.p?'p'+b.dataset.p:b.dataset.d!==undefined&&b.dataset.d!==''?+b.dataset.d:null;stDay=(ST.started&&!ST.done&&ST.ctx!==undefined)?ST.ctx:want;stCfg();stBody();sh.hidden=false;stBtn()}
   else if(a==='stclose'){sh.hidden=true;if(stDay!==null&&S.tab==='train')render()}
   else if(a==='stpick'){stCtx={s:+b.dataset.s,i:+b.dataset.i};pickKind='station';pickQ='';pickC='';
     document.getElementById('pickBody').innerHTML=`<h2>Station ${stCtx.s+1}: choose an exercise</h2><input type="search" id="pickQ" data-f="pickq" placeholder="Search exercises" aria-label="Search exercises"><div class="chips cats" id="pickChips" role="group" aria-label="Filter by category">${chipsHtml('','pickcat')}</div><div id="pickList">${pickList()}</div><div class="row"><button class="btn ghost" data-a="closepick">Cancel</button></div>`;
@@ -5906,7 +5907,7 @@ document.addEventListener('click',ev=>{
   else if(a==='stskip'){const ss=stSecs();
     if(ST.idx<stN()-1){ST.idx++;ST.acc=ST.idx*ss*1000;ST.start=Date.now();beep();stBody()}
     else{ST.on=false;ST.done=true;ST.acc=ss*stN()*1000;lockScreen(false);stBody();stBtn()}}
-  else if(a==='streset'){if(stArm){ST.on=false;ST.started=false;ST.done=false;ST.acc=0;ST.idx=0;stArm=false;lockScreen(false);stBody();stBtn()}else{stArm=true;stBody()}}
+  else if(a==='streset'){if(stArm||ST.done){stReset();stBody();stBtn();sh.querySelector('.panel').scrollTop=0}else{stArm=true;stBody()}}
 });
 /* circuit runner: a snapshot of phases taken at start; timed phases auto-advance, reps phases wait for Next */
 function ciEl(){return CI.acc+(CI.on?Date.now()-CI.start:0)}
