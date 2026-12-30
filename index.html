@@ -1360,10 +1360,10 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 }
 .wpage{max-width:1160px;padding-top:0}
 .whead{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:16px}.wname{display:flex;align-items:center;gap:10px;font:700 17px/1 var(--body);letter-spacing:-.02em}.wname b,.whead .btn{white-space:nowrap}.wname b{font-weight:700}.whead nav{display:none}.whead .btn{margin:0;min-height:44px;border-radius:999px;padding:0 18px}
-.whead nav button{all:unset;cursor:pointer;min-height:44px;display:inline-grid;place-items:center;padding:0 16px;font:500 15px/1 var(--body);color:#c3d2c8;transition:color .2s}.whead nav button:hover{color:#fff}.whead nav button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:10px}
+.whead nav button{all:unset;cursor:pointer;touch-action:manipulation;min-height:44px;display:inline-grid;place-items:center;padding:0 16px;font:500 15px/1 var(--body);color:#c3d2c8;transition:color .2s}.whead nav button:hover{color:#fff}.whead nav button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:10px}
 .whero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-height:100vh;min-height:100svh;margin:0 calc(50% - 50vw);padding:88px 20px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;overflow:hidden}
 .whero>canvas{position:absolute;inset:0;width:100%;height:100%}.whero>:not(canvas){position:relative}#welcome .whero .gcore{width:auto;height:auto;margin:0 0 auto;padding-top:clamp(12px,7svh,84px);transform:none}#welcome .whero .gatelogo{width:auto;height:clamp(96px,17svh,164px)}
-.wh1{margin:0;font:800 clamp(33px,min(10.4vw,13vh),84px)/1 var(--body);letter-spacing:-.045em;color:#f4f3ec}.wh1 span{display:block}.wh1 span+span{color:var(--gold)}
+.wh1{margin:0;font:800 clamp(28px,min(10.2vw,13vh),84px)/1 var(--body);letter-spacing:-.045em;color:#f4f3ec}.wh1 span{display:block}.wh1 span+span{color:var(--gold)}
 .whero .wlead{margin:16px auto 0;max-width:34em;text-wrap:balance}.whero .wcta{margin-top:22px}@media (max-width:859px){.whero .wcta .btn{padding:0 17px;font-size:14px}}
 .wfacts{list-style:none;display:grid;gap:6px;margin:26px 0 0;padding:0;font:400 14px/1.4 var(--body);color:#a9bdb0}.wfacts b{color:#f4f3ec;font-weight:700}
 .wpage .wsec h2,#welcome .wfirst h2.glab{font:800 clamp(34px,9vw,42px)/1.04 var(--body);letter-spacing:-.04em}.wsec{padding-top:88px;scroll-margin-top:0}
@@ -1376,6 +1376,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
  .wshots{margin-top:44px}.wshots figure{width:250px}.wpriv{display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:start}.wpriv .wtick{margin-top:0}
  #welcome .wfirst .gpanel #welOpts{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}#welcome .wfirst .wopt{min-height:150px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:22px}#welcome .wfirst .wopt b{font-size:20px}#welcome .wfirst .wopt small{font-size:15px}}
 @media (min-width:860px) and (max-width:1180px){.whead{left:28px;right:28px}.wfive,.wpriv{grid-template-columns:300px 1fr;gap:44px}#welRing{width:290px}.wshots{overflow-x:auto}}
+@media (max-width:359px){.whead .btn{display:none}}
 @media (max-height:700px){#welcome .whero .gatelogo{height:84px}.wfacts li:nth-child(2){display:none}}
 /* ---- Formation: every dot is a Soldier, and they fall in to form what the screen needs to show ---- */
 canvas[data-fm]{display:block;pointer-events:none}
