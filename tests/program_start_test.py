@@ -20,7 +20,7 @@ with sync_playwright() as p:
     q.evaluate("S.sleep.log[today()]=7;save()"); q.wait_for_timeout(1000); a1 = q.evaluate("S.savedAt"); print('   ribbons earned by that log:', q.evaluate("Object.keys(S.rb.aw).join()")); q.reload(); q.wait_for_timeout(1200); q.reload(); q.wait_for_timeout(600); check('logging does, and reopening leaves that time alone', a1 > 0 and q.evaluate("S.savedAt") == a1 and q.evaluate("S.sleep.log[today()]") == 7)
     # build: start, week 1, copy, use. Wednesday 30 Dec 2026
     pg = new(at="2026-12-30T09:00:00"); E = pg.evaluate; own = E("JSON.stringify(S.plan)")
-    E("S.tab='train';render()"); pg.click('.launch [data-a=propen]'); pg.click('.prpick [data-a=prnew]'); pg.wait_for_timeout(200)
+    E("S.tab='train';render();prOpen()"); pg.click('.prpick [data-a=prnew]'); pg.wait_for_timeout(200)
     check('building asks for a start; midweek suggests next Monday', E("S.prog.s") == '2027-01-04' and 'Week 1 starts Mon, Jan 4' in pg.inner_text('#prSum') and 'Week 8 ends Fri, Feb 26' in pg.inner_text('#prSum'))
     pg.fill('#prBody [data-k=n]', 'Spring PT'); pg.click('[data-a=prstart][data-v="2026-12-28"]'); pg.wait_for_timeout(150)
     check('this week can be picked, name kept', E("S.prog.s") == '2026-12-28' and pg.input_value('#prBody [data-k=n]') == 'Spring PT' and 'This week is Week 1' in pg.inner_text('#prSum'))

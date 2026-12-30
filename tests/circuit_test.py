@@ -16,18 +16,19 @@ with sync_playwright() as p:
         # pick a weekday that is upper; make it today's weekday when it's a weekday
         wd = E("(new Date().getDay()+6)%7")
         d = wd if wd < 5 else 0
-        E(f"S.week=0;S.day={d};S.types[{d}]='upper';S.plan[{d}]=genDay('upper');S.tab='train';trEdit=true;render()"); pg.wait_for_timeout(200)
-        check('circuit chip shown', pg.locator('#view [data-a=fmt][data-v=c]').count() == 1)
-        E("document.querySelector('#view [data-a=fmt][data-v=c]').click()"); pg.wait_for_timeout(200)
+        E(f"S.week=0;S.day={d};S.types[{d}]='upper';S.plan[{d}]=genDay('upper');S.tab='train';render();plShow({{m:'day'}})"); pg.wait_for_timeout(200)
+        check('circuit chip shown', pg.locator('#plBody [data-a=fmt][data-v=c]').count() == 1)
+        E("document.querySelector('#plBody [data-a=fmt][data-v=c]').click()"); pg.wait_for_timeout(200)
         check('fmt is c', E(f"S.fmt[{d}]") == 'c')
         check('defaults', E(f"JSON.stringify([S.dcir[{d}].mode,S.dcir[{d}].work,S.dcir[{d}].rest,S.dcir[{d}].rounds,S.dcir[{d}].rrest])") == '["t",40,20,3,90]')
-        check('summary says circuit', ', circuit' in pg.locator('#view .editday > summary').inner_text())
-        check('circuit card', pg.locator('#view .cicard').count() == 1 and pg.locator('#view .cicard [data-a=ciopen]').count() == 1)
-        check('main list still editable', pg.locator('#view [data-a=add][data-sec=M]').count() == 1)
+        E("plHide()"); check('day card says circuit', 'Circuit, ' in pg.locator('#view .dayc').inner_text())
+        check('circuit card', pg.locator('#view .cicard').count() == 1 and pg.locator('#view .dayc [data-a=ciopen]').count() == 1)
+        check('one list: the main exercises are the circuit', pg.locator('#view [data-a=add][data-sec=M]').count() == 0 and pg.locator('#view .cicard .item').count() == E(f"ciIds(S,{d}).length"))
         # clamping
         check('clean clamps', E("JSON.stringify(ciClean({mode:'x',work:5,rest:999,rounds:0,rrest:-1,reps:{bsq:'500',zz:3}}))") == '{"mode":"t","work":40,"rest":20,"rounds":3,"rrest":90,"reps":{"zz":3}}')
-        # edit settings via inputs
-        pg.fill('#view [data-f=ci][data-k=rounds]', '2'); pg.fill('#view [data-f=ci][data-k=rest]', '0'); pg.wait_for_timeout(100)
+        # edit settings on the circuit page
+        E("document.querySelector('#view .cicard [data-a=cibuild]').click()"); pg.wait_for_timeout(200); check('the page says which day', E(f"dayName(prDate(0,{d}))") in pg.inner_text('#ciBody .forday'))
+        pg.fill('#ciBody [data-f=ci][data-k=rounds]', '2'); pg.fill('#ciBody [data-f=ci][data-k=rest]', '0'); pg.wait_for_timeout(100)
         check('input saved', E(f"S.dcir[{d}].rounds") == 2 and E(f"S.dcir[{d}].rest") == 0)
         # timed phases
         n = E(f"ciIds({{plan:S.plan}},{d}).length")
@@ -37,7 +38,7 @@ with sync_playwright() as p:
         ph = E(f"ciPhases(S.dcir[{d}],ciIds({{plan:S.plan}},{d})).map(x=>x.k).join('')")
         check('timed sequence with rest', ph == ('wr' * (n - 1) + 'w') + 'R' + ('wr' * (n - 1) + 'w'))
         # run timed
-        E("render()"); pg.wait_for_timeout(100)
+        E("document.getElementById('ciSheet').hidden=true;render()"); pg.wait_for_timeout(100)
         E("document.querySelector('#view [data-a=ciopen]').click()"); pg.wait_for_timeout(200)
         check('sheet open', not E("document.getElementById('ciSheet').hidden"))
         check('shows work', 'Work' in pg.locator('#ciBody').text_content() and pg.locator('#ciClock').count() == 1)
@@ -54,11 +55,12 @@ with sync_playwright() as p:
             E("document.querySelector('#ciBody [data-a=tddone]').click()"); pg.wait_for_timeout(200)
             check('marked done as circuit', E("S.hist[0]&&S.hist[0].type").endswith('circuit') and E("document.getElementById('ciSheet').hidden"))
         # reps mode
-        E(f"S.dcir[{d}].mode='r';S.dcir[{d}].rounds=1;render()"); pg.wait_for_timeout(100)
-        check('reps inputs', pg.locator('#view [data-f=cirep]').count() == n)
+        E(f"S.dcir[{d}].mode='r';S.dcir[{d}].rounds=1;render();document.querySelector('#view .cicard [data-a=cibuild]').click()"); pg.wait_for_timeout(200)
+        check('reps inputs', pg.locator('#ciBody [data-f=cirep]').count() == n)
         first = E(f"ciIds({{plan:S.plan}},{d})[0]")
-        pg.fill(f'#view [data-f=cirep][data-v="{first}"]', '12'); pg.wait_for_timeout(100)
+        pg.fill(f'#ciBody [data-f=cirep][data-v="{first}"]', '12'); pg.wait_for_timeout(100)
         check('rep saved', E(f"S.dcir[{d}].reps['{first}']") == 12)
+        E("document.getElementById('ciSheet').hidden=true;render()"); check('list shows the reps', '12 reps' in pg.inner_text('#view .cicard'))
         check('reps phases manual', E(f"ciPhases(S.dcir[{d}],ciIds({{plan:S.plan}},{d})).every(x=>x.k!=='w'||x.s===null)"))
         E("document.querySelector('#view [data-a=ciopen]').click()"); pg.wait_for_timeout(200)
         check('reps target shown', '12 reps' in pg.locator('#ciBody').text_content() and pg.locator('#ciBody [data-a=cinext]').count() == 1)
@@ -83,14 +85,14 @@ with sync_playwright() as p:
             check('today circuit text', f'Circuit: {n} exercises × 1 round' in t and pg.locator('#view [data-a=ciopen]').count() >= 1)
         # week list
         E("S.tab='train';render()"); pg.wait_for_timeout(100)
-        check('week list Ci', '<i>Ci</i>' in E("document.getElementById('view').innerHTML"))
+        check('calendar marks the circuit', 'circuit' in pg.locator('#view .cald[aria-pressed=true]').get_attribute('aria-label'))
         # print
         check('print weekly', 'Circuit' in E("prHtml('train',false)") and 'Circuit' in E("prHtml('mo',false)"))
         # PT share round trip
         c = E("JSON.stringify(ptClean(ptMake()))")
         check('pt share keeps circuit', E(f"(()=>{{const c={c};return c.fmt[{d}]==='c'&&c.dcir[{d}].mode==='r'&&c.dcir[{d}].reps['{first}']===12}})()"))
         check('pt summary circuit', 'circuit' in E(f"ptSummary({c})[{d}]"))
-        check('pt rejects circuit on non-lift day', E("(()=>{const o=ptMake();o.types[1]='aerobic';o.fmt[1]='c';return ptClean(o).fmt[1]})()") == 'n')
+        check('pt share keeps a circuit on any day', E("(()=>{const o=ptMake();o.types[1]='aerobic';o.fmt[1]='c';return ptClean(o).fmt[1]})()") == 'c')
         # backup round trip
         r = E(f"(()=>{{const c=cleanBackup(makeBackup());return c.fmt[{d}]==='c'&&c.dcir[{d}].reps['{first}']===12&&c.dcir[{d}].mode==='r'}})()")
         check('backup keeps circuit', r)
@@ -102,9 +104,9 @@ with sync_playwright() as p:
         check('week switch keeps', E(f"S.fmt[{d}]") == 'c' and E(f"S.dcir[{d}].mode") == 'r')
         # standalone Circuit in the Train tools menu, between Stations and Print week plan
         E("S.tab='train';render()"); pg.wait_for_timeout(100)
-        order = E("[...document.querySelectorAll('#view .launch button,#view .wktools button')].map(b=>b.dataset.a).join(',')")
-        check('launch tiles, then this week', order == 'cibuild,stopen,propen,remopen,genweek,shhub,print')
-        E("document.querySelector('#view [data-a=cibuild]').click()"); pg.wait_for_timeout(150)
+        order = E("[...document.querySelectorAll('#view .wktools button')].map(b=>b.dataset.a).join(',')")
+        check('week tools', order == 'genweek,shhub,print')
+        E("plShow({m:'pick',k:'c'});document.querySelector('#plBody [data-a=plnow]').click()"); pg.wait_for_timeout(150)
         check('builder opens', not E("document.getElementById('ciSheet').hidden") and 'Add exercise' in pg.locator('#ciBody').text_content())
         check('start hidden when empty', pg.locator('#ciBody [data-a=ciopen]').count() == 0)
         E("document.querySelector('#ciBody [data-a=ciadd]').click()"); pg.wait_for_timeout(150)
@@ -122,7 +124,7 @@ with sync_playwright() as p:
         check('rounds set', E("S.circuit.rounds") == 1)
         E("document.querySelector('#ciBody [data-a=ciopen]').click()"); pg.wait_for_timeout(150)
         check('runs quick circuit', E("CI.started&&CI.n===5&&CI.ctx===null"))
-        check('the tile says it is running', 'Running' in pg.locator('#ciOpenBtn').text_content())
+        check('Train says it is running', 'Circuit running' in pg.locator('#trLines').text_content())
         for _ in range(8):
             if E("CI.done"): break
             E("document.querySelector('#ciBody [data-a=cinext]').click()"); pg.wait_for_timeout(30)

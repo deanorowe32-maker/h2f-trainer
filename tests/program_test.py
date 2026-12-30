@@ -49,9 +49,8 @@ with sync_playwright() as p:
         check('T1 reopen boots', E("BOOTED") == True and E("S.prog&&S.prog.n") == 'RTP')
         # ---------- Task 2: sheet + My group ----------
         E("S.prog=null;S.grp={g:'',w0:{}};S.tab='train';render()"); A.wait_for_timeout(150)
-        order = E("[...document.querySelectorAll('#view .launch button,#view .wktools button')].map(b=>b.dataset.a).join(',')")
-        check('T2 launch tiles include the program', 'propen' in order)
-        E("document.querySelector('#view [data-a=propen]').click()"); A.wait_for_timeout(150)
+        E("plShow({m:'what'})"); check('T2 Add lists the program', '8-week program' in A.locator('#plBody').text_content())
+        E("document.querySelector('#plBody [data-v=p]').click()"); A.wait_for_timeout(150)
         t = A.locator('#prBody').text_content()
         check('T2 empty state', not E("document.getElementById('pgSheet').hidden") and 'Paste a program from your leader' in t and 'Build a program' in t)
         E("S.prog=prBlank('RTP Weeks 1-8',mkey(0));S.prog.w[0].d[1].r.push({p:'M',id:'bench',rx:'3 x 12-15',rs:'60s',rpe:8,pct:50});S.prog.w[3].dl=true;prWk=0;prBody()"); A.wait_for_timeout(100)
@@ -117,7 +116,7 @@ with sync_playwright() as p:
         code = E("prCode()")
         check('T4 code tag', code.startswith('H2FPROG1:') and 'Sandbag Toss' in code)
         E("prOpen();document.querySelector('#prBody [data-a=prpush]').click()"); A.wait_for_timeout(100)
-        check('T4 push panel', 'H2FPROG1:' in A.input_value('#prOut') and 'Integrator program, Paste a program' in A.input_value('#prOut'))
+        check('T4 push panel', 'H2FPROG1:' in A.input_value('#prOut') and '8-week program, Paste a program' in A.input_value('#prOut'))
         Bp = phone(); F = Bp.evaluate
         F("S.prog=null;save()")
         plan_before = F("JSON.stringify([S.plan,S.types])")
@@ -150,16 +149,16 @@ with sync_playwright() as p:
         G(f"S.week=0;S.day={d};S.types[{d}]='upper';S.plan[{d}]=genDay('upper');S.fmt=['n','n','n','n','n'];save()")
         own = G(f"JSON.stringify(S.plan[{d}])")
         r = G("(()=>{const P=prBlank('RTP',mkey(0));P.w.forEach(w=>w.d.forEach(x=>x.r.push({p:'M',id:'bench',rx:'3 x 12-15',rs:'60s',rpe:8,pct:50,g:{A:'185–150 lb'}})));P.w[0].dl=false;S.prog=null;prApply(P,[]);return 1})()")
-        G("S.tab='train';trEdit=true;render()"); C.wait_for_timeout(150)
+        G("S.tab='train';render();plShow({m:'day'})"); C.wait_for_timeout(150)
         v = C.locator('#view').text_content()
         check('T5 train shows program', 'Program · Week 1 of 8' in v and 'Bench Press' in v and G(f"JSON.stringify(S.plan[{d}])") == own)
-        check('T5 program chip pressed', C.locator('#view [data-a=fmt][data-v=p][aria-pressed=true]').count() == 1)
-        G("document.querySelector('#view [data-a=fmt][data-v=n]').click()"); C.wait_for_timeout(100)
+        check('T5 program chip pressed', C.locator('#plBody [data-a=fmt][data-v=p][aria-pressed=true]').count() == 1)
+        G("document.querySelector('#plBody [data-a=fmt][data-v=n]').click()"); C.wait_for_timeout(100)
         check('T5 normal brings own back', 'Program · Week' not in C.locator('#view').text_content() and C.locator('#view [data-a=add][data-sec=M]').count() == 1)
-        G("document.querySelector('#view [data-a=fmt][data-v=p]').click()"); C.wait_for_timeout(100)
+        G("document.querySelector('#plBody [data-a=fmt][data-v=p]').click()"); C.wait_for_timeout(100)
         check('T5 program again', 'Program · Week 1 of 8' in C.locator('#view').text_content())
-        check('T5 summary says program', ', program' in C.locator('#view .editday > summary').inner_text())
-        check('T5 week list Pr', '<i>Pr</i>' in G("document.getElementById('view').innerHTML"))
+        G("plHide()"); check('T5 day card says program', 'Program, week 1 of 8' in C.locator('#view .dayc').inner_text())
+        check('T5 calendar shows the program week', C.locator('#view .calr.pg').count() == 4 and C.locator('#view .calw').nth(1).text_content() == 'W1')
         check('T5 print weekly', 'Bench Press' in G("prHtml('train',false)") and 'Program' in G("prHtml('train',false)"))
         check('T5 print month', 'Program:' in G("prHtml('mo',false)"))
         check('T5 print block', 'Week 8' in G("prHtml('pr',false)") and '185–150 lb' in G("prHtml('pr',false)"))
@@ -174,9 +173,9 @@ with sync_playwright() as p:
         G("save()"); C.reload(); C.wait_for_timeout(900)
         check('T5 reload keeps p', 'p' in G("S.fmt"))
         # Review Focus 2: block starts next week
-        G("S.prog.s=mkey(1);S.tab='train';trEdit=true;render()"); C.wait_for_timeout(150)
+        G("S.prog.s=mkey(1);S.tab='train';render();plShow({m:'day'})"); C.wait_for_timeout(150)
         v = C.locator('#view').text_content()
-        check('T5 outside block: no chip', C.locator('#view [data-a=fmt][data-v=p]').count() == 0)
+        check('T5 outside block: no chip', C.locator('#plBody [data-a=fmt][data-v=p]').count() == 0)
         check('T5 outside block: own exercises', 'Program · Week' not in v and C.locator('#view [data-a=add][data-sec=M]').count() == 1)
         if wd < 5:
             G("S.tab='today';render()"); C.wait_for_timeout(100)
@@ -222,10 +221,8 @@ with sync_playwright() as p:
         # ---------- Quick buttons under Main workout ----------
         Q = phone(); R = Q.evaluate
         R("S.week=0;S.day=0;S.types[0]='upper';S.plan[0]=genDay('upper');S.fmt=['n','n','n','n','n'];S.tab='train';render()"); Q.wait_for_timeout(150)
-        qa = R("[...document.querySelectorAll('#view .mainquick [data-a]')].map(b=>b.dataset.a).join()")
-        check('Q quick buttons', qa == 'cibuild,stopen,propen,remopen')
-        for a, sid in [('stopen', 'stSheet'), ('cibuild', 'ciSheet'), ('propen', 'pgSheet')]:
-            R(f"document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);document.querySelector('#view .mainquick [data-a={a}]').click()"); Q.wait_for_timeout(150)
+        for a, sid in [('s', 'stSheet'), ('c', 'ciSheet'), ('p', 'pgSheet')]:
+            R(f"document.querySelectorAll('.sheet').forEach(x=>x.hidden=true);plShow({{m:'what'}});document.querySelector('#plBody [data-v={a}]').click();document.querySelector('#plBody [data-a=plnow]')?.click()"); Q.wait_for_timeout(150)
             check('Q opens ' + a, R(f"!document.getElementById('{sid}').hidden"))
         Q.close()
         # ---------- Leader-set group tests ----------
@@ -260,7 +257,7 @@ with sync_playwright() as p:
         T.close()
         # ---------- Building a program never hides your own workout ----------
         V = phone(); W2 = V.evaluate
-        W2("S.tab='train';S.prog=null;render();document.querySelector('#view [data-a=propen]').click()"); V.wait_for_timeout(100)
+        W2("S.tab='train';S.prog=null;render();prOpen()"); V.wait_for_timeout(100)
         W2("document.querySelector('#prBody [data-a=prnew]').click();document.querySelector('#prBody [data-a=prstartok]').click();document.querySelector('#pgSheet [data-a=pgclose]').click();wkGo(1);wkGo(0);wkGo(1);render()"); V.wait_for_timeout(100)
         check('B own build does not mark days', 'p' not in W2("S.fmt.join('')") and 'Main workout' in V.locator('#view').text_content())
         W2("S.fmt=['p','p','n','p','p'];delete S.progLoaded;save()"); V.reload(); V.wait_for_timeout(900)

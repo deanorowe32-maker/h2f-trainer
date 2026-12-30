@@ -23,7 +23,7 @@ with sync_playwright() as p:
     check('old saved Mon/Wed/Fri default becomes all five days', E("remClean({st:'',days:[0,2,4],sw:{}}).days.join()==='0,1,2,3,4'&&remClean({st:'',days:[0,2,4],sw:{},v:2}).days.join()==='0,2,4'"))
     # open from the Main workout quick row
     E("S.tab='train';S.types[0]='upper';S.day=0;render()"); pg.wait_for_timeout(200)
-    pg.click('#view .mainquick [data-a=remopen]'); pg.wait_for_timeout(200)
+    pg.click('[data-a=plopen]'); pg.click('#plBody [data-v=m]'); pg.wait_for_timeout(200)
     body = pg.inner_text('#ciBody')
     EX_NAME = E("EX[REM_BY[remPlan(1)[1]].b[0].ids[0]].name")
     check('sheet opens with Week 1 of 12 and three sessions', 'REMEDIAL PT' in body and 'Week 1 of 12' in body and body.upper().count('SESSION ') >= 5)
