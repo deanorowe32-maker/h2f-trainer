@@ -103,7 +103,7 @@ with sync_playwright() as p:
         for u in (.08, .3, .55, 1): pg.evaluate(AT, u); pg.wait_for_timeout(1300); seen.append(pg.evaluate(SEEN))
         check(f'story: one line at a time {seen}', seen == ['It starts with one Soldier.', 'Then a squad falls in.', 'Then the whole company.', '84 of 112 taking part'])
         check('story: the last scene says the numbers are an example', 'Example numbers' in pg.inner_text('.wscl') and 'Week 13' in pg.inner_text('.wscl'))
-        check('story: 84 gold helmets are really drawn', pg.evaluate(GOLD, '#welStory canvas') > 1500)
+        check('story: 84 gold dots are really drawn', pg.evaluate(GOLD, '#welStory canvas') > 1500)
         pg.evaluate(AT, .08); pg.wait_for_timeout(1500); check('story: scrolling back plays it backwards', pg.evaluate(SEEN) == 'It starts with one Soldier.')
         pg.evaluate("document.getElementById('welcome').scrollTop=0"); pg.wait_for_timeout(500); check('story: lets go of its memory off screen', pg.evaluate("document.querySelector('#welStory canvas').width") == 1)
         pg.evaluate(AT, .5); pg.wait_for_timeout(700); pg.click('.wstskip'); pg.wait_for_timeout(1600); check('story: Skip goes to the next part', abs(pg.evaluate("document.getElementById('welFive').getBoundingClientRect().top")) < 80)
