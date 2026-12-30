@@ -1412,7 +1412,7 @@ canvas[data-fm]{display:block;pointer-events:none}
 <section class="wsec wr" id="welFive"><h2 tabindex="-1">Five areas. One ring.</h2><p>The Army's Holistic Health and Fitness (H2F) program covers five areas. Do a little in each one every week and close the ring.</p>
   <div class="wfive"><div id="welRing"><canvas data-fm="five" aria-hidden="true"></canvas><b aria-hidden="true">5/5</b></div><ul id="welAreas"></ul></div></section>
 <section class="wsec wr wtourrow"><div><h2>The whole app in 72 seconds</h2><p>See the workout ring, Five Strong, circuits, routes, recovery and the page for leaders. Best with sound on.</p></div>
-  <button type="button" class="wtour" data-a="touropen" aria-label="Play the tour video, 72 seconds"><img loading="lazy" src="video/tour.webp" width="720" height="1280" alt="The first scene of the tour: Your H2F Program, All in one place"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></section>
+  <button type="button" class="wtour" data-a="touropen" aria-label="Play the tour video, 72 seconds"><img loading="lazy" src="video/tour.webp?v=20" width="720" height="1280" alt="The first scene of the tour: Your H2F Program, All in one place"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></section>
 <section class="wsec wr"><h2>See it for yourself</h2><p>Real screens from the app, with example numbers.</p>
   <div class="wshots" tabindex="0" role="group" aria-label="App screens">
   <figure><div class="wphone"><img loading="lazy" src="ph/site-rings.webp" width="520" height="1040" alt="The Today screen, with the workout ring filling as exercises get done"></div><figcaption><b>Your day in one ring</b>Tick an exercise and part of the ring turns gold.</figcaption></figure>
@@ -1468,7 +1468,7 @@ canvas[data-fm]{display:block;pointer-events:none}
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c72',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c73',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -4433,7 +4433,7 @@ function sqShow(){document.getElementById('sqBody').innerHTML=sqHtml();document.
 
 /* App tour: a 72-second video, on the front page and under Unit. Streams from the network, never saved for offline. */
 function tourHtml(){return `<h2>App tour</h2><p class="tag">72 seconds. Turn your sound on, or use CC for captions. Watch to the end to earn the Orientation ribbon.</p>
-  <video src="video/tour.mp4?v=19" poster="video/tour.webp?v=19" controls playsinline preload="metadata"><track kind="captions" src="video/tour.vtt?v=19" srclang="en" label="English"></video>
+  <video src="video/tour.mp4?v=20" poster="video/tour.webp?v=20" controls playsinline preload="metadata"><track kind="captions" src="video/tour.vtt?v=20" srclang="en" label="English"></video>
   <p class="tag" id="tourOff" hidden>The tour needs an internet connection. You can watch it later from Unit, App tour.</p>
   <div class="row"><button class="btn" type="button" data-a="tourdone">Close</button></div>`}
 /* Orientation ribbon: earned by playing 90% of the tour video; jumps (seeking) don't count */
