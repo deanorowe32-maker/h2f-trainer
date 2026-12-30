@@ -1406,6 +1406,9 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 .fold{margin:14px 0;border:1px solid var(--eline);border-radius:18px;background:rgba(9,16,12,.72)}.fold>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;cursor:pointer;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary span{flex:1;min-width:0}.fold>summary b,.fold>summary small{display:block}.fold>summary b{font:700 17px/1.3 var(--body)}.fold>summary small{margin-top:2px;font-size:14px;line-height:1.4;color:var(--muted)}.fold>summary .ico{flex:none;width:20px;height:20px;color:var(--gold);transform:rotate(90deg);transition:transform .2s}.fold[open]>summary .ico{transform:rotate(-90deg)}.fold>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:18px}.foldb{padding:4px 14px 14px}
 .item.tr1.hasw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.item.tr1.hasw .nm{flex:1 1 0;min-width:0}.item.tr1:not(.op)>:is(.rx,.wtbox,.x,.pcthint){display:none}.rxb{all:unset;box-sizing:border-box;cursor:pointer;flex:0 1 auto;max-width:48%;min-height:48px;display:flex;align-items:center;justify-content:flex-end;gap:10px;text-align:right;font:600 15px/1.35 var(--body);color:var(--gold)}.rxb i{flex:none;font:500 14px var(--body);color:var(--muted);text-decoration:underline;text-underline-offset:3px}.rxb:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}.item.tr1.op .rxb i{color:var(--gold)}.item.tr1>:is(.pcthint,.lastw){flex:1 1 100%}
 @media (min-width:1000px){#view>.fold[data-fold=more]{column-span:all}.fold[data-fold=more] .foldb{column-count:2;column-gap:28px}.fold[data-fold=more] .foldb>*{break-inside:avoid}}
+.calm *,.calm *::before,.calm *::after{animation:none!important}.calm .fx-world{display:none}
+.crnote{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:90;max-width:560px;margin:auto;padding:14px 16px;border:1px solid var(--gold);border-radius:18px;background:#0b140e;box-shadow:0 14px 40px rgba(0,0,0,.6);font-size:16px;line-height:1.45}.crnote .row{margin:10px 0 0}
+.locn h3{margin:0 0 6px}.locn ul,.locd ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}.locn li,.locd li{margin:0 0 6px}.locn{margin:0 0 14px}.hsk{margin:0 0 14px;padding:14px 16px;border:1px solid rgba(232,191,85,.45);border-radius:18px;background:var(--surface)}.hsk h3{margin:0 0 6px}.hsk p{margin:0;font-size:15px;line-height:1.5}
 .prdone{position:sticky;bottom:0;z-index:3;margin:16px -16px 0;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(180deg,transparent,#060a07 30%)}.prx{padding:8px 10px 8px 14px!important;margin:0 0 8px!important}.prx .evhead{gap:4px;margin:0}.prx .evhead b{flex:1;min-width:0}.prx .howto{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}.prx .howto summary{min-height:40px;padding:0;color:var(--gold)}.prx .howto summary::before{display:none}.prx .howto summary::after{content:'Edit';margin-left:auto;padding:0 6px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.prx .howto[open] summary::after{content:'Close'}.prx .form{margin:4px 0 8px}
 .prst{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 14px}.prst button{all:unset;box-sizing:border-box;cursor:pointer;min-height:64px;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(8,14,10,.7)}.prst b{display:block;font:700 16px/1.25 var(--body)}.prst small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}.prst [aria-pressed=true]{border-color:var(--gold);background:linear-gradient(160deg,#1f5a3c,#0f2e1f)}.prst [aria-pressed=true] small{color:#d5e3da}.prst button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .prsum{margin-top:14px;padding:14px;border-radius:14px;background:rgba(232,191,85,.09);border:1px solid rgba(232,191,85,.35)}.prsum b{display:block;font:700 17px/1.3 var(--body)}.prsum span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:#c9d2cb}
@@ -1532,18 +1535,41 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c69',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c70',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
 function errDev(){var u=navigator.userAgent;return (/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Other')+((/OS (\d+)_/.exec(u)||/Android (\d+)/.exec(u)||['',''])[1]?' '+(/OS (\d+)_/.exec(u)||/Android (\d+)/.exec(u))[1]:'')}
-function errReport(m,at){try{
+function errReport(m,at,scr){try{
   if(!errHost()||localStorage.getItem('h2f.usage')==='off'||navigator.onLine===false)return;
   m=errClean(m);if(m.length<3||/^Script error\.?$/.test(m)||errN>=5)return;if(at)m+=' @'+at;if(errSent[m])return;errSent[m]=1;errN++;
-  var tab='';try{tab=S.tab}catch(e){tab='boot'}
+  var tab=scr||'';if(!tab)try{tab=S.tab}catch(e){tab='boot'}
   fetch(CLOUD.url+'/rest/v1/rpc/report_error',{method:'POST',keepalive:true,headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({p_msg:m,p_screen:String(tab||''),p_ver:APP_V,p_dev:errDev()})}).catch(function(){})}catch(e){}}
 addEventListener('error',function(e){if(!e||!e.message)return;if(e.filename&&e.filename.indexOf(location.origin)!==0)return;errReport(e.message,e.lineno?e.lineno+':'+(e.colno||0):'')});
 addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&(r.name==='AbortError'||r.name==='NotAllowedError'))return;errReport('promise: '+((r&&r.message)||r))});
+/* Black box. When a phone runs out of memory it closes the page without telling the app, so no error is ever sent. While the
+   page is on screen it keeps a small mark on this phone; leaving normally wipes it. A mark still there at the next start means
+   the page was killed. Sends only the screen, which panels were open and whether the page was big. */
+var LV={k:'h2f.live',id:'',again:false,calm:false};
+function lvPut(){try{if(document.visibilityState==='hidden')return;var tab='boot';try{tab=S.tab||'boot'}catch(e){}
+  var o=[].slice.call(document.querySelectorAll('.sheet:not([hidden])')).map(function(x){return x.id}).slice(0,4).join(' '),n=document.getElementsByTagName('*').length;
+  localStorage.setItem(LV.k,JSON.stringify({id:LV.id,t:Date.now(),tab:tab,o:o,n:n>4000?'very big':n>2000?'big':'normal'}))}catch(e){}}
+function lvOff(){try{var r=JSON.parse(localStorage.getItem(LV.k)||'null');if(!r||r.id===LV.id)localStorage.removeItem(LV.k)}catch(e){}}
+(function(){try{var now=Date.now(),old=sessionStorage.getItem('h2f.tabid')||'',r=null;try{r=JSON.parse(localStorage.getItem(LV.k)||'null')}catch(e){}
+  LV.id=old||Math.random().toString(36).slice(2,10);sessionStorage.setItem('h2f.tabid',LV.id);
+  if(!localStorage.getItem('h2f.first'))localStorage.setItem('h2f.first',String(now));
+  var alone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,same=r&&old&&r.id===old;
+  if(r&&typeof r.t==='number'&&(same||alone||now-r.t>30000)){
+    var c=null;try{c=JSON.parse(localStorage.getItem('h2f.crash')||'null')}catch(e){}
+    var n=c&&now-c.t<6e5?c.n+1:1;localStorage.setItem('h2f.crash',JSON.stringify({t:now,n:n}));
+    errReport('crash: the phone closed the page (open: '+(/^[a-zA-Z ]*$/.test(r.o||'')&&r.o||'nothing')+'; page size: '+(/^(very big|big|normal)$/.test(r.n)?r.n:'?')+')','',String(r.tab||'').replace(/[^a-z]/g,'')||'boot');
+    LV.again=!!same||n>1;
+    /* twice in ten minutes: start on Today with the moving background off for the rest of the day, so the app always opens */
+    if(n>1){localStorage.setItem('h2f.calm',new Date().toDateString());history.replaceState(null,'','#today')}}
+  if(localStorage.getItem('h2f.calm')===new Date().toDateString()){LV.calm=true;document.documentElement.classList.add('calm')}
+  lvPut();setInterval(lvPut,10000);
+  document.addEventListener('click',function(){setTimeout(lvPut,0)});
+  addEventListener('pagehide',lvOff);addEventListener('pageshow',lvPut);document.addEventListener('visibilitychange',function(){document.visibilityState==='hidden'?lvOff():lvPut()})}catch(e){}})();
 </script>
 <script>
 const CATS={warmup:'Warm-up',power:'Power',barbell:'Barbell',hexbar:'Hex bar',dumbbell:'Dumbbell',kettlebell:'Kettlebell',landmine:'Landmine',plyo:'Plyometric',unilateral:'Unilateral',bodyweight:'Bodyweight',rope:'Rope climb',machine:'Machines and cables',band:'Band',cooldown:'Cool-down',roll:'Foam rolling',conditioning:'Conditioning',pt:'PT'};
@@ -2182,8 +2208,8 @@ function viewUnit(){const row=(a,ic,t,d,cls='')=>`<button type="button" class="u
   <section class="grp"><h3>On this phone</h3><div class="ulist">${row('bkopen','backup','Backup','Move everything to a new phone with a code.')}${row('rmdopen','bell','Reminders','Workout, bedtime and backup.')}${row('hsopen','home','Add to Home Screen','Open it full screen, like any other app.')}</div></section>
   <section class="grp"><h3>Share and help</h3><div class="ulist">${row('shareapp','share','Share the app','By text, email or QR code.')}${row('fbopen','chat','Send feedback','Report a bug or suggest an idea to the creator.')}${row('touropen','tour','App tour','A 72-second video, with sound. Earns a ribbon.')}${row('about','about','About H2F Trainer','What the app does, for Soldiers and leaders.')}</div></section>
   <section class="grp"><h3>Your privacy</h3><p>Everything you log stays on this phone. There is no account.</p>
-<details class="howto uprv"><summary>What can leave this phone</summary><p class="tag">Nothing you log is sent anywhere unless you share it, and a live squad shares only what you choose, only with your leader, under a roster number instead of your name. Make a backup before you change phones.</p>
-<p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged. If the app hits an error, it sends the error, the screen, the app version and your phone type, so it can be fixed. Text and numbers from your logs are removed first.</p></details>
+<details class="howto uprv"><summary>What can leave this phone</summary><p class="tag">What you log stays here unless you use one of these:</p><ul class="tips"><li><b>Live squad:</b> only what you choose, only to your leader, under a roster number instead of your name.</li><li><b>Coach Jolt:</b> your question and a short summary of your app data go to an AI service at Cloudflare to write the answer.</li><li><b>Maps:</b> OpenStreetMap sees the area you look at, and the points of a route you plan go to a map service. Your tracks stay here.</li><li><b>Reminders:</b> if you turn on notifications, a small server keeps your notification address and the times you picked.</li></ul>
+<p class="tag">To see what to improve, the app counts which screens get opened each day. It sends only the screen's name, once a day, with no name, ID or anything you logged. If the app hits an error, or the phone closes it, it sends the error, the screen, the app version and your phone type, so it can be fixed. Text and numbers from your logs are removed first.</p></details>
 <div class="row"><button type="button" class="btn ghost small" data-a="usetog" aria-pressed="${useOn()}">Anonymous usage counts and error reports: ${useOn()?'On':'Off'}</button></div></section>
   <p class="tag">${NOT_OFFICIAL}</p>`}
 
@@ -2472,7 +2498,7 @@ function foldHtml(k,t,sub,body){return `<details class="fold" data-fold="${k}"${
 document.addEventListener('toggle',ev=>{const d=ev.target,k=d.dataset&&d.dataset.fold;if(!k||!d.isConnected||d.open===foldOn(k))return;FOLD[k]=d.open;try{localStorage.setItem('h2f.fold',JSON.stringify(FOLD))}catch(e){}},true);
 /* the one thing worth doing next. Everything else waits under More */
 function todayNext(){const T=coachTips(),n=aftDays(),st=startHtml(),bk=bkRemindHtml();
-  if(T[0]&&T[0].pri>=100)return ['coach',coachHtml(T.slice(0,1))];if(n>=0&&n<=7)return ['aft',aftCdHtml()];if(st)return ['start',st];if(bk)return ['bk',bk];if(n>7&&n<=28)return ['aft',aftCdHtml()];
+  if(T[0]&&T[0].pri>=100)return ['coach',coachHtml(T.slice(0,1))];if(n>=0&&n<=7)return ['aft',aftCdHtml()];const hs=hsNeed();if(hs&&(oldUser()||!st))return ['hs',hs];if(st)return ['start',st];if(bk)return ['bk',bk];if(n>7&&n<=28)return ['aft',aftCdHtml()];
   return T.length?['coach',coachHtml(T.slice(0,1))]:['','']}
 function viewToday(){
   const now=new Date(),wd=(now.getDay()+6)%7,key=today();
@@ -2506,7 +2532,7 @@ function viewToday(){
   <section class="tdcard"><h3>${ico('nut')}Fuel</h3><div class="tdbig">${t.k}<small>${tg?' of '+tg.kcal:''} kcal</small></div><p class="tag">Protein ${t.p}${tg?' of '+tg.p:''} g today.${tg?'':' Set targets under Readiness, Fuel.'}</p><button class="btn ghost tdbtn" data-a="tdgo" data-v="nut">Log a meal</button></section>
   <section class="tdcard"><h3>${ico('assess')}AFT</h3><div class="tdbig">${af?af.t:'–'}<small>${af?' points':''}</small></div><p class="tag">${af?(aftPass(af)?'Pass':'Fail')+', '+(af.std==='c'?'combat':'general')+' standard, '+esc(jrLabel(af.d))+'.':'No score saved yet.'}</p><button class="btn ghost tdbtn" data-a="tdgo" data-v="assess">${af?'Score again':'Score my AFT'}</button></section>
   </div>
-  ${schedHtml()}${streakHtml()}${NX[0]==='coach'?coachHtml(CT.slice(1),true):coachHtml(CT,true)}${NX[0]==='aft'?'':aftCdHtml()}${recapHtml()}${NX[0]==='bk'?'':bkRemindHtml()}${chHtml()}${rbNextHtml()}`)}
+  ${schedHtml()}${streakHtml()}${NX[0]==='coach'?coachHtml(CT.slice(1),true):coachHtml(CT,true)}${NX[0]==='aft'?'':aftCdHtml()}${recapHtml()}${NX[0]==='hs'?'':hsNeed()}${NX[0]==='bk'?'':bkRemindHtml()}${chHtml()}${rbNextHtml()}`)}
   <p class="privacy">Everything you log stays on this phone. No account, no ads. Only what you choose to share goes to your leader.</p>`}
 
 /* AFT countdown on Today: shows from 120 days out, with a tip for the phase (build, sharpen, taper, test) */
@@ -2538,7 +2564,7 @@ function startHtml(){const st=S.start||{};if(st.hide)return '';
   const n=steps.filter(x=>x[0]).length,nx=steps.find(x=>!x[0]);if(n===3)return '';
   return `<section class="start" aria-labelledby="startH"><div class="starth"><h3 id="startH">Start here</h3><span class="tag">${n} of 3 done</span><button type="button" class="linkbtn" data-a="starthide">Hide</button></div>
   <div class="startbar" aria-hidden="true"><b style="width:${Math.round(n/3*100)}%"></b></div>
-  ${[nx].map(([ok,t,h,d])=>`<button type="button" class="step${ok?' ok':''}" data-a="tdgo" data-v="${t}"><i>${ok?TICK:''}</i><span><b>${h}</b><small>${d}</small></span>${ico('chev')}</button>`).join('')}</section>`}
+  ${[nx].map(([ok,t,h,d])=>`<button type="button" class="step${ok?' ok':''}" data-a="tdgo" data-v="${t}"><i>${ok?TICK:''}</i><span><b>${h}</b><small>${d}</small></span>${ico('chev')}</button>`).join('')}${isApp()&&!(S.savedAt>0)?'<button type="button" class="linkbtn" data-a="shhub">Used the app in your browser before? Paste your backup code</button>':''}</section>`}
 function weekBar(){const a=dayDate(0),b=dayDate(4);return `<div class="weekbar"><button class="iconbtn" data-a="wk" data-v="-1" aria-label="Previous week"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rng">${fmt(a)} – ${fmt(b)}, ${b.getFullYear()}</div><button class="iconbtn" data-a="wk" data-v="1" aria-label="Next week"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>`}
 function strip(kind){
   const cur=kind==='train'?S.day:S.ptDay;
@@ -4852,7 +4878,7 @@ function gSel(){const G=gpsS();return G.routes.find(r=>r.id===G.sel)||null}
 let rkWas='';
 function viewRuck(){const G=gpsS(),k=G.kind,K=k==='ruck'?'ruck':'run';/* plan, track and finish screens open at the top, map in view */if(rkWas!==rmode){rkWas=rmode;requestAnimationFrame(()=>scrollTo(0,0))}
   if(rmode==='plan'){const L=gLen(gPath());
-    return `<h2>Plan a route</h2><p class="tag">Tap the map to add points along your route. Drag a point to move it.</p>
+    return `<h2>Plan a route</h2>${locNote()}<p class="tag">Tap the map to add points along your route. Drag a point to move it.</p>
     <div id="gMap" class="gmap tall" role="application" aria-label="Route map. Tap to add a point."></div><p class="gst warn" id="gNote" role="status" hidden></p>
     <div class="gsum"><b id="gpD">${gDist(L)}</b><span id="gpT">${L?'About '+gEst(L)+' at a '+(k==='ruck'?'15:00':'9:00')+' min/mi '+K+' pace':'Add at least two points'}</span></div>
     <label class="gtrail"><input type="checkbox" data-a="gtrail"${G.trail?' checked':''}> <span><b>Follow trails</b><small>Bends each leg along paths and roads. Off: straight lines.</small></span></label>
@@ -4876,12 +4902,13 @@ function viewRuck(){const G=gpsS(),k=G.kind,K=k==='ruck'?'ruck':'run';/* plan, t
   const sel=gSel(),runs=G.runs.slice(0,10);
   const w0=chMs(chWeekStart(today())),wr=G.runs.filter(r=>r.ts>=w0),wm=wr.reduce((x,r)=>x+r.m,0),wt=wr.reduce((x,r)=>x+r.ms,0);
   return `<h2>Ruck & Run</h2>
-  <div class="rkgrid"><div class="rkmap"><div class="rktop"><div class="seg rkseg" role="group" aria-label="Activity"><button aria-pressed="${k==='ruck'}" data-a="gkind" data-v="ruck">Ruck</button><button aria-pressed="${k==='run'}" data-a="gkind" data-v="run">Run</button></div><button class="chip" aria-pressed="false" data-a="gunit" aria-label="Distance in ${G.u==='mi'?'miles':'kilometres'}. Tap to change">${G.u==='mi'?'Miles':'Kilometres'}</button></div>
+  ${locNote()}  <div class="rkgrid"><div class="rkmap"><div class="rktop"><div class="seg rkseg" role="group" aria-label="Activity"><button aria-pressed="${k==='ruck'}" data-a="gkind" data-v="ruck">Ruck</button><button aria-pressed="${k==='run'}" data-a="gkind" data-v="run">Run</button></div><button class="chip" aria-pressed="false" data-a="gunit" aria-label="Distance in ${G.u==='mi'?'miles':'kilometres'}. Tap to change">${G.u==='mi'?'Miles':'Kilometres'}</button></div>
   <div id="gMap" class="gmap" role="region" aria-label="Map${sel?' of '+esc(sel.n):''}"></div><p class="gst warn" id="gNote" role="status" hidden></p>
   <p class="tag gsel">${sel?`Route: <b>${esc(sel.n)}</b>, ${gDist(gLen(sel.pts))}, about ${gEst(gLen(sel.pts))}.`:gShow?'Showing a past '+K+'.':'No route picked: you can go anywhere and the app tracks it.'}</p></div>
   <div class="rkside"><section class="pgcard rkgo">${gGoal&&gGoal.k===k?`<div class="rkgoal"><span><b>Goal from your plan</b>${esc(rrDist(gGoal.m))}${gGoal.s?' in '+rrTime(gGoal.s)+' or less, '+rrPace(gGoal):''}</span><button class="linkbtn" data-a="rrclr">Clear</button></div>`:''}${k==='ruck'?`<div class="stepr"><span>Ruck weight (lb)</span><div><button type="button" data-glb="-5" aria-label="Ruck weight: less">−</button><input type="number" inputmode="numeric" id="gLb" data-f="glb" min="0" max="150" value="${G.lb}" aria-label="Ruck weight in pounds"><button type="button" data-glb="5" aria-label="Ruck weight: more">+</button></div></div>`:''}
   <button class="btn tdgold rkstart" data-a="gstart">Start ${K}</button><button class="btn ghost rkplan" data-a="gplan">Plan a route</button></section>
   ${rrWeekHtml()}
+  <details class="howto locd"><summary>Where your location goes</summary>${LOC_L}</details>
   ${G.runs.length?`<section class="pgcard"><h3>This week</h3><div class="gstats"><div><b>${gDist(wm)}</b><span>Distance</span></div><div><b>${wt?gClock(wt):'0:00'}</b><span>Time</span></div><div><b>${wr.length}</b><span>Outings</span></div></div></section>`:''}
   ${G.routes.length?`<section class="pgcard"><h3>My routes</h3><div class="list">${G.routes.map(r=>`<div class="item"><button class="nm" data-a="guse" data-v="${r.id}" aria-pressed="${G.sel===r.id}">${esc(r.n)}<small>${gDist(gLen(r.pts))} · about ${gEst(gLen(r.pts))}${G.sel===r.id?' · Picked':''}</small></button><button class="iconbtn" data-a="gedit" data-v="${r.id}" aria-label="Edit ${esc(r.n)}">✎</button><button class="iconbtn" data-a="gdel" data-v="${r.id}" aria-label="Delete ${esc(r.n)}">×</button></div>`).join('')}</div></section>`:''}
   ${runs.length?`<section class="pgcard"><h3>History</h3><div class="list">${runs.map(r=>`<div class="item"><button class="nm" data-a="gview" data-v="${r.id}">${new Date(r.ts).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} · ${r.kind==='ruck'?'Ruck':'Run'}${r.lb?' '+r.lb+' lb':''}<small>${gDist(r.m)} · ${gClock(r.ms)} · ${gPace(r.ms,r.m)} /${G.u}</small></button></div>`).join('')}</div></section>`:''}</div></div>
@@ -6524,12 +6551,29 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
     i.value='';const had=!!(S.rb.tally&&S.rb.tally[c.id]);hidEarn(c.id);m.textContent=had?`You already have the ${RB_BY[c.id].name} ribbon.`:`${RB_BY[c.id].name} ribbon unlocked.`}});
 function pioEarn(){if(S.rb&&!S.rb.tally.pio){S.rb.tally.pio=1;save();rbSoon()}}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-pio]'))pioEarn()});
+function isIos(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+function isApp(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}
+/* iPhone browser only: what is logged here can be deleted by the phone, and the Home Screen app starts empty */
+function hsNeed(){if(!isIos()||isApp()||!(S.savedAt>0))return '';try{if(Date.now()-(+localStorage.getItem('h2f.hsLater')||0)<14*864e5)return ''}catch(e){return ''}
+  return `<section class="hsk" id="hsKeep"><h3>Keep your log safe</h3><p>You are using the browser. iPhone can delete what you saved here if you do not open it for about a week. Put the app on your Home Screen and move your log over. It takes a minute.</p><div class="row"><button type="button" class="btn" data-a="hsopen">Show me how</button><button type="button" class="btn ghost" data-a="hslater">Later</button></div></section>`}
+function oldUser(){try{const f=+localStorage.getItem('h2f.first')||0;return !f||dk(new Date(f))!==today()}catch(e){return true}}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a=hslater],[data-a=hscopy],[data-a=locok],[data-a=crclose]');if(!b)return;const a=b.dataset.a;
+  if(a==='hslater'){try{localStorage.setItem('h2f.hsLater',String(Date.now()))}catch(e){}render()}
+  else if(a==='locok'){try{localStorage.setItem('h2f.locOk','1')}catch(e){}document.querySelectorAll('.locn').forEach(x=>x.remove())}
+  else if(a==='crclose')document.querySelectorAll('.crnote').forEach(x=>x.remove());
+  else{const t=makeBackup();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}b.textContent=ok?'Copied ✓':'Could not copy. Use Unit, Backup.';if(ok)try{localStorage.setItem('h2f.bkAt',today())}catch(e){}}});
+if(LV.again)setTimeout(()=>{const d=document.createElement('div');d.className='crnote';d.setAttribute('role','status');d.innerHTML=`<b>The app closed by itself.</b> Your phone may have run out of memory. What you logged is still here.${LV.calm?' Moving effects are off for today.':''}<div class="row"><button type="button" class="btn small" data-a="fbopen">Tell the creator</button><button type="button" class="btn ghost small" data-a="crclose">Close</button></div>`;document.body.appendChild(d)},900);
+document.addEventListener('click',ev=>{if(ev.target.closest('.crnote [data-a=fbopen]'))document.querySelectorAll('.crnote').forEach(x=>x.remove())});
+/* where a Soldier's location goes when a map is on */
+const LOC_L=`<ul><li><b>Your track stays on this phone.</b> Rucks and runs are never sent to your squad or to us.</li><li><b>The map pictures come from OpenStreetMap.</b> It can see which area you are looking at.</li><li><b>Planning a route sends the points you tap</b> through our server to a map service, openrouteservice, to find the paths. Your name and your log are not sent.</li><li><b>Near a sensitive site?</b> Do not open the map or plan a route there. Follow your unit's OPSEC rules, and ask if you are not sure.</li></ul>`;
+function locNote(){try{if(localStorage.getItem('h2f.locOk'))return ''}catch(e){}return `<section class="pgcard locn"><h3>Before you use the map</h3>${LOC_L}<div class="row"><button type="button" class="btn small" data-a="locok">Got it</button></div></section>`}
 function hsHtml(){
   const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
   const iph=`<h3>iPhone or iPad (Safari)</h3><ol class="tips"><li>Open the app in <b>Safari</b>. Other browsers on iPhone may not offer this.</li><li>Tap the <b>Share</b> button (a square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Name it <b>H2F Trainer</b> and tap <b>Add</b>.</li></ol>`;
   const andr=`<h3>Android (Chrome)</h3><ol class="tips"><li>Open the app in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b> if you see it).</li><li>Name it <b>H2F Trainer</b> and tap <b>Add</b>.</li></ol>`;
   const first=ios?iph+andr:and?andr+iph:iph+andr;
-  return `<h2>Add to Home Screen</h2><p>This puts H2F Trainer on your phone like an app, so you can open it with one tap.</p>${first}
+  const mv=ios&&!isApp()&&S.savedAt>0;
+  return `<h2>Add to Home Screen</h2><p>This puts H2F Trainer on your phone like an app, so you can open it with one tap.</p>${mv?`<div class="note warn"><b>On iPhone the Home Screen app starts empty.</b> It keeps its own data, so bring your log with you:</div><h3>1. Copy your backup code</h3><div class="row"><button type="button" class="btn" data-a="hscopy">Copy backup code</button></div><p class="tag">Photos you added are not part of it.</p><h3>2. Add the app</h3>`:''}${mv?iph:first}${mv?`<h3>3. Open the new icon and paste</h3><ol class="tips"><li>In the new app, go to <b>Unit</b>, then <b>Send or paste a code</b>.</li><li>Paste your code, then tap <b>Restore</b>.</li><li>From now on, always use the Home Screen icon.</li></ol>`:''}
   <h3>Good to know</h3><ul class="tips"><li>Everything saves on this phone as you go. There are no accounts, so make a backup code in Unit, Backup before you change phones.</li><li>The home-screen icon may be a plain page icon, depending on your phone and browser.</li></ul>
   <div class="row"><button class="btn" data-a="hsclose">Close</button></div>`}
 document.addEventListener('click',ev=>{

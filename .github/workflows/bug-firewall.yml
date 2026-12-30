@@ -21,3 +21,13 @@ jobs:
       - name: Check the live site
         if: github.ref == 'refs/heads/main'
         run: python tests/live_check.py
+  safari:
+    name: Safari engine
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: pip install playwright==1.63.0 && playwright install --with-deps webkit
+      - run: python tests/safari_check.py
