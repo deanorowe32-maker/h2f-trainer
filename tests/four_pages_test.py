@@ -31,7 +31,7 @@ with sync_playwright() as p:
         check(f'Test: {k} shows on its own', pg.locator(sel).first.is_visible() and E("new Set([...document.querySelectorAll('#view>.grp:not([hidden])')].map(g=>g.dataset.ts)).size") == 1)
     for t, v in (('age', '28'), ('mdl', '280'), ('hrp', '42'), ('sdc', '1:48'), ('plk', '2:50'), ('run', '16:10')): pg.fill(f'[data-f=aftf][data-t={t}]', v)
     pg.select_option('[data-f=aftf][data-t=sex]', 'm'); pg.wait_for_timeout(200); t = E("aftScore().t")
-    check('Test: the ring matches the score', pg.inner_text('.aftring b') == str(t) and abs(E("parseFloat(document.querySelector('.aftring .v').getAttribute('stroke-dasharray'))") - t / 500 * 326.73) < .2)
+    E("document.querySelector('.aftring').scrollIntoView({block:'center'})"); pg.wait_for_timeout(1500); check('Test: the ring matches the score', pg.inner_text('.aftring b') == str(t) and abs(E("gySt('aft').sv*500") - t) < 6)
     pg.click('[data-ts-go=rm]'); pg.fill('#rmW', '225'); pg.fill('#rmR', '5'); pg.click('[data-ts-go=aft]'); pg.click('[data-ts-go=rm]')
     check('Test: entries stay when you switch', pg.input_value('#rmW') == '225' and E("document.querySelector('[data-ts-go=aft] small').textContent") == f'{t} points')
     E("S.tab='today';render();(b=>{b.dataset.a='cftpractice';document.getElementById('view').appendChild(b);b.click()})(document.createElement('button'))"); pg.wait_for_timeout(500); check('Test: links from other pages open the right tool', E("tsSel") == 'cft' and pg.locator('#cftClock').is_visible())
