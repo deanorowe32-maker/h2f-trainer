@@ -67,9 +67,19 @@ with sync_playwright() as p:
         # front page
         pg = b.new_page(viewport={'width': 390, 'height': 844}); er = []; pg.on('pageerror', lambda e: er.append(str(e)[:200])); pg.goto('http://localhost:8765/#about'); pg.wait_for_timeout(2600)
         check('front page: formation around the logo', pg.evaluate("(()=>{const c=document.querySelector('canvas[data-fm=hero]');return c.fm.n()===144&&!!document.querySelector('.gatelogo')})()"))
-        pg.evaluate("document.getElementById('welFm').scrollIntoView({block:'center'})"); pg.wait_for_timeout(2500)
-        t = pg.inner_text('#welFm'); check('front page: leader formation is marked as an example', 'of 112' in t and 'Example numbers' in t)
+        AT = "(u)=>{const w=document.getElementById('welcome'),s=document.getElementById('welStory');w.scrollTop=s.offsetTop+s.offsetParent.offsetTop+u*(s.offsetHeight-innerHeight)}"
+        SEEN = "[...document.querySelectorAll('.wsc')].filter(e=>+getComputedStyle(e).opacity>.9).map(e=>e.querySelector('h2').textContent).join('|')"
+        seen = []
+        for u in (.08, .3, .55, 1): pg.evaluate(AT, u); pg.wait_for_timeout(1300); seen.append(pg.evaluate(SEEN))
+        check(f'story: one line at a time {seen}', seen == ['It starts with one Soldier.', 'Then a squad falls in.', 'Then the whole company.', '84 of 112 taking part'])
+        check('story: the last scene says the numbers are an example', 'Example numbers' in pg.inner_text('.wscl') and 'Week 13' in pg.inner_text('.wscl'))
+        check('story: 84 gold helmets are really drawn', pg.evaluate(GOLD, '#welStory canvas') > 1500)
+        pg.evaluate(AT, .08); pg.wait_for_timeout(1500); check('story: scrolling back plays it backwards', pg.evaluate(SEEN) == 'It starts with one Soldier.')
+        pg.evaluate("document.getElementById('welcome').scrollTop=0"); pg.wait_for_timeout(500); check('story: lets go of its memory off screen', pg.evaluate("document.querySelector('#welStory canvas').width") == 1)
+        pg.evaluate(AT, .5); pg.wait_for_timeout(700); pg.click('.wstskip'); pg.wait_for_timeout(1600); check('story: Skip goes to the next part', abs(pg.evaluate("document.getElementById('welFive').getBoundingClientRect().top")) < 80)
         check('front page: nothing wider than the phone', pg.evaluate("document.getElementById('welcome').scrollWidth<=innerWidth")); check('front page: no page errors', not er); pg.close()
+        pg = b.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce'); pg.goto('http://localhost:8765/#about'); pg.wait_for_timeout(1200)
+        check('reduced motion: the story is one short still picture', pg.evaluate("document.getElementById('welStory').offsetHeight") < 844 and pg.evaluate("getComputedStyle(document.querySelector('.wscl')).opacity") == '1' and pg.evaluate(GOLD, '#welStory canvas') > 800); pg.close()
     except Exception as e:
         check('ran: ' + str(e).splitlines()[0], False)
     b.close()

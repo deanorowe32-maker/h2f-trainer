@@ -23,6 +23,7 @@ with sync_playwright() as p:
         SLOW['on'] = True
         pg.reload(wait_until='domcontentloaded'); slow = pg.evaluate("performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd") / 1000
         check(f'stalled network (8 s) still opens in {slow:.1f} s (under 4)', 2.5 < slow < 4)
+        pg.wait_for_timeout(600); check('and opens once, without reloading itself', pg.evaluate("sessionStorage.getItem('h2f.sr')") is None)
         check('the app is there', pg.evaluate("typeof S==='object'&&!!document.getElementById('view')"))
     except Exception as e:
         check('ran: ' + str(e).splitlines()[0], False)
