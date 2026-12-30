@@ -1096,11 +1096,6 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 #welcome .mark{margin:0;font:900 38px/1 var(--display);font-stretch:112%;letter-spacing:-.035em;text-shadow:0 0 24px rgba(232,191,85,.18)}
 #welcome .gpanel{position:relative;width:100%;display:flex;flex-direction:column;gap:10px;padding:20px 18px 18px;margin-top:4px;
   background:linear-gradient(180deg,rgba(15,28,20,.92),rgba(8,12,9,.92));border:1px solid rgba(232,191,85,.16);box-shadow:0 18px 44px rgba(0,0,0,.55)}
-#welcome .gk{position:absolute;width:16px;height:16px;border:0 solid var(--gold);filter:drop-shadow(0 0 4px rgba(232,191,85,.6));pointer-events:none}
-#welcome .gk.tl{left:-1px;top:-1px;border-left-width:2px;border-top-width:2px;--dx:-3px;--dy:-3px}
-#welcome .gk.tr{right:-1px;top:-1px;border-right-width:2px;border-top-width:2px;--dx:3px;--dy:-3px}
-#welcome .gk.br{right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px;--dx:3px;--dy:3px}
-#welcome .gk.bl{left:-1px;bottom:-1px;border-left-width:2px;border-bottom-width:2px;--dx:-3px;--dy:3px}
 #welcome .glab{margin:0 0 2px;font:700 17px/1.25 var(--body);color:#f4f3ec;text-align:left}
 #welcome .wopt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:9px 12px;text-align:left;border:1px solid rgba(232,191,85,.22);border-radius:12px;background:rgba(5,7,5,.55)}
 #welcome .wopt:hover,#welcome .wopt:active{border-color:var(--gold);background:rgba(232,191,85,.08)}
@@ -1256,7 +1251,7 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 .wpage{position:relative;max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(20px,env(safe-area-inset-left,0px))}
 .wpage h2{margin:0 0 8px;font:800 28px/1.15 var(--body);letter-spacing:-.02em;text-wrap:balance}.wsec>p,.wlead2>div:first-child p,.wlead{margin:0;color:#b9cbbf;font:400 16px/1.55 var(--body);max-width:56ch}
 .whero{display:grid;justify-items:center;gap:26px;text-align:center;padding-bottom:20px}.wintro{display:grid;justify-items:center;gap:10px}
-#welcome .whero .mark{font-size:44px}.wtag{margin:0;font:700 18px/1.3 var(--body);color:var(--gold)}
+.wtag{margin:0;font:700 18px/1.3 var(--body);color:var(--gold)}
 .wcta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}.wcta .btn{min-height:52px;padding:0 24px}
 .wphone{width:min(250px,66vw);padding:7px;border-radius:34px;background:#0a0f0c;border:1px solid rgba(232,191,85,.35);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 50px rgba(232,191,85,.09)}.wphone img{display:block;width:100%;height:auto;border-radius:27px}
 .wsec{padding:38px 0 0}
@@ -1269,14 +1264,14 @@ body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 40px)}
 .wshots figure{flex:none;margin:0;width:min(250px,66vw);scroll-snap-align:center}.wshots .wphone{box-sizing:border-box;width:100%}.wshots figcaption{margin-top:12px;color:#a9bdb0;font:400 15px/1.4 var(--body)}.wshots b{display:block;color:#f4f3ec;font-weight:700;font-size:17px}
 .wtick{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;max-width:62ch}.wtick li{position:relative;padding-left:32px;color:#dfe6e0;font:400 16px/1.5 var(--body)}.wtick li::before{content:"";position:absolute;left:3px;top:4px;width:15px;height:8px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
 .wlead2{display:grid;gap:22px}.wdoc{text-align:left;max-height:420px;overflow:hidden;border-radius:8px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.wdoc .opdoc{margin:0}
-.wfirst{display:grid;justify-items:center;gap:8px;scroll-margin-top:12px}.wfirst .gpanel{box-sizing:border-box;max-width:420px}.wfirst h2.glab{font-size:20px}.wfirst h2.glab:focus{outline:none}
+.wfirst{display:grid;justify-items:center;gap:8px;scroll-margin-top:12px}.wfirst .gpanel{box-sizing:border-box;max-width:420px}.wfirst h2.glab:focus{outline:none}
 .wfoot{display:grid;gap:4px;justify-items:center;padding-top:34px}.wfoot .gabout{max-width:62ch}
-@media (min-width:860px){.whero{grid-template-columns:1.15fr .85fr;align-items:center;min-height:min(720px,96vh);padding:0}.wphone.wtilt{width:300px}#welcome .whero .mark{font-size:60px}.wpage h2{font-size:36px}.wsec{padding-top:76px}
+@media (min-width:860px){.whero{grid-template-columns:1.15fr .85fr;align-items:center;min-height:min(720px,96vh);padding:0}.wpage h2{font-size:36px}.wsec{padding-top:76px}
  .wfive{grid-template-columns:260px 1fr;align-items:center}.wfive ul{grid-template-columns:1fr 1fr}.wshots{justify-content:space-between;overflow:visible;margin-inline:0;padding-inline:0}.wshots figure{width:270px}.wlead2{grid-template-columns:1fr 1fr;align-items:center;gap:48px}}
 @media (prefers-reduced-motion:no-preference){
  .wr.wait>*{opacity:0}.wr.come>*{animation:fmIn .5s cubic-bezier(.22,1,.36,1) both}.wr.come>:nth-child(2){animation-delay:.08s}.wr.come>:nth-child(3){animation-delay:.16s}
  .wr.wait .wfive li{opacity:0}.wr.come .wfive li{animation:fmIn .4s calc(.15s + var(--i)*.07s) cubic-bezier(.22,1,.36,1) both}
- .whero .wintro>*{animation:fmIn .5s cubic-bezier(.22,1,.36,1) backwards}.wintro>:nth-child(2){animation-delay:.08s}.wintro>:nth-child(3){animation-delay:.16s}.wintro>:nth-child(4){animation-delay:.24s}.wintro>:nth-child(5){animation-delay:.32s}
+ .whero>:not(canvas){animation:fmIn .5s cubic-bezier(.22,1,.36,1) backwards}.whero>:nth-child(3){animation-delay:.08s}.whero>:nth-child(4){animation-delay:.16s}.whero>:nth-child(5){animation-delay:.24s}.whero>:nth-child(6){animation-delay:.32s}
 }
 /* ---- Training pages: Circuit, Stations, Integrator program, Remedial PT ---- */
 .launch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
@@ -1363,6 +1358,25 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
  .grp[data-ts=aft]:has(#aftRes):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px;align-items:start}.grp[data-ts=aft]:has(#aftRes)>*{grid-column:1}.grp[data-ts=aft]:has(#aftRes)>:is(h3,h3+.tag){grid-column:1/-1}.grp[data-ts=aft]:has(#aftRes)>#aftRes{grid-column:2;grid-row:3/span 30}.grp[data-ts=aft]:has(#aftRes)>.note{grid-column:1/-1}
  .grp[data-ts=cft]:not([hidden]){max-width:760px}
 }
+.wpage{max-width:1160px;padding-top:0}
+.whead{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:16px}.wname{display:flex;align-items:center;gap:10px;font:700 17px/1 var(--body);letter-spacing:-.02em}.wname b,.whead .btn{white-space:nowrap}.wname b{font-weight:700}.whead nav{display:none}.whead .btn{margin:0;min-height:44px;border-radius:999px;padding:0 18px}
+.whead nav button{all:unset;cursor:pointer;min-height:44px;display:inline-grid;place-items:center;padding:0 16px;font:500 15px/1 var(--body);color:#c3d2c8;transition:color .2s}.whead nav button:hover{color:#fff}.whead nav button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:10px}
+.whero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;min-height:100vh;min-height:100svh;margin:0 calc(50% - 50vw);padding:88px 20px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;overflow:hidden}
+.whero>canvas{position:absolute;inset:0;width:100%;height:100%}.whero>:not(canvas){position:relative}#welcome .whero .gcore{width:auto;height:auto;margin:0 0 auto;padding-top:clamp(12px,7svh,84px);transform:none}#welcome .whero .gatelogo{width:auto;height:clamp(96px,17svh,164px)}
+.wh1{margin:0;font:800 clamp(33px,min(10.4vw,13vh),84px)/1 var(--body);letter-spacing:-.045em;color:#f4f3ec}.wh1 span{display:block}.wh1 span+span{color:var(--gold)}
+.whero .wlead{margin:16px auto 0;max-width:34em;text-wrap:balance}.whero .wcta{margin-top:22px}@media (max-width:859px){.whero .wcta .btn{padding:0 17px;font-size:14px}}
+.wfacts{list-style:none;display:grid;gap:6px;margin:26px 0 0;padding:0;font:400 14px/1.4 var(--body);color:#a9bdb0}.wfacts b{color:#f4f3ec;font-weight:700}
+.wpage .wsec h2,#welcome .wfirst h2.glab{font:800 clamp(34px,9vw,42px)/1.04 var(--body);letter-spacing:-.04em}.wsec{padding-top:88px;scroll-margin-top:0}
+#welRing{position:relative;width:min(280px,72vw);aspect-ratio:1;display:grid;place-items:center}#welRing canvas{position:absolute;inset:0;width:100%;height:100%}#welRing b{font:700 56px/1 var(--hud)}
+.wfive ul{gap:0}.wfive li{padding:18px 2px;border:0;border-top:1px solid rgba(244,243,236,.14);border-radius:0;background:none;gap:18px}.wfive li:last-child{border-bottom:1px solid rgba(244,243,236,.14)}.wfive li b{font-size:21px;letter-spacing:-.02em}.wfive li small{font-size:16px}
+.wpriv .wtick{gap:0;max-width:none}.wpriv .wtick li{padding:16px 0 16px 34px;border-top:1px solid rgba(244,243,236,.14)}.wpriv .wtick li::before{top:21px}
+#welcome .wfirst .gpanel{max-width:none;padding:0;border:0;background:none;box-shadow:none;gap:12px;text-align:center}.wfirst{padding-top:120px}#welcome .wfirst h2.glab{margin:0 auto 18px;text-align:center;text-transform:none;color:#f4f3ec}
+@media (min-width:860px){.whead{top:22px;left:calc(50% - 560px);right:calc(50% - 560px)}.whead nav{display:flex}.wh1{font-size:clamp(56px,7.1vw,104px)}.whero{padding-bottom:34px}.whero .wlead{font-size:19px;margin-top:20px}.whero .wcta{margin-top:26px}.wfacts{display:flex;justify-content:space-between;width:min(1120px,92vw);margin-top:44px;font-size:15px}
+ .wpage .wsec h2,#welcome .wfirst h2.glab{font-size:60px}.wsec{padding-top:150px}.wsec>p,.wlead2>div:first-child p{font-size:19px}.wfive{grid-template-columns:400px 1fr;gap:80px;margin-top:44px}.wfive ul{grid-template-columns:1fr}#welRing{width:380px}#welRing b{font-size:76px}
+ .wshots{margin-top:44px}.wshots figure{width:250px}.wpriv{display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:start}.wpriv .wtick{margin-top:0}
+ #welcome .wfirst .gpanel #welOpts{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}#welcome .wfirst .wopt{min-height:150px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:22px}#welcome .wfirst .wopt b{font-size:20px}#welcome .wfirst .wopt small{font-size:15px}}
+@media (min-width:860px) and (max-width:1180px){.whead{left:28px;right:28px}.wfive,.wpriv{grid-template-columns:300px 1fr;gap:44px}#welRing{width:290px}.wshots{overflow-x:auto}}
+@media (max-height:700px){#welcome .whero .gatelogo{height:84px}.wfacts li:nth-child(2){display:none}}
 /* ---- Formation: every dot is a Soldier, and they fall in to form what the screen needs to show ---- */
 canvas[data-fm]{display:block;pointer-events:none}
 .reactor canvas{position:absolute;inset:0;width:100%;height:100%}.rx-segs{display:none}
@@ -1377,13 +1391,15 @@ canvas[data-fm]{display:block;pointer-events:none}
 .fvcer canvas{position:absolute;inset:0;width:100%;height:100%}
 </style>
 <div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welName"><div class="ggrid" aria-hidden="true"></div><div class="wpage">
-<section class="whero"><div class="wintro">
-  <div class="gcore" aria-hidden="true"><canvas data-fm="hero"></canvas><svg class="gatelogo" viewBox="0 0 100 106" width="86" height="92" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="#0b2418" stroke="#e3b23c" stroke-width="1.2"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="#e3b23c" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="#e3b23c" stroke-width="5.5"/></svg></div>
-  <h1 class="mark" id="welName">H2F Trainer</h1>
-  <p class="wtag">Your H2F Program, All in one place</p>
+<header class="whead"><div class="wname"><svg class="wlogo" viewBox="0 0 100 106" width="34" height="36" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="#0b2418" stroke="#e3b23c" stroke-width="1.2"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="#e3b23c" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="#e3b23c" stroke-width="5.5"/></svg><b id="welName">H2F Trainer</b></div>
+  <nav aria-label="On this page"><button type="button" data-wgo="welFive">What it does</button><button type="button" data-wgo="welLead">For leaders</button><button type="button" data-wgo="welPriv">Privacy</button></nav>
+  <button type="button" class="btn ghost small" data-wgo="welFirst">Get started</button></header>
+<section class="whero"><canvas data-fm="field" aria-hidden="true"></canvas>
+  <div class="gcore" aria-hidden="true"><svg class="gatelogo" viewBox="0 0 100 106" width="86" height="92" aria-hidden="true"><path d="M50 4 92 16v36c0 25-18 42-42 50C26 94 8 77 8 52V16z" fill="#0b2418" stroke="#e3b23c" stroke-width="1.2"/><path d="M50 11 85 21v31c0 21-15 35-35 42-20-7-35-21-35-42V21z" fill="none" stroke="#e3b23c" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Archivo,ui-sans-serif,sans-serif" font-weight="900" font-size="30" fill="#f4f3ec" style="font-stretch:112%" letter-spacing="-1">H2F</text><path d="M33 71 50 79l17-8" fill="none" stroke="#e3b23c" stroke-width="5.5"/></svg></div>
+  <h1 class="wh1"><span>Your H2F Program,</span> <span>All in one place</span></h1>
   <p class="wlead">Workouts, injury recovery, AFT scores, sleep, food and mindset for Soldiers. Free, with no account.</p>
   <div class="wcta"><button type="button" class="btn" data-wgo="welFirst">Get started</button><button type="button" class="btn ghost" data-a="touropen">Watch the tour</button></div>
-</div><div class="wphone wtilt"><img src="ph/site-rings.webp" width="520" height="1040" alt="The Today screen, with the workout ring filling as exercises get done"></div></section>
+  <ul class="wfacts"><li><b>400+</b> exercises, with how to do each one</li><li><b>5</b> H2F areas, one weekly ring</li><li><b>0</b> accounts, 0 ads</li></ul></section>
 <section class="wst" id="welStory" aria-label="From one Soldier to the whole company"><div class="wstp"><canvas data-fm="story" aria-hidden="true"></canvas>
   <div class="wsc" data-in="0,0,.13,.17"><h2>It starts with one Soldier.</h2><p>Train, eat, sleep, recover. One ring shows the day.</p></div>
   <div class="wsc" data-in=".2,.24,.34,.38"><h2>Then a squad falls in.</h2><p>Send everyone the week's training. See who to check on first.</p></div>
@@ -1391,19 +1407,20 @@ canvas[data-fm]{display:block;pointer-events:none}
   <div class="wsc wscl" data-in=".77,.82,2,3"><h2><span id="wstN">52</span> of 112 taking part</h2><p><b id="wstW">Week 1</b> of 13. Example numbers. Totals only, never names.</p></div>
   <button type="button" class="glink wstskip" data-wgo="welFive">Skip</button></div></section>
 <section class="wsec wr" id="welFive"><h2 tabindex="-1">Five areas. One ring.</h2><p>The Army's Holistic Health and Fitness (H2F) program covers five areas. Do a little in each one every week and close the ring.</p>
-  <div class="wfive"><div id="welRing"></div><ul id="welAreas"></ul></div></section>
+  <div class="wfive"><div id="welRing"><canvas data-fm="five" aria-hidden="true"></canvas><b aria-hidden="true">5/5</b></div><ul id="welAreas"></ul></div></section>
 <section class="wsec wr wtourrow"><div><h2>The whole app in 72 seconds</h2><p>See the workout ring, Five Strong, circuits, routes, recovery and the page for leaders. Best with sound on.</p></div>
   <button type="button" class="wtour" data-a="touropen" aria-label="Play the tour video, 72 seconds"><img loading="lazy" src="video/tour.webp" width="720" height="1280" alt="The first scene of the tour: Your H2F Program, All in one place"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></section>
 <section class="wsec wr"><h2>See it for yourself</h2><p>Real screens from the app, with example numbers.</p>
   <div class="wshots" tabindex="0" role="group" aria-label="App screens">
+  <figure><div class="wphone"><img loading="lazy" src="ph/site-rings.webp" width="520" height="1040" alt="The Today screen, with the workout ring filling as exercises get done"></div><figcaption><b>Your day in one ring</b>Tick an exercise and part of the ring turns gold.</figcaption></figure>
   <figure><div class="wphone"><img loading="lazy" src="ph/site-train.webp" width="520" height="1040" alt="The training week, with a lower body workout open"></div><figcaption><b>Your week, planned</b>More than 400 exercises, with how to do each one.</figcaption></figure>
   <figure><div class="wphone"><img loading="lazy" src="ph/site-aft.webp" width="520" height="1040" alt="An AFT score of 429 points with the result for each event"></div><figcaption><b>Know your AFT score</b>And see what it takes to reach your goal.</figcaption></figure>
   <figure><div class="wphone"><img loading="lazy" src="ph/site-pt.webp" width="520" height="1040" alt="The recovery body map"></div><figcaption><b>Recover smarter</b>Tap where it hurts to find rehab exercises.</figcaption></figure></div></section>
-<section class="wsec wlead2 wr"><div><h2>For leaders</h2><p>Soldiers choose what to share. You see who to check on first, and your commander gets one page.</p>
+<section class="wsec wlead2 wr" id="welLead"><div><h2 tabindex="-1">For leaders</h2><p>Soldiers choose what to share. You see who to check on first, and your commander gets one page.</p>
   <ul class="wtick"><li>A 90-day trend of who's taking part, workouts and AFT pass rate</li><li>Totals only, nothing shown for fewer than 5 Soldiers</li><li>Send a week of training to your whole squad</li></ul></div><div class="wdoc" id="welDoc"></div></section>
-<section class="wsec wr"><h2>Your data stays yours</h2>
+<section class="wsec wpriv wr" id="welPriv"><h2 tabindex="-1">Your data stays yours</h2>
   <ul class="wtick"><li>What you log stays on your phone. No account, no ads.</li><li>Joining a squad is your choice. The server gets a roster number, never your name, and deletes it 30 days after your last update.</li><li>Sleep and nutrition sharing are off until you turn them on.</li><li>Coach Jolt is AI. Your question and a summary of your logs are sent to answer it, and only when you ask.</li><li>The app counts which screens get opened, with no name and nothing you logged. You can switch that off.</li></ul></section>
-<section class="wsec wfirst wr" id="welFirst"><div class="gpanel"><span class="gk tl"></span><span class="gk tr"></span><span class="gk br"></span><span class="gk bl"></span>
+<section class="wsec wfirst wr" id="welFirst"><div class="gpanel">
   <h2 class="glab" tabindex="-1">What do you want to do first?</h2>
   <div id="welOpts" style="display:contents"></div></div>
   <button type="button" class="glink" data-wel="today">Just look around</button></section>
@@ -1538,14 +1555,22 @@ function fmSeen(el,fn){if(!('IntersectionObserver' in window))return fn();const 
 /* outline of the shield, for dots that stand around the logo. The logo itself is never redrawn */
 function fmShield(cx,cy,k,n){const p=[[50,4],[92,16],[92,52],[84,79],[70,92],[50,102],[30,92],[16,79],[8,52],[8,16]],s=[];let L=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);s.push([a,b,l]);L+=l});
   return Array.from({length:n},(_,i)=>{let d=i/n*L,j=0;while(d>s[j][2]&&j<s.length-1){d-=s[j][2];j++}const [a,b,l]=s[j],f=d/l;return [cx+(a[0]+(b[0]-a[0])*f-50)*k,cy+(a[1]+(b[1]-a[1])*f-53)*k]})}
-/* front page: the formation keeps re-forming around the logo while it is on screen */
-function fmHero(cv){const f=fmMake(cv);f.size();const c=f.W/2,N=144,circ=(j,R)=>{const a=-Math.PI/2+j/72*6.2832;return [c+Math.cos(a)*R,c+Math.sin(a)*R]};
-  const sh=[()=>{const o=fmShield(c,c,1.98,84),q=fmShield(c,c,1.76,60);return o.map(p=>[...p,2.5,FMG]).concat(q.map(p=>[...p,1.9,FMN]))},
-    ()=>Array.from({length:N},(_,i)=>{const j=i>>1,on=j<72*5/7;return [...circ(j,i%2?104:92),on?2.7:1.9,on?FMG:FMD]}),
-    ()=>Array.from({length:N},(_,i)=>{const j=i>>1,g=Math.floor(j/72*5),j0=Math.ceil(g*14.4),j1=Math.ceil((g+1)*14.4),a=-Math.PI/2+(g+.09+.82*(j-j0+.5)/(j1-j0))/5*6.2832,R=i%2?104:92;return [c+Math.cos(a)*R,c+Math.sin(a)*R,2.5,g%2?FMN:FMG]}),
-    ()=>Array.from({length:N},(_,i)=>{const k=i%36,s=i/36|0,u=(k%18-8.5)*11.6,v=k<18?100:88;return [c+(s===0?u:s===1?v:s===2?-u:-v),c+(s===0?-v:s===1?u:s===2?v:-u),2.4,k<18?FMG:FMN]})];
-  if(fmStill())return f.put(sh[0]());let n=0,tm=0,vis=true;f.put([]);const next=()=>{clearTimeout(tm);if(!cv.isConnected)return;if(!vis||document.hidden){tm=setTimeout(next,900);return}const a=sh[n%4]();f.go(a,{dur:900,delay:i=>i*3.4,from:i=>[c+(i%12-5.5)*16,f.H+16+(i/12|0)*3,2,FMD]});n++;tm=setTimeout(next,3400)};
-  if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}).observe(cv);next()}
+/* front page: ranks to the horizon, with a gold wave rolling out from the logo. Runs only while it is on screen */
+function fmField(cv){const cx=cv.getContext('2d'),box=document.getElementById('welcome');let W=0,H=0,D=1,raf=0,on=false,t0=0,lt=0,px=0,pt=0,X0=0,Y0=0,Y1=0;
+  const size=()=>{D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);const l=cv.parentElement.querySelector('.gatelogo').getBoundingClientRect(),c=cv.getBoundingClientRect();X0=l.left+l.width/2-c.left;Y0=l.bottom-c.top-l.height*.05;Y1=cv.parentElement.querySelector('h1').getBoundingClientRect().bottom-c.top};
+  const draw=t=>{if(!W||!H)return;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);const F=Math.max(W,760)*.5,yb=Y1+(W<860?14:30),cam=2.6,rows=30,gap=.4,cols=Math.ceil(W/F*9/gap/2)+2;
+    for(let k=rows;k>=0;k--){const z=2.3+k*gap*1.15,s=F/z,y=Y0+cam*s*.42;if(y>H+10)continue;for(let c=-cols;c<=cols;c++){const x=X0+(c+.5+px*(z-2)*.1)*gap*s;if(x<-8||x>W+8)continue;
+      /* the wave starts under the logo and moves out through the ranks */
+      const d=Math.hypot((c+.5)*gap,(rows-k)*gap*1.1),w=Math.pow(Math.max(0,Math.cos((d-t*2.1)*.72)),7),far=Math.min(1,(rows-k)/7)*Math.min(1,Math.max(0,(yb-y)/(yb-Y0)*1.7));
+      if(far<=.02)continue;const r=Math.min(4.2,Math.max(.8,s*.0155))*(1+w*.6);cx.globalAlpha=far*(.42+.58*w);cx.fillStyle=w>.12?FMG:'#4f9a70';cx.beginPath();cx.arc(x,y-w*s*.075,r,0,6.2832);cx.fill()}}cx.globalAlpha=1};
+  const tick=t=>{raf=0;if(!on||document.hidden||!cv.isConnected)return;raf=requestAnimationFrame(tick);if(t-lt<30)return;lt=t;px+=(pt-px)*.08;draw((t-t0)/1000)};
+  if(RM()||LV.calm){size();draw(2.4);cv.fmR=()=>{size();draw(2.4)};return}
+  const go=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(tick)};cv.fmR=()=>{if(on){size();draw((performance.now()-t0)/1000)}};document.addEventListener('visibilitychange',go);
+  if(matchMedia('(hover:hover)').matches)cv.parentElement.addEventListener('pointermove',e=>{pt=.5-e.clientX/W});
+  t0=performance.now();new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===on)return;on=v;if(v){size();go()}else{cancelAnimationFrame(raf);raf=0;cv.width=cv.height=1}},{root:box}).observe(cv)}
+/* front page: five squads close the ring, one after another */
+function fmFive(cv){const f=fmMake(cv);f.size();const c=f.W/2,a=[...Array(150)].map((_,i)=>{const q=i/30|0,m=i%30,an=-Math.PI/2+(q+.07+.86*((m>>1)+.5)/15)/5*6.2832,R=c*(m%2?.94:.82);return [c+Math.cos(an)*R,c+Math.sin(an)*R,c*.026,FMG]});
+  if(fmStill())return f.put(a);f.put(a.map(p=>[p[0],p[1],p[2]*.7,FMD]));fmSeen(cv,()=>f.go(a,{dur:420,delay:i=>250+(i/30|0)*260+(i%30)*9}))}
 /* first opening: ranks fall in, then stand around the shield */
 function fmBoot(){const o=document.createElement('div');o.className='fmboot';o.setAttribute('aria-hidden','true');const lg=document.querySelector('header .logo');o.innerHTML='<div><canvas data-fm="own"></canvas></div>';const g=lg.cloneNode(true);g.setAttribute('width','92');g.setAttribute('height','98');g.removeAttribute('class');o.firstChild.appendChild(g);document.body.appendChild(o);
   const f=fmMake(o.querySelector('canvas')),c=130,n=96;f.put([]);f.go(Array.from({length:n},(_,i)=>[c+(i%12-5.5)*15,c+((i/12|0)-3.5)*15,2.6,i<12?FMG:FMN]),{dur:430,delay:i=>(i%12)*13+(i/12|0)*20,from:(i,p)=>[p[0],290,2,FMD]});
@@ -1577,7 +1602,7 @@ function fmStory(cv){const sec=cv.closest('.wst'),box=document.getElementById('w
       x.fillStyle=g;x.beginPath();x.moveTo(10,72);x.bezierCurveTo(8,18,38,4,64,4);x.bezierCurveTo(90,4,120,18,118,72);x.quadraticCurveTo(112,82,102,76);x.quadraticCurveTo(64,62,26,76);x.quadraticCurveTo(16,82,10,72);x.closePath();x.fill()}),
     G3=['#fff0c0','#e8bf55','#8a651a'],N3=['#7fae92','#3f6d52','#1a3225'],HG=ball(...G3),HN=ball(...N3),KG=helm(...G3),KN=helm(...N3),BG=body('#efca68','#c4962c','#5f430f'),BN=body('#4a7a5f','#2f5341','#13251b');
   function size(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
-  function draw(u){const w=wide(),[,span,pit,yaw,tx,tz]=cam(u),top=win(u,.65,.79),F=H*1.7,
+  function draw(u){if(!W||!H)return;const w=wide(),[,span,pit,yaw,tx,tz]=cam(u),top=win(u,.65,.79),F=H*1.7,
       room=w?W*(.56+.02*top):W*(1.25-.17*win(u,.38,.5)+.1*top),dist=span*F/Math.min(room,H*(w?1.25:1.1)),y0=yaw+lean*(1-top),sy=Math.sin(y0),cy=Math.cos(y0),sp=Math.sin(pit),cp=Math.cos(pit),ox=w?W*.69:W/2,oy=H*(w?.54:.61);
     const at=(x,y,z)=>{const dx=x-tx,dz=z-tz,rx=dx*cy-dz*sy,rz=dx*sy+dz*cy,yy=y-.8*(1-top),d=dist+rz*cp-yy*sp,s=F/d;return [ox+rx*s,oy-(yy*cp+rz*sp)*s,s,d]};
     cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
@@ -1609,11 +1634,11 @@ function fmStory(cv){const sec=cv.closest('.wst'),box=document.getElementById('w
   box.addEventListener('scroll',()=>{if(on){goal=prog();wake()}},{passive:true});
   if(matchMedia('(hover:hover)').matches)sec.addEventListener('pointermove',e=>{leanT=(e.clientX/W-.5)*.24;wake()});
   /* nothing is kept or drawn while the story is off screen */
-  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===on)return;on=v;if(v){size();goal=cur=prog();draw(cur)}else{cancelAnimationFrame(raf);raf=0;cv.width=cv.height=1}},{root:box,rootMargin:'10% 0px'}).observe(sec)}
-const FMT={ring:c=>fmRing(c,true),unit:fmUnit,play:fmPlay,hero:fmHero,story:fmStory};
+  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===on)return;on=v;if(v){size();goal=cur=prog();draw(cur)}else{cancelAnimationFrame(raf);raf=0;cv.width=cv.height=1}},{root:box}).observe(sec)}
+const FMT={ring:c=>fmRing(c,true),unit:fmUnit,play:fmPlay,field:fmField,five:fmFive,story:fmStory};
 function fmScan(){document.querySelectorAll('canvas[data-fm]').forEach(c=>{if(c.dataset.on||!FMT[c.dataset.fm]||!c.clientWidth)return;c.dataset.on='1';try{FMT[c.dataset.fm](c)}catch(e){errReport('formation: '+e.message)}})}
 (function(){let q=0;const go=()=>{q=0;fmScan()};q=requestAnimationFrame(go);try{new MutationObserver(()=>{if(!q)q=requestAnimationFrame(go)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','class']})}catch(e){}
-  addEventListener('resize',()=>{document.querySelectorAll('canvas[data-fm=ring]').forEach(c=>{if(c.fm&&c.clientWidth!==c.fm.W){const k=FMK.ring;FMK.ring=null;fmRing(c,false);if(!FMK.ring)FMK.ring=k}});document.querySelectorAll('canvas[data-fm=play],canvas[data-fm=story]').forEach(c=>c.fmR&&c.fmR());document.querySelectorAll('canvas[data-fm=unit]').forEach(c=>c.fm&&c.clientWidth&&c.fm.put(fmRanks(c.parentElement.clientWidth-32,+c.dataset.n,+c.dataset.r).p))})})();
+  addEventListener('resize',()=>{document.querySelectorAll('canvas[data-fm=ring]').forEach(c=>{if(c.fm&&c.clientWidth!==c.fm.W){const k=FMK.ring;FMK.ring=null;fmRing(c,false);if(!FMK.ring)FMK.ring=k}});document.querySelectorAll('canvas[data-fm=play],canvas[data-fm=story],canvas[data-fm=field]').forEach(c=>c.fmR&&c.fmR());document.querySelectorAll('canvas[data-fm=unit]').forEach(c=>c.fm&&c.clientWidth&&c.fm.put(fmRanks(c.parentElement.clientWidth-32,+c.dataset.n,+c.dataset.r).p))})})();
 const CATS={warmup:'Warm-up',power:'Power',barbell:'Barbell',hexbar:'Hex bar',dumbbell:'Dumbbell',kettlebell:'Kettlebell',landmine:'Landmine',plyo:'Plyometric',unilateral:'Unilateral',bodyweight:'Bodyweight',rope:'Rope climb',machine:'Machines and cables',band:'Band',cooldown:'Cool-down',roll:'Foam rolling',conditioning:'Conditioning',pt:'PT'};
 const RXC={warmup:'1×10',power:'4×4',barbell:'4×6',hexbar:'4×6',dumbbell:'3×10',kettlebell:'4×10',landmine:'3×8',plyo:'3×5',unilateral:'3×8/side',bodyweight:'3×10',rope:'3×3',machine:'3×10',band:'3×15',cooldown:'2×30–45 s',conditioning:'20 min',pt:'2×10',roll:'60 s each side'};
 /* sets for moves that do not fit their type's default */
@@ -5345,9 +5370,9 @@ function welNew(){try{return !['h2f.welcome','h2f.access','h2f.tour'].some(k=>lo
 function welShow(on){if(on)document.getElementById('welOpts').innerHTML=WEL.map(([v,ic,t,d])=>`<button type="button" class="wopt" data-wel="${v}">${ico(ic)}<span><b>${t}</b><small>${d}</small></span></button>`).join('');
   const w=document.getElementById('welcome');w.hidden=!on;document.querySelector('main').hidden=on;if(!on)return;
   document.getElementById('welAreas').innerHTML=FV.map(([,tab,n],i)=>`<li style="--i:${i}">${ico(tab)}<span><b>${n}</b><small>${WEL_A[i]}</small></span></li>`).join('');
-  document.getElementById('welRing').innerHTML=fvRing([1,1,1,1,1],190);document.getElementById('welDoc').innerHTML=opDoc(true);w.scrollTop=0;
+  document.getElementById('welDoc').innerHTML=opDoc(true);w.scrollTop=0;
   const rs=[...w.querySelectorAll('.wr')];if(!('IntersectionObserver' in window)||RM())return;
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.remove('wait');e.target.classList.add('come');const r=e.target.querySelector('#welRing');if(r)r.classList.add('go')}),{root:w,rootMargin:'0px 0px -12% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.remove('wait');e.target.classList.add('come');}),{root:w,rootMargin:'0px 0px -12% 0px'});
   rs.forEach(r=>{r.classList.remove('come');r.classList.add('wait');io.observe(r)})}
 function aboutOpen(){document.querySelectorAll('.sheet:not([hidden])').forEach(x=>x.hidden=true);welShow(true)}
 document.getElementById('welcome').addEventListener('click',ev=>{

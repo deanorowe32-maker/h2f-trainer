@@ -66,7 +66,11 @@ with sync_playwright() as p:
             check(f'{name}: no page errors', not pg.errs); pg.close()
         # front page
         pg = b.new_page(viewport={'width': 390, 'height': 844}); er = []; pg.on('pageerror', lambda e: er.append(str(e)[:200])); pg.goto('http://localhost:8765/#about'); pg.wait_for_timeout(2600)
-        check('front page: formation around the logo', pg.evaluate("(()=>{const c=document.querySelector('canvas[data-fm=hero]');return c.fm.n()===144&&!!document.querySelector('.gatelogo')})()"))
+        check('front page: name, tagline, logo and both buttons in the first screen', pg.evaluate("(()=>{const h=innerHeight,v=q=>{const r=document.querySelector('#welcome '+q).getBoundingClientRect();return r.top>=0&&r.bottom<=h&&r.left>=0&&r.right<=innerWidth};return ['.wname','.gatelogo','.wh1','.whero .wcta','.wfacts'].every(v)&&document.querySelector('.wh1').textContent.replace(/\\s+/g,' ')==='Your H2F Program, All in one place'})()"))
+        a = pg.evaluate(GOLD, 'canvas[data-fm=field]'); pg.wait_for_timeout(900); c = pg.evaluate(GOLD, 'canvas[data-fm=field]')
+        check(f'front page: the gold wave moves ({a}, {c})', a > 0 and a != c)
+        pg.evaluate("document.getElementById('welFive').scrollIntoView()"); pg.wait_for_timeout(3200)
+        check('front page: the wave stops off screen, the five squads close the ring', pg.evaluate("document.querySelector('canvas[data-fm=field]').width") == 1 and pg.evaluate(GOLD, 'canvas[data-fm=five]') > 1500)
         AT = "(u)=>{const w=document.getElementById('welcome'),s=document.getElementById('welStory');w.scrollTop=s.offsetTop+s.offsetParent.offsetTop+u*(s.offsetHeight-innerHeight)}"
         SEEN = "[...document.querySelectorAll('.wsc')].filter(e=>+getComputedStyle(e).opacity>.9).map(e=>e.querySelector('h2').textContent).join('|')"
         seen = []
