@@ -54,7 +54,7 @@ with sync_playwright() as p:
         E("openInfo('pu');document.querySelector('#infoBody [data-a=ladedit]').click()"); A.wait_for_timeout(100)
         E("document.querySelector('#infoBody [data-a=ladadd][data-k=e]').click()"); A.wait_for_timeout(150)
         check('T2 picker open', not E("document.getElementById('pickSheet').hidden"))
-        E("document.querySelector('#pickList [data-a=pick][data-v=ipu]').click()"); A.wait_for_timeout(150)
+        E("pickQ=EX['ipu'].name;document.getElementById('pickList').innerHTML=pickList();document.querySelector('#pickList [data-a=pick][data-v=ipu]').click()"); A.wait_for_timeout(150)
         check('T2 added own', E("JSON.stringify(S.lad.pu)") == '{"e":["kpu","ipu"],"h":["hrpu"]}' and E("document.getElementById('pickSheet').hidden") and 'Incline Push-Up' in A.locator('#infoBody').text_content())
         E("document.querySelector('#infoBody [data-a=ladrm][data-k=h][data-v=hrpu]').click()"); A.wait_for_timeout(100)
         check('T2 removed', E("S.lad.pu.h.length") == 0)

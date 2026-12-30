@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.click('.librows .nm >> nth=0'); pg.wait_for_timeout(400); check('Library: a row opens the steps', E("[...document.querySelectorAll('.sheet:not([hidden])')].length") == 1); E("document.querySelectorAll('.sheet').forEach(x=>x.hidden=true)")
     pg.fill('#libQ', 'plank'); pg.wait_for_timeout(200); n = E("document.querySelectorAll('.librows .nm').length"); pg.click('#libChips [data-v=all]'); pg.wait_for_timeout(200)
     check('Library: search works across all types', E("document.querySelectorAll('.librows .nm').length") >= max(n, 1)); pg.fill('#libQ', ''); pg.wait_for_timeout(200)
-    check('Library: All lists every exercise', E("document.querySelectorAll('.librows .nm').length===Object.keys(EX).length"))
+    check('Library: All lists every exercise', E("(()=>{let b,n=0;while((b=document.querySelector('#libList [data-a=lmore]'))&&n++<30)b.click();return document.querySelectorAll('.librows .nm').length===Object.keys(EX).length})()"))
     pg.click('#libChips [data-v=""]'); pg.wait_for_timeout(200); check('Library: Types goes back to the tiles', E("!!document.querySelector('.libtiles')"))
     # Test
     go('assess'); check('Test: eight tools, AFT open', E("[document.querySelectorAll('.tstiles button').length,document.querySelector('.tstiles [aria-pressed=true]').dataset.tsGo].join()") == '8,aft')

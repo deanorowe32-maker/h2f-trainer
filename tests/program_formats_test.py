@@ -16,7 +16,7 @@ with sync_playwright() as p:
     # circuit
     pg.click('[data-a=prciadd]'); W()
     for x in ('pu', 'gsq', 'kbs'):
-        pg.click('[data-a=prcipick]'); W(80); pg.locator(f'#pickList [data-a=pick][data-v={x}]').click(); W(80)
+        pg.click('[data-a=prcipick]'); W(80); (pg.fill('#pickQ', E('x=>EX[x].name', x)), W(120), pg.locator(f'#pickList [data-a=pick][data-v={x}]').click()); W(80)
     pg.click('#prCiEd [data-a=cistep][data-k=work][data-v="5"]'); pg.click('#prCiEd [data-a=cistep][data-k=rounds][data-v="1"]'); pg.fill('#prCiEd input[data-k=rest]', '15'); W()
     check('circuit: exercises, work, rest, rounds', E("(c=>[c.ids.join(),c.work,c.rest,c.rounds].join('|'))(S.prog.w[0].d[2].ci)") == 'pu,gsq,kbs|45|15|4')
     pg.click('#prCiEd [data-a=cimode][data-v=r]'); W(); pg.fill('#prCiEd [data-f=cirep][data-v=pu]', '20'); W(); check('circuit: reps', E("S.prog.w[0].d[2].ci.mode+S.prog.w[0].d[2].ci.reps.pu") == 'r20')
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     # stations
     pg.click('[data-a=prstadd]'); W(500)
     for n, x in ((0, 'pu'), (0, 'plank'), (1, 'kbs'), (2, 'bws')):
-        pg.click(f'[data-a=prstpick][data-s="{n}"]'); W(80); pg.locator(f'#pickList [data-a=pick][data-v={x}]').click(); W(80)
+        pg.click(f'[data-a=prstpick][data-s="{n}"]'); W(80); (pg.fill('#pickQ', E('x=>EX[x].name', x)), W(120), pg.locator(f'#pickList [data-a=pick][data-v={x}]').click()); W(80)
     pg.click('#prStEd [data-a=prstmin][data-v="1"]'); pg.click('#prStEd [data-a=prstadds]'); W(); check('stations: exercises, minutes, a fourth', E("JSON.stringify(S.prog.w[0].d[2].st)") == '{"mins":11,"st":[["pu","plank"],["kbs"],["bws"],[]]}')
     pg.click('#prStEd [data-a=prstrms][data-s="3"]'); W(); check('stations: remove one', E("S.prog.w[0].d[2].st.st.length") == 3)
     check('both added: no more offers', pg.locator('.pradd2 button').count() == 1); own = E("JSON.stringify([S.circuit,S.stations,S.plan])")

@@ -1065,6 +1065,9 @@ header.top{background:rgba(5,6,5,.78);border-bottom:1px solid var(--eline)}
   box-shadow:inset 0 0 0 1px rgba(255,241,194,.35),0 8px 26px rgba(232,191,85,.25);position:relative;overflow:hidden;isolation:isolate}
 .btn:not(.ghost)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%)}
 @media (prefers-reduced-motion:no-preference){.btn:not(.ghost)::after{animation:esheen 4.2s 1.5s cubic-bezier(.32,.72,0,1) infinite}}
+/* no shine in lists: one moving layer per row is too much for a phone */
+.item .btn::after{content:none!important;animation:none!important}
+.lmore{width:100%;margin:12px 0}.lmore small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 @keyframes esheen{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
 .btn.ghost,.chip,.iconbtn,.jump button,.btabs button{background:rgba(36,85,58,.22)!important;border-color:var(--eline)!important}
 .chip[aria-pressed="true"],.btabs button[aria-selected="true"]{background:var(--gold)!important;color:#14160f!important;box-shadow:0 0 16px rgba(232,191,85,.35)}
@@ -1529,7 +1532,7 @@ button.stnew{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-i
 /* Crash alarm. Its own script, ahead of the app, so it still works when the app script cannot start.
    Sends an error's text, screen, app version and phone type. Quoted text and numbers are removed first, because an
    error message can repeat something the Soldier typed. Live site only, never when switched off in Unit, Your data. */
-var APP_V='c68',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
+var APP_V='c69',CLOUD={url:'https://ensaxbeodtpdlcqplzhy.supabase.co',key:'sb_publishable_14PpYWw6-npA1FW08cMHKA_hT5LQqsH'};
 var errSent={},errN=0;
 function errHost(){return /^(www\.)?h2ftrainer\.com$/.test(location.hostname)}
 function errClean(m){return String(m||'').replace(/"[^"]*"|'[^']*'|`[^`]*`|\u201c[^\u201d]*\u201d/g,'"\u2026"').replace(/https?:\/\/\S+/g,'(link)').replace(/\d+(\.\d+)?/g,'#').replace(/\s+/g,' ').trim().slice(0,200)}
@@ -2989,7 +2992,7 @@ function libList(q,cat){
   if(!q&&!cat){const L=Object.values(EX),n=k=>L.filter(e=>e.cat===k).length;
     return `<div class="libtiles">${Object.entries(CATS).map(([k,t])=>{const e=L.find(x=>x.cat===k&&BPH[x.id]);return `<button type="button" data-a="libcat" data-v="${k}">${e?exThHtml(e.id):''}<b>${t}</b><small>${plN(n(k),'exercise')}</small></button>`}).join('')}<button type="button" class="liball" data-a="libcat" data-v="all"><b>Everything</b><small>All ${L.length} exercises in one list</small></button></div>`}
   const rows=Object.values(EX).filter(e=>(!cat||cat==='all'||(cat==='mine'?e.custom:e.cat===cat))&&(!q||(e.name+' '+e.eq+' '+CATS[e.cat]).toLowerCase().includes(q.toLowerCase())));
-  return rows.length?`<p class="libn">${plN(rows.length,'exercise')}</p><div class="librows">${rows.map(e=>`<div class="item"><button class="nm" data-a="info" data-v="${e.id}">${exThHtml(e.id)}<span>${esc(e.name)}<small>${CATS[e.cat]} · ${eqTxt(e.id)}${e.custom?' · Yours':''}</small></span></button>${e.custom?`<button class="btn ghost xsrow" data-a="cmshare" data-v="${e.id}" aria-label="Share ${esc(e.name)}">Share</button>`:''}</div>`).join('')}</div>`:(cat==='mine'&&!q?'<div class="empty">Exercises you make with Add your exercise show up here, each with a Share button to send it to another Soldier.</div>':'<div class="empty">No exercises match.</div>')}
+  return rows.length?`<p class="libn">${plN(rows.length,'exercise')}</p><div class="librows">${pageRows('l|'+cat+'|'+q,rows).map(e=>`<div class="item"><button class="nm" data-a="info" data-v="${e.id}">${exThHtml(e.id)}<span>${esc(e.name)}<small>${CATS[e.cat]} · ${eqTxt(e.id)}${e.custom?' · Yours':''}</small></span></button>${e.custom?`<button class="btn ghost xsrow" data-a="cmshare" data-v="${e.id}" aria-label="Share ${esc(e.name)}">Share</button>`:''}</div>`).join('')}</div>${moreBtn(rows)}`:(cat==='mine'&&!q?'<div class="empty">Exercises you make with Add your exercise show up here, each with a Share button to send it to another Soldier.</div>':'<div class="empty">No exercises match.</div>')}
 let libQ='',libC='';
 function viewLib(){
   return `<h2>Exercise Library</h2><p>Pick a type or search, then tap an exercise for steps and coaching cues.</p>
@@ -3252,9 +3255,14 @@ function ladHtml(id){const L=ladFor(id),ed=ladEd===id,own=!!(S.lad&&S.lad[id]),p
   return `<div class="lad">${body?`<h3>Easier and harder</h3>${own?'<p class="tag">Your version.</p>':pl?'<p class="tag">From your leader’s Integrator program.</p>':''}${body}`:''}
   <div class="row">${ed?`<button class="btn ghost small" data-a="laddone">Done</button>${own?'<button class="btn ghost small" data-a="ladreset">Reset to default</button>':''}`:'<button class="linkbtn" data-a="ladedit">Edit easier/harder</button>'}</div></div>`}
 function ladMine(id){if(!S.lad[id]){const L=ladFor(id);S.lad[id]={e:L.e.filter(x=>EX[x]),h:L.h.filter(x=>EX[x])}}return S.lad[id]}
+/* Long lists come 40 rows at a time: 400 rows with a button each crashed Safari on iPhone */
+const LPAGE=40;let lN=LPAGE,lKey='';
+function pageRows(key,rows){if(key!==lKey){lKey=key;lN=LPAGE}return rows.slice(0,lN)}
+function moreBtn(rows){const left=rows.length-lN;return left>0?`<button type="button" class="stadd lmore" data-a="lmore">Show ${Math.min(LPAGE,left)} more<small>${left} left. Search or pick a type to get there faster.</small></button>`:''}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a=lmore]');if(!b)return;lN+=LPAGE;const p=b.closest('#pickList'),l=b.closest('#libList');if(p)p.innerHTML=pickList();else if(l)l.innerHTML=libList(libQ,libC)});
 function pickList(){
   const rows=Object.values(EX).filter(e=>(!pickC||e.cat===pickC)&&(!pickQ||(e.name+' '+e.eq+' '+CATS[e.cat]).toLowerCase().includes(pickQ.toLowerCase())));
-  return rows.length?rows.map(e=>`<div class="item"><button class="nm" data-a="info" data-v="${e.id}">${esc(e.name)}<small>${CATS[e.cat]} · ${esc(e.eq)}${e.custom?' · Yours':''}</small></button><button class="btn" data-a="pick" data-v="${e.id}" style="padding:6px 14px;min-height:40px">${pickKind==='assess'?'Track':pickKind==='station'||pickKind==='gt'?'Choose':'Add'}</button></div>`).join(''):'<div class="empty">No exercises match.</div>'}
+  return rows.length?pageRows('p|'+pickKind+'|'+pickC+'|'+pickQ,rows).map(e=>`<div class="item"><button class="nm" data-a="info" data-v="${e.id}">${esc(e.name)}<small>${CATS[e.cat]} · ${esc(e.eq)}${e.custom?' · Yours':''}</small></button><button class="btn" data-a="pick" data-v="${e.id}" style="padding:6px 14px;min-height:40px">${pickKind==='assess'?'Track':pickKind==='station'||pickKind==='gt'?'Choose':'Add'}</button></div>`).join('')+moreBtn(rows):'<div class="empty">No exercises match.</div>'}
 function openPick(kind,sec){
   pickKind=kind;pickQ='';pickSec=sec||'M';pickC=kind==='train'?pickSec==='C'?'cooldown':pickSec==='W'?'warmup':'':'';
   const day=kind==='train'?DN[S.day]:DN[S.ptDay];
