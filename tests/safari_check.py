@@ -23,7 +23,7 @@ with sync_playwright() as p:
     for t in ('today', 'coach', 'train', 'ruck', 'pt', 'assess', 'lib', 'fm', 'nut', 'sleep', 'mind', 'spirit', 'creator', 'unit'):
         n = len(errs); E(X + f"S.tab='{t}';FX.view=true;render()"); W(300); check(f'{t} opens and fits', len(errs) == n and E("document.getElementById('view').scrollHeight>200&&document.documentElement.scrollWidth<=innerWidth+1"))
     # what crashed on 2026-12-30: add an exercise to station 3, by touch, several times over
-    E(X + "S.tab='train';S.day=1;S.types[1]='upper';S.fmt[1]='s';S.dst[1]={mins:10,st:[['pu'],['bws'],['sarow']]};render()"); W()
+    E(X + "dyOn=true;S.tab='train';S.day=1;S.types[1]='upper';S.fmt[1]='s';S.dst[1]={mins:10,st:[['pu'],['bws'],['sarow']]};render()"); W()
     for i in range(5):
         g.locator('#wkout [data-a=stopen]').first.tap(); W(); g.locator('#stBody [data-a=stpick]').last.tap(); W(500); g.locator('#pickList [data-a=lmore]').tap(); W(200); g.locator('#pickList [data-a=pick]').nth(i + 3).tap(); W(); g.locator('#stSheet .pgback').tap(); W()
     check('add to station 3, five times', E("S.dst[1].st[2].length") == 6 and not dead)
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     E(X + "S.circuit=ciQClean({ids:['pu','gsq']});document.getElementById('ciSheet').hidden=false;ciBuild()"); W(); g.locator('#ciBody [data-a=ciadd]').tap(); W(); g.fill('#pickQ', 'burpee'); W(200); g.locator('#pickList [data-a=pick]').first.tap(); W(); check('circuit: search and add', E("S.circuit.ids.length") == 3)
     E(X + "S.prog=prBlank('Test',mkey(0));S.prog.w[0].d[0].rr={k:'ruck',m:6437,lb:35,s:3600};prOpen();prEd=0;prBody()"); W(); g.locator('#prBody [data-a=pradd]').first.tap(); W(); g.locator('#pickList [data-a=pick]').first.tap(); W(); check('program: add an exercise', E("S.prog.w[0].d[0].r.length") == 1); E("prEd=null;prStartFix=1;prMode='start';prBody()"); W(); check('program: pick a start date', g.locator('#prBody [data-a=prstart]').count() >= 3 and g.locator('#prBody input[type=date]').count() == 1)
     E(X + "S.tab='lib';libC='all';render()"); W(); g.locator('.librows .nm').first.tap(); W(); check('exercise card', g.locator('#infoSheet').is_visible())
-    E(X + "S.tab='train';render()"); W(); g.locator('.item.tr1 .rxb').first.tap(); W(200); g.locator('.item.tr1.op [data-f=rx]').fill('5×5'); W(150); check('edit sets', '5×5' in g.inner_text('.item.tr1.op .rxb'))
+    E(X + "dyOn=true;S.tab='train';render()"); W(); g.locator('.item.tr1 .rxb').first.tap(); W(200); g.locator('.item.tr1.op [data-f=rx]').fill('5×5'); W(150); check('edit sets', '5×5' in g.inner_text('.item.tr1.op .rxb'))
     k = E("JSON.stringify(cleanBackup(makeBackup()).plan)"); g.reload(); g.wait_for_timeout(1200); check('everything is still there after a refresh', E("JSON.stringify(cleanBackup(makeBackup()).plan)") == k and E("S.circuit.ids.length") == 3)
     for h in ('#stations', '#circuit', '#program', '#ribbons', '#ruck', '#assess'):
         n = len(errs); g.goto(URL + h); g.reload(); g.wait_for_timeout(700); check(f'opens straight at {h}', len(errs) == n and E("document.getElementById('view').children.length>0"))

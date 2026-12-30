@@ -12,7 +12,7 @@ with sync_playwright() as p:
         n = E(get + ".length"); k = E(get + "[0].length"); pg.locator(f'{scope} [data-a={A[0]}]').first.tap(); W(); pg.fill('#pickQ', 'goblet squat'); W(100); pg.locator('#pickList [data-a=pick]').first.tap(); W(); a = E(get + "[0].length") == k + 1
         pg.locator(f'{scope} [data-a={A[2]}]').first.tap(); W(); c = E(get + "[0].length") == k; pg.locator(f'{scope} [data-a={A[1]}]').tap(); W(); d = E(get + ".length") == n + 1; pg.locator(f'{scope} [data-a={A[3]}]').last.tap(); W(); check(f'{name}: add, remove, add station, remove station', a and c and d and E(get + ".length") == n)
     Q = ('stpick', 'stadd', 'stclr', 'strmst'); done = "document.querySelector('[data-a=ststart]').click();ST.acc=1e9;stTick()"; shut = "document.querySelector('[data-a=stclose]').click()"
-    E("S.day=0;S.types[0]='upper';S.fmt[0]='s';S.tab='train';render()"); W(); pg.locator('#wkout [data-a=stopen]').first.tap(); W(); edit('training day', '#stBody', Q, 'S.dst[0].st')
+    E("S.day=0;S.types[0]='upper';S.fmt[0]='s';dyOn=true;S.tab='train';render()"); W(); pg.locator('#wkout [data-a=stopen]').first.tap(); W(); edit('training day', '#stBody', Q, 'S.dst[0].st')
     E(done); W(); check('finished screen offers Edit stations', 'Edit stations' in pg.text_content('#stBody [data-a=streset]')); E(shut); W()
     pg.locator('#wkout [data-a=stopen]').first.tap(); W(); check('Edit after a finished session opens the editor', pg.locator('#stBody [data-a=stpick]').count() > 1); edit('after finishing', '#stBody', Q, 'S.dst[0].st')
     E(done); W(); pg.locator('#stBody [data-a=streset]').tap(); W(); check('Edit stations takes one tap', pg.locator('#stBody [data-a=stpick]').count() > 1)

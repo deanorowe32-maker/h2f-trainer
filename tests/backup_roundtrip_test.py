@@ -31,7 +31,7 @@ with sync_playwright() as p:
         strip = lambda v: [({x: y for x, y in h.items() if y is not None} if isinstance(h, dict) else h) for h in v] if isinstance(v, list) else v
         diff = [k for k in A if k not in ('weeks', 'curKey') and norm(strip(A[k])) != norm(strip(B.get(k))) and not (k in ('spirit',) and {x: y for x, y in B[k].items() if x != 'va'} == A[k])]
         check('everything else restores the same' + (f' (differs: {diff})' if diff else ''), not diff)
-        pg.evaluate("S.week=0;S.day=2;S.tab='train';S.plan[2]=[{id:'bsq',rx:'4x5',w:''}];render()"); pg.wait_for_timeout(200)
+        pg.evaluate("S.week=0;S.day=2;dyOn=true;S.tab='train';S.plan[2]=[{id:'bsq',rx:'4x5',w:''}];render()"); pg.wait_for_timeout(200)
         check('coach still sees last time as finished after a restore', 'try 230 lb' in (pg.evaluate("document.querySelector('.lastw')?.textContent||''")))
         check('no page errors', not errs)
     except Exception as e:

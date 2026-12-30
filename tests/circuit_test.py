@@ -16,7 +16,7 @@ with sync_playwright() as p:
         # pick a weekday that is upper; make it today's weekday when it's a weekday
         wd = E("(new Date().getDay()+6)%7")
         d = wd if wd < 5 else 0
-        E(f"S.week=0;S.day={d};S.types[{d}]='upper';S.plan[{d}]=genDay('upper');S.tab='train';render();plShow({{m:'day'}})"); pg.wait_for_timeout(200)
+        E(f"S.week=0;S.day={d};S.types[{d}]='upper';S.plan[{d}]=genDay('upper');dyOn=true;S.tab='train';render();plShow({{m:'day'}})"); pg.wait_for_timeout(200)
         check('circuit chip shown', pg.locator('#plBody [data-a=fmt][data-v=c]').count() == 1)
         E("document.querySelector('#plBody [data-a=fmt][data-v=c]').click()"); pg.wait_for_timeout(200)
         check('fmt is c', E(f"S.fmt[{d}]") == 'c')
@@ -84,8 +84,8 @@ with sync_playwright() as p:
             t = pg.locator('#view').inner_text()
             check('today circuit text', f'Circuit: {n} exercises × 1 round' in t and pg.locator('#view [data-a=ciopen]').count() >= 1)
         # week list
-        E("S.tab='train';render()"); pg.wait_for_timeout(100)
-        check('calendar marks the circuit', 'circuit' in pg.locator('#view .cald[aria-pressed=true]').get_attribute('aria-label'))
+        E("dyOn=false;S.tab='train';render()"); pg.wait_for_timeout(100)
+        check('calendar marks the circuit', ', circuit' in pg.locator('#view .cal').inner_html())
         # print
         check('print weekly', 'Circuit' in E("prHtml('train',false)") and 'Circuit' in E("prHtml('mo',false)"))
         # PT share round trip
@@ -103,7 +103,7 @@ with sync_playwright() as p:
         E("wkGo(1);wkGo(0)"); pg.wait_for_timeout(100)
         check('week switch keeps', E(f"S.fmt[{d}]") == 'c' and E(f"S.dcir[{d}].mode") == 'r')
         # standalone Circuit in the Train tools menu, between Stations and Print week plan
-        E("S.tab='train';render()"); pg.wait_for_timeout(100)
+        E("dyOn=false;S.tab='train';render()"); pg.wait_for_timeout(100)
         order = E("[...document.querySelectorAll('#view .wktools button')].map(b=>b.dataset.a).join(',')")
         check('week tools', order == 'genweek,shhub,print')
         E("plShow({m:'pick',k:'c'});document.querySelector('#plBody [data-a=plnow]').click()"); pg.wait_for_timeout(150)

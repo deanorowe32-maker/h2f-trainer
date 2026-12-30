@@ -28,7 +28,7 @@ with sync_playwright() as p:
         check('no page errors', not errs)
         ctx.close()
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', service_workers='block'); pg = ctx.new_page(); pg.add_init_script(MON)
-        fresh(pg); pg.evaluate("S.tab='train';render()"); pg.wait_for_timeout(100)
+        fresh(pg); pg.evaluate("dyOn=true;S.tab='train';render()"); pg.wait_for_timeout(100)
         check('reduced motion: cards do not animate', pg.evaluate("getComputedStyle(document.querySelector('.grp,.sec,.tdwide')).animationName") == 'none')
         ctx.close()
     except Exception as e:

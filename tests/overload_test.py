@@ -14,7 +14,7 @@ with sync_playwright() as p:
         pg.goto('http://localhost:8765/'); pg.wait_for_timeout(300)
         pg.evaluate("localStorage.clear();localStorage.setItem('h2f.tour','1');localStorage.setItem('h2f.fold','{\"more\":true,\"wk\":true,\"hist\":true,\"remw\":true,\"remm\":true}')"); pg.reload(); pg.wait_for_timeout(1000)
         E = pg.evaluate
-        setup = "(done,lite)=>{S.week=0;S.plan[0]=[{id:'bsq',rx:'4x5',w:'135',done},{id:'hrpu',rx:'3x10',w:'20',done:true}];S.plan[1]=[{id:'bsq',rx:'4x5',w:''},{id:'hrpu',rx:'3x10',w:''}];if(lite)S.plan[1][0].rx0='4x5';S.tab='train';S.day=1;save();render()}"
+        setup = "(done,lite)=>{S.week=0;S.plan[0]=[{id:'bsq',rx:'4x5',w:'135',done},{id:'hrpu',rx:'3x10',w:'20',done:true}];S.plan[1]=[{id:'bsq',rx:'4x5',w:''},{id:'hrpu',rx:'3x10',w:''}];if(lite)S.plan[1][0].rx0='4x5';dyOn=true;S.tab='train';S.day=1;save();render()}"
         E(f"({setup})(true,false)"); pg.wait_for_timeout(150)
         t = E("document.querySelector('.lastw')?.textContent||''")
         check('done last time: coach says try 140 lb', 'try 140 lb' in t and 'Last time: 135 lb' in t)

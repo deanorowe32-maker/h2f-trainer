@@ -17,7 +17,7 @@ with sync_playwright() as p:
         E = pg.evaluate
 
         # --- swap ---
-        E("S.week=0;S.tab='train';S.day=1;S.plan[1]=[{id:'bsq',rx:'4x5',w:'135',done:true,s:'M'}];save();render()"); pg.wait_for_timeout(150)
+        E("S.week=0;dyOn=true;S.tab='train';S.day=1;S.plan[1]=[{id:'bsq',rx:'4x5',w:'135',done:true,s:'M'}];save();render()"); pg.wait_for_timeout(150)
         pg.click('.item .nm[data-a=info][data-v=bsq]'); pg.wait_for_timeout(150)
         rows = E("[...document.querySelectorAll('#infoBody .swaprow')].map(x=>x.dataset.v)")
         check('info sheet offers swaps', 0 < len(rows) <= 6 and 'bsq' not in rows)

@@ -19,7 +19,7 @@ with sync_playwright() as p:
     check('mark is kept while the page is open', E("JSON.parse(localStorage.getItem('h2f.live')).tab") == 'today')
     g.reload(); g.wait_for_timeout(600); check('a normal refresh is not a crash', sent(g) == [] and g.locator('.crnote').count() == 0)
     E("dispatchEvent(new Event('pagehide'))"); check('leaving wipes the mark', E("localStorage.getItem('h2f.live')") is None); E("dispatchEvent(new Event('pageshow'))"); check('coming back puts it up again', E("localStorage.getItem('h2f.live')") is not None)
-    E("S.tab='train';S.day=1;S.types[1]='upper';S.fmt[1]='s';render()"); g.click('#wkout [data-a=stopen]'); g.locator('#stBody [data-a=stpick]').first.click(); g.wait_for_timeout(200)
+    E("dyOn=true;S.tab='train';S.day=1;S.types[1]='upper';S.fmt[1]='s';render()"); g.click('#wkout [data-a=stopen]'); g.locator('#stBody [data-a=stpick]').first.click(); g.wait_for_timeout(200)
     def kill(q):  # what a killed page leaves behind: the mark, and no pagehide
         q.evaluate("(()=>{const r=Storage.prototype.removeItem;Storage.prototype.removeItem=function(k){if(k!=='h2f.live')r.call(this,k)}})()"); q.reload(); q.wait_for_timeout(1300)
     kill(g); s = sent(g); check('a killed page is reported', len(s) == 1 and 'crash: the phone closed the page' in s[0]['p_msg'] and all(k in s[0]['p_msg'] for k in ('stSheet', 'pickSheet')) and 'crash' in s[0]['p_msg'] and s[0]['p_screen'] == 'train' and set(s[0]) == {'p_msg', 'p_screen', 'p_ver', 'p_dev'}); print('     ' + (s[0]['p_msg'] if s else ''))

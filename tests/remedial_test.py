@@ -58,7 +58,7 @@ with sync_playwright() as p:
     check('any library session can be run', E("CI.started&&CI.ctx==='rem'&&CI.ph.some(p=>p.id==='hill')"))
     E("CI.started=false;document.getElementById('ciSheet').hidden=true")
     # day cards
-    E("S.rem=remClean({st:prDate(0,0),days:[0,2,4],sw:{}});S.week=0;S.day=0;S.tab='train';render()")
+    E("S.rem=remClean({st:prDate(0,0),days:[0,2,4],sw:{}});S.week=0;S.day=0;dyOn=true;S.tab='train';render()")
     check('day card on a remedial day', pg.locator('#wkout .remcard').count() == 1)
     E("S.day=3;render()")
     check('Thursday card is session 4', pg.locator('#wkout .remcard').count() == 1 and 'Session 4' in pg.inner_text('#wkout .remcard'))
