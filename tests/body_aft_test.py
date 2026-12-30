@@ -11,10 +11,9 @@ with sync_playwright() as p:
     E = pg.evaluate
     pg.goto('http://localhost:8765/'); pg.wait_for_timeout(500); E("localStorage.clear()"); pg.reload(); pg.wait_for_timeout(900)
     # welcome screen
-    check('welcome screen shows the logo inside the ring', E("!!document.querySelector('#welcome .gcore .gring') && !!document.querySelector('#welcome .gcore .gatelogo')"))
+    check('welcome screen shows the logo inside the formation', E("!!document.querySelector('#welcome .gcore canvas[data-fm=hero]') && !!document.querySelector('#welcome .gcore .gatelogo')"))
     check('welcome screen has four corner brackets', E("document.querySelectorAll('#welcome .gpanel .gk').length") == 4)
     check('welcome screen covers the app (opaque)', 'rgb(5, 7, 5)' in E("getComputedStyle(document.getElementById('welcome')).backgroundColor") or E("getComputedStyle(document.getElementById('welcome')).backgroundColor") == 'rgb(5, 7, 5)')
-    check('ring animation is transform only', E("[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(r=>r.name==='gspin'&&r.cssText.includes('rotate'))}catch(e){return false}})"))
     E("localStorage.setItem('h2f.tour','1')"); pg.reload(); pg.wait_for_timeout(900)
     # body
     E("S.nut.unit='lb';S.nut.hu='in';S.nut.ht='';S.body={log:[]};save();pgShow()"); pg.wait_for_timeout(300)

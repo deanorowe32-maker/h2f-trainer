@@ -1,4 +1,4 @@
-"""Electric look: always dark (black, forest green, gold), own fonts, Today reactor counts real exercises, effects never block taps. Server on :8765."""
+"""Look: always dark (black, forest green, gold), own fonts, Today reactor counts real exercises, drawn dots never block taps. Server on :8765."""
 import sys
 from playwright.sync_api import sync_playwright
 fails = []
@@ -23,15 +23,12 @@ with sync_playwright() as p:
         check(f'reactor on Today shows 0 of {n}', n > 0 and E("document.querySelector('.reactor .rx-core')?.textContent") == f'0/{n}exercises done' and E("document.querySelectorAll('.reactor .rx-seg').length") == n)
         E("(()=>{const W=wkData(0);W.plan[0].filter(it=>EX[it.id]).slice(0,2).forEach(it=>it.done=true);save();render()})()"); pg.wait_for_timeout(200)
         check('reactor lights one segment per done exercise', E("document.querySelectorAll('.reactor .rx-seg.on').length") == 2 and E("document.querySelector('.rx-core b').textContent") == f'2/{n}')
-        check('effects layer never takes taps', E("getComputedStyle(document.getElementById('efx')).pointerEvents==='none'&&getComputedStyle(document.querySelector('.escan')).pointerEvents==='none'"))
-        E("S.tab='train';render()"); pg.wait_for_timeout(100)
-        check('switching tabs powers the screen up', E("document.getElementById('view').classList.contains('epwr')"))
+        check('drawn dots never take taps', E("[...document.querySelectorAll('canvas[data-fm]')].every(c=>getComputedStyle(c).pointerEvents==='none')"))
         check('every tab still renders', all(E(f"(S.tab='{t}',render(),document.getElementById('view').children.length>1)") for t in ['today','train','pt','assess','lib','fm','nut','sleep','mind','spirit','creator','unit']))
         check('no page errors', not errs)
         ctx.close()
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', service_workers='block'); pg = ctx.new_page(); pg.add_init_script(MON)
         fresh(pg); pg.evaluate("S.tab='train';render()"); pg.wait_for_timeout(100)
-        check('reduced motion: no power-up', not pg.evaluate("document.getElementById('view').classList.contains('epwr')"))
         check('reduced motion: cards do not animate', pg.evaluate("getComputedStyle(document.querySelector('.grp,.sec,.tdwide')).animationName") == 'none')
         ctx.close()
     except Exception as e:
