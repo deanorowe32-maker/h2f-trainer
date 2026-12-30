@@ -132,6 +132,7 @@ with sync_playwright() as p:
         check('T4 custom came along', F("!!EX.c_sandbag&&S.custom.some(c=>c.id==='c_sandbag')"))
         check('T4 own plan untouched', F("JSON.stringify([S.plan,S.types])") == plan_before)
         wd = F("(new Date().getDay()+6)%7")
+        F("prSetStart(mkey(0))")  # from Wednesday on the app suggests next Monday
         check('T4 days set to Program', F("S.fmt.filter((f,i)=>prDayAt(prDate(S.week,i))).every(f=>f==='p')") and F("S.fmt.some(f=>f==='p')"))
         F("document.querySelector('#prBody [data-a=prstartok]').click()"); Bp.wait_for_timeout(50)
         check('T4 undo offered', Bp.locator('#prBody [data-a=prundo]').count() == 1)
