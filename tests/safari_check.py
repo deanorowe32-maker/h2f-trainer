@@ -35,6 +35,11 @@ with sync_playwright() as p:
     k = E("JSON.stringify(cleanBackup(makeBackup()).plan)"); g.reload(); g.wait_for_timeout(1200); check('everything is still there after a refresh', E("JSON.stringify(cleanBackup(makeBackup()).plan)") == k and E("S.circuit.ids.length") == 3)
     for h in ('#stations', '#circuit', '#program', '#ribbons', '#ruck', '#assess'):
         n = len(errs); g.goto(URL + h); g.reload(); g.wait_for_timeout(700); check(f'opens straight at {h}', len(errs) == n and E("document.getElementById('view').children.length>0"))
+    # Formation: dots are really drawn by this engine, and the drawing stops when they stand still
+    INK = "(q=>{const c=document.querySelector(q);if(!c||!c.width)return 0;const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>200)n++;return n})"
+    E(X + "FX.view=true;S.tab='today';render()"); g.wait_for_timeout(2500); check('Today ring is drawn in dots', E(INK + "('.reactor canvas')") > 300 or not E("!!document.querySelector('.reactor')")); check('drawing stops when the dots are still', E("fmL.size===0"))
+    E("sqMode='op';opEx=true;sqShow()"); g.wait_for_timeout(9000); check('leader formation plays to the last week', '84 of 112' in g.inner_text('.fmplay') and E(INK + "('.fmplay canvas')") > 1000); E(X)
+    E("fvCeremony({streak:2,total:2})"); g.wait_for_timeout(2300); check('Five Strong is drawn', E(INK + "('.fvcer canvas')") > 1000); g.wait_for_timeout(3500); check('and clears itself', not g.locator('.fvcer').count())
     f = new(); f.evaluate("S.savedAt=1;localStorage.setItem('h2f.first','1');S.tab='today';render()"); f.wait_for_timeout(200); check('iPhone gets the Home Screen warning', f.locator('.hsk').is_visible())
     check(f'the page never died {dead}', not dead); check(f'no page errors {errs[:3]}', not errs); b.close()
 print('RESULT ' + ('OK' if not fails else 'FAIL %d' % len(fails))); sys.exit(1 if fails else 0)
