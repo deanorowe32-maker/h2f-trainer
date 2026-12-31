@@ -40,7 +40,7 @@ with sync_playwright() as p:
     E(X + "FX.view=true;S.tab='today';render()"); g.wait_for_timeout(2500); check('Today wheel is drawn', E(INK + "('.reactor canvas')") > 300 or not E("!!document.querySelector('.reactor')")); check('dots stand still', E("fmL.size===0"))
     E("sqMode='op';opEx=true;sqShow()"); g.wait_for_timeout(9000); check('leader formation plays to the last week', '84 of 112' in g.inner_text('.fmplay') and E(INK + "('.fmplay canvas')") > 1000); E(X)
     h = new(); h.goto(URL + '#about'); h.reload(); h.wait_for_timeout(1500)
-    for u, w in ((.08, 'one Soldier'), (.55, 'whole company'), (1, '84 of 112')):
+    for u, w in ((.08, 'Holistic Health'), (.55, 'One app for all five'), (1, 'every week')):
         h.evaluate("(u)=>{const w=document.getElementById('welcome'),s=document.getElementById('welStory');w.scrollTop=s.offsetTop+s.offsetParent.offsetTop+u*(s.offsetHeight-innerHeight)}", u); h.wait_for_timeout(1800)
         check(f'story shows {w}', w in h.evaluate("[...document.querySelectorAll('.wsc')].filter(e=>+getComputedStyle(e).opacity>.9).map(e=>e.innerText).join()") and h.evaluate(INK + "('#welStory canvas')") > 800)
     h.close()

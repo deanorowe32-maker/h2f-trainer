@@ -95,16 +95,16 @@ with sync_playwright() as p:
         check('front page: name, tagline, logo and both buttons in the first screen', pg.evaluate("(()=>{const h=innerHeight,v=q=>{const r=document.querySelector('#welcome '+q).getBoundingClientRect();return r.top>=0&&r.bottom<=h&&r.left>=0&&r.right<=innerWidth};return ['.wname','.gatelogo','.wh1','.whero .wcta','.wfacts'].every(v)&&document.querySelector('.wh1').textContent.replace(/\\s+/g,' ')==='Your H2F Program, All in one place'})()"))
         a = pg.evaluate(GOLD, 'canvas[data-fm=field]'); pg.wait_for_timeout(900); c = pg.evaluate(GOLD, 'canvas[data-fm=field]')
         check(f'front page: the gold wave moves ({a}, {c})', a > 0 and a != c)
-        pg.evaluate("document.getElementById('welFive').scrollIntoView()"); pg.wait_for_timeout(3200)
-        check('front page: the wave stops off screen, the five areas close the wheel', pg.evaluate("document.querySelector('canvas[data-fm=field]').width") == 1 and pg.evaluate(GOLD, 'canvas[data-fm=five]') > 1500)
+        pg.evaluate("document.getElementById('welFive').scrollIntoView()"); pg.wait_for_timeout(1200)
+        check('front page: the wave stops off screen, five areas in words', pg.evaluate("document.querySelector('canvas[data-fm=field]').width") == 1 and pg.locator('#welAreas li').count() == 5)
         AT = "(u)=>{const w=document.getElementById('welcome'),s=document.getElementById('welStory');w.scrollTop=s.offsetTop+s.offsetParent.offsetTop+u*(s.offsetHeight-innerHeight)}"
         SEEN = "[...document.querySelectorAll('.wsc')].filter(e=>+getComputedStyle(e).opacity>.9).map(e=>e.querySelector('h2').textContent).join('|')"
         seen = []
         for u in (.08, .3, .55, 1): pg.evaluate(AT, u); pg.wait_for_timeout(1300); seen.append(pg.evaluate(SEEN))
-        check(f'story: one line at a time {seen}', seen == ['It starts with one Soldier.', 'Then a squad falls in.', 'Then the whole company.', '84 of 112 taking part'])
-        check('story: the last scene says the numbers are an example', 'Example numbers' in pg.inner_text('.wscl') and 'Week 13' in pg.inner_text('.wscl'))
-        check('story: 84 gold dots are really drawn', pg.evaluate(GOLD, '#welStory canvas') > 1500)
-        pg.evaluate(AT, .08); pg.wait_for_timeout(1500); check('story: scrolling back plays it backwards', pg.evaluate(SEEN) == 'It starts with one Soldier.')
+        check(f'story: one line at a time {seen}', seen == ['Holistic Health and Fitness', 'Five areas', 'One app for all five', 'A little in each, every week'])
+        a = pg.evaluate("document.querySelector('#welStory canvas').toDataURL()"); pg.wait_for_timeout(500); check('story: it keeps turning on its own', a != pg.evaluate("document.querySelector('#welStory canvas').toDataURL()"))
+        check('story: the closed wheel is gold', pg.evaluate(GOLD, '#welStory canvas') > 1500)
+        pg.evaluate(AT, .08); pg.wait_for_timeout(1500); check('story: scrolling back plays it backwards', pg.evaluate(SEEN) == 'Holistic Health and Fitness')
         pg.evaluate("document.getElementById('welcome').scrollTop=0"); pg.wait_for_timeout(500); check('story: lets go of its memory off screen', pg.evaluate("document.querySelector('#welStory canvas').width") == 1)
         pg.evaluate(AT, .5); pg.wait_for_timeout(700); pg.click('.wstskip'); pg.wait_for_timeout(1600); check('story: Skip goes to the next part', abs(pg.evaluate("document.getElementById('welFive').getBoundingClientRect().top")) < 80)
         check('front page: nothing wider than the phone', pg.evaluate("document.getElementById('welcome').scrollWidth<=innerWidth")); check('front page: no page errors', not er); pg.close()
