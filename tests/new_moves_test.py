@@ -8,7 +8,7 @@ def check(n, ok):
 with sync_playwright() as p:
     b = p.chromium.launch(); errs = []; pg = b.new_page(viewport={'width': 390, 'height': 844}); pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.add_init_script("sessionStorage.setItem('h2f.boot','1');localStorage.setItem('h2f.tour','1')"); pg.goto('http://localhost:8765/'); pg.wait_for_timeout(700); pg.add_style_tag(content='#rbSheet{display:none!important}'); E = pg.evaluate; W = lambda ms=200: pg.wait_for_timeout(ms)
-    check('front page count is true', E("Object.values(EX).filter(e=>!e.custom).length") > 400 and 'More than 400 exercises' in E("document.documentElement.innerHTML"))
+    check('front page count is true', E("Object.values(EX).filter(e=>!e.custom).length") > 400 and '400+ exercises' in E("document.querySelector('.wfacts').textContent"))
     c = E("(()=>{const o={};Object.values(EX).forEach(e=>o[e.cat]=(o[e.cat]||0)+1);return o})()"); check(f"rope {c.get('rope')}, cool-down {c['cooldown']}, machines {c.get('machine')}, warm-up {c['warmup']}", c['rope'] == 11 and c['cooldown'] == 24 and c['machine'] == 16 and c['warmup'] == 19)
     check('every one is complete', E("Object.values(EX).filter(e=>!e.custom).filter(e=>!(e.name&&CATS[e.cat]&&'WMC'.includes(e.sec)&&e.eq&&e.steps.length>=1&&e.steps.every(Boolean)&&e.cue&&rxOf(e.id)&&rxOf(e.id).length<=30&&musclesOf(e.id).length&&musclesOf(e.id).every(m=>MZN[m]))).map(e=>e.id).join()") == '')
     ph = E("Object.keys(BPH)"); check('every photo file exists', all(os.path.exists(f'ph/{i}-{s}.jpg') for i in ph for s in 'ab'))
